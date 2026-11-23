@@ -234,3 +234,17 @@ footer .wrap { display: grid; gap: 8px; }
 
 /* 行政向けページの数字 */
 .data-note, .flow .box small { font-family: var(--font-data); }
+
+/* 猫の生成写真 */
+.generated-photo { margin: 0; }
+.generated-photo figcaption {
+  margin-top: 6px; color: var(--ink-soft); font-size: 12px; line-height: 1.5;
+}
+.hero-photo { width: min(760px, 100%); margin: 0 auto 20px; }
+.hero-photo figcaption { text-align: center; }
+.section-photo { width: min(520px, 100%); margin: 8px 0 20px; }
+.photo-img {
+  width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.hero-img, .illust { display: block; margin: 0; }
