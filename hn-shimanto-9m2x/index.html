@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>四万十町 猫と人の連絡会（仮）｜テスト版（Antigravity版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DM+Sans:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<!-- 共通SVGアイコン定義 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-cat" viewBox="0 0 64 64"><path class="ln fa" d="M16 52 Q10 34 17 27 L15 11 L29 20 Q32 19.5 35 20 L49 11 L47 27 Q54 34 48 52 Z"/><circle class="dot" cx="25" cy="37" r="1.8"/><circle class="dot" cx="39" cy="37" r="1.8"/><path class="ln" d="M29.5 43 Q32 46 34.5 43"/></symbol>
+  <symbol id="i-trap" viewBox="0 0 64 64"><path class="ln" d="M22 22 Q32 10 42 22"/><rect class="ln fg" x="8" y="22" width="48" height="26" rx="4"/><path class="ln" d="M20 22 V48 M32 22 V48 M44 22 V48 M12 53 H52"/></symbol>
+  <symbol id="i-van" viewBox="0 0 64 64"><path class="ln fa" d="M6 46 V26 Q6 22 10 22 H36 V46 Z"/><path class="ln fg" d="M36 30 H46 L58 38 V46 H36 Z"/><path class="ln sa" d="M21 28 V40 M15 34 H27"/><circle class="ln fw" cx="18" cy="47" r="5"/><circle class="ln fw" cx="47" cy="47" r="5"/></symbol>
+  <symbol id="i-sakura" viewBox="0 0 64 64"><path class="ln fa" d="M16 52 Q10 34 17 27 L15 11 L29 20 Q32 19.5 35 20 L43 14 L45 21 L50 14 L47 27 Q54 34 48 52 Z"/><circle class="dot" cx="25" cy="37" r="1.8"/><circle class="dot" cx="39" cy="37" r="1.8"/><path class="ln" d="M29.5 43 Q32 46 34.5 43"/><circle class="ln fw sa" cx="55" cy="9" r="4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 64 64"><path class="ln fg" d="M14 29 V52 H50 V29 L32 14 Z"/><path class="ln" d="M8 31 L32 11 L56 31"/><path class="ln fw" d="M27 52 V41 Q27 37 30 37 H34 Q37 37 37 41 V52"/></symbol>
+  <symbol id="i-home-heart" viewBox="0 0 64 64"><path class="ln fg" d="M14 29 V52 H50 V29 L32 14 Z"/><path class="ln" d="M8 31 L32 11 L56 31"/><path class="ln fa sa" d="M32 48 C21 41 24 34 29 34 Q32 34 32 38 Q32 34 35 34 C40 34 43 41 32 48 Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 64 64"><circle class="ln fw" cx="28" cy="28" r="15"/><path class="ln" d="M39 39 L55 55"/><path class="ln fa" d="M21 35 Q20 28 23 26 L22 20 L27 23 Q28 22.7 29 23 L34 20 L33 26 Q36 28 35 35 Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 64 64"><path class="ln fa" d="M10 14 H54 Q58 14 58 18 V38 Q58 42 54 42 H30 L18 53 V42 H10 Q6 42 6 38 V18 Q6 14 10 14 Z"/><circle class="dot" cx="20" cy="28" r="2"/><circle class="dot" cx="32" cy="28" r="2"/><circle class="dot" cx="44" cy="28" r="2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 64 64"><circle class="ln fa" cx="32" cy="32" r="23"/><path class="ln" d="M23 20 L32 32 L41 20 M32 32 V46 M24 35 H40 M24 41 H40"/></symbol>
+  <symbol id="i-share" viewBox="0 0 64 64"><path class="ln" d="M18 30 L44 17 M18 34 L44 47"/><circle class="ln fa" cx="14" cy="32" r="7"/><circle class="ln fg" cx="49" cy="14" r="7"/><circle class="ln fg" cx="49" cy="50" r="7"/></symbol>
+  <symbol id="i-flyer" viewBox="0 0 64 64"><rect class="ln fw" x="14" y="8" width="36" height="48" rx="3"/><path class="ln" d="M21 19 H43 M21 27 H43 M21 35 H34"/><rect class="ln fa" x="21" y="42" width="22" height="8" rx="2"/></symbol>
+  <symbol id="i-hall" viewBox="0 0 64 64"><path class="ln fa" d="M8 24 L32 10 L56 24 Z"/><path class="ln" d="M16 28 V47 M27 28 V47 M37 28 V47 M48 28 V47 M10 52 H54 M10 47 H54"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 64 64"><path class="ln" d="M24 22 V16 Q24 10 32 10 Q40 10 40 16 V22"/><path class="ln fa" d="M14 22 H50 L47 55 H17 Z"/><circle class="ln fw" cx="32" cy="43" r="5"/><circle class="dot" cx="24" cy="35" r="2"/><circle class="dot" cx="32" cy="32" r="2"/><circle class="dot" cx="40" cy="35" r="2"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 64 64"><path class="ln fa sa" d="M32 30 C20 22 22 11 28 11 Q32 11 32 16 Q32 11 36 11 C42 11 44 22 32 30 Z"/><path class="ln fg" d="M6 42 H16 L30 46 H43 Q48 46 48 50 Q48 54 43 54 H28 L16 53 H6 Z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 64 64"><path class="ln" d="M24 20 V15 Q24 12 27 12 H37 Q40 12 40 15 V20"/><rect class="ln fg" x="8" y="20" width="48" height="33" rx="4"/><path class="ln" d="M8 34 H56"/><rect class="ln fw" x="28" y="30" width="8" height="8" rx="1.5"/></symbol>
+</defs></svg>
+
+<div class="test-band">
+  <span class="badge">Antigravity版 テスト</span>
+  意見をいただくためのデザイン見本です。名前・文章・数字は仮のものを含みます。
+</div>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M16 50 Q10 34 17 27 L15 13 L29 21 Q32 20.5 35 21 L43 15 L45 21 L50 15 L47 27 Q54 34 48 50 Z"/></svg>
+      </span>
+      <span class="logo-text">
+        <span class="logo-title">四万十町 猫と人の連絡会（仮）</span>
+        <span class="logo-sub">旧3町村の保護猫団体 × 四万十町</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="メインメニュー">
+      <a href="#about">はじめに</a>
+      <a href="#tnr">TNR活動</a>
+      <a href="#found">猫を見つけたら</a>
+      <a href="#ways">関わり方</a>
+      <a href="#adopt">里親募集</a>
+      <a href="#groups">3つの団体</a>
+      <a href="#contact">相談</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="pro-btn desktop-only" href="gyosei.html">福祉・行政・議会の方へ</a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" data-menu-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- モバイルドロワー -->
+<div class="mobile-drawer" aria-hidden="true" data-mobile-drawer>
+  <div class="mobile-drawer-backdrop" data-menu-close></div>
+  <div class="mobile-drawer-panel" role="dialog" aria-label="メニュー">
+    <div class="drawer-head">
+      <strong>メニュー</strong>
+      <button class="drawer-close" type="button" aria-label="閉じる" data-menu-close>&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#about" data-menu-close>はじめに（3団体と町）</a>
+      <a href="#support-all" data-menu-close>全国からの応援</a>
+      <a href="#tnr" data-menu-close>TNR活動・予定と実績</a>
+      <a href="#know" data-menu-close>知ってほしいこと</a>
+      <a href="#beyond" data-menu-close>猫をきっかけに、人とまちへ</a>
+      <a href="#found" data-menu-close>猫を見つけたら</a>
+      <a href="#ways" data-menu-close>関わり方いろいろ</a>
+      <a href="#adopt" data-menu-close>里親募集</a>
+      <a href="#groups" data-menu-close>3つの団体</a>
+      <a href="#contact" data-menu-close>相談・お問い合わせ</a>
+    </nav>
+    <div class="drawer-pro">
+      <a class="pro-btn" href="gyosei.html">福祉・行政・議会関係の方へ</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- 1. ファーストビュー -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-stack">
+        <div class="hero-media">
+          <figure class="hero-photo-frame">
+            <img src="img/cat-hero-photo.webp" alt="山あいの川を見つめる、さくら耳の三毛猫のうしろ姿" width="1200" height="800">
+            <figcaption class="photo-cap-badge">イメージ（生成）</figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-copy">
+          <div class="hero-kicker">四万十町 3地域協働プロジェクト</div>
+          <h1>猫と人が<br><span class="accent-line">穏やかに過ごせる</span><span class="ib">まちへ</span></h1>
+          <p class="hero-desc">四万十町では、旧3町村それぞれの保護猫団体と町が手を組んで活動しています。<br class="pc-br">猫についての課題解決をきっかけに、多様化した人と地域のつながり作りにも寄与したいと考えています。</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#ways">関わり方を見る</a>
+            <a class="btn secondary" href="#found">猫を見つけたら</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 立場別クイック導線 -->
+      <div class="quick-paths" aria-label="立場別メニュー">
+        <a class="qpath" href="#found">
+          <span class="qpath-ico"><svg><use href="#i-eye"/></svg></span>
+          <span class="qpath-body">
+            <strong>猫を見つけたら</strong>
+            <span>手順・補助金・相談のしかた</span>
+          </span>
+        </a>
+        <a class="qpath" href="#tnr">
+          <span class="qpath-ico"><svg><use href="#i-sakura"/></svg></span>
+          <span class="qpath-body">
+            <strong>TNR活動を知る</strong>
+            <span>さくら耳・次回の予定と実績</span>
+          </span>
+        </a>
+        <a class="qpath" href="#ways">
+          <span class="qpath-ico"><svg><use href="#i-hands"/></svg></span>
+          <span class="qpath-body">
+            <strong>関わりたい・応援したい</strong>
+            <span>シェア・寄付・物資・預かり</span>
+          </span>
+        </a>
+        <a class="qpath is-pro" href="gyosei.html">
+          <span class="qpath-ico"><svg><use href="#i-brief"/></svg></span>
+          <span class="qpath-body">
+            <strong>福祉・行政・議会の方へ</strong>
+            <span>協働の仕組み・実績データ</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. はじめに：合併の背景と協働 -->
+  <section id="about" class="reveal">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">ABOUT</p>
+          <h2>3つの旧町村の団体と、<br>町がいっしょに</h2>
+          <p class="lead">四万十町は、およそ20年前に旧窪川町・旧大正町・旧十和村が合併してできた町です。</p>
+          <p>それぞれの地域には、それぞれの保護猫の団体がありました。いまは3つの団体が助け合い、町の環境水道課と協働して、不妊・去勢手術をはじめとする活動を続けています。</p>
+        </div>
+
+        <figure class="map-panel">
+          <svg class="map" viewBox="0 0 600 250" role="img" aria-label="旧窪川町・旧大正町・旧十和村の3つの地域を、四万十町がひとつにまとめているイメージ図">
+            <rect x="6" y="22" width="588" height="222" rx="30" fill="#faf7f2" stroke="#2e5641" stroke-width="2" stroke-dasharray="7 6"/>
+            <rect x="234" y="6" width="132" height="32" rx="16" fill="#e6efe9"/>
+            <text class="map-town" x="300" y="28">四万十町</text>
+            <g transform="translate(0,26)">
+              <path class="ln fa" d="M22 80 Q32 30 100 28 Q170 24 190 70 Q200 130 150 188 Q90 212 40 178 Q12 140 22 80 Z"/>
+              <path class="ln fg" d="M210 60 Q250 22 300 30 Q360 40 380 90 Q390 150 340 192 Q280 212 230 182 Q196 130 210 60 Z"/>
+              <path class="ln fa" d="M400 70 Q440 26 500 30 Q564 35 578 90 Q588 148 544 188 Q480 212 430 188 Q396 140 400 70 Z"/>
+              <use href="#i-cat" x="75" y="60" width="64" height="64"/>
+              <use href="#i-cat" x="263" y="60" width="64" height="64"/>
+              <use href="#i-cat" x="458" y="60" width="64" height="64"/>
+              <text class="map-label" x="107" y="156">旧窪川町</text>
+              <text class="map-label" x="295" y="156">旧大正町</text>
+              <text class="map-label" x="490" y="156">旧十和村</text>
+            </g>
+          </svg>
+          <figcaption>3つの地域がひとつの町になったイメージ図です（実際の地図ではありません）</figcaption>
+        </figure>
+      </div>
+
+      <div class="coop-diagram">
+        <div class="map3">
+          <div class="area-card"><div class="old">旧窪川町</div><div class="name">わんにゃんプロジェクト</div></div>
+          <div class="area-card"><div class="old">旧大正町</div><div class="name">大正にゃんにゃん</div></div>
+          <div class="area-card"><div class="old">旧十和村</div><div class="name">とおわ猫のかい</div></div>
+        </div>
+        <div class="coop-joint">協働</div>
+        <div class="town-bar">四万十町 環境水道課</div>
+      </div>
+
+      <div class="info-strip">
+        町内には動物病院がありません。不妊・去勢手術は、<a href="https://24-84.com/" target="_blank" rel="noopener">にじのはしスペイクリニック</a>の移動式手術などの協力を得て行っています。
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.2 全国からの応援 -->
+  <section class="alt reveal" id="support-all">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">THANK YOU</p>
+        <h2>全国から、応援が届いています</h2>
+        <p class="lead">2025年、四万十町が行ったふるさと納税のクラウドファンディングに、全国の<strong>1,519人</strong>の方から、あわせて<strong>約2,229万円</strong>のご寄付をいただきました。</p>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">全国からのご支援総額</div>
+          <div class="kpi-value accent">約2,229<span class="kpi-unit">万円</span></div>
+          <div class="kpi-sub">2つのクラウドファンディング合計</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">応援してくださった方</div>
+          <div class="kpi-value">1,519<span class="kpi-unit">人</span></div>
+          <div class="kpi-sub">2025年 ふるさと納税CF</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">令和6年度 町の手術費補助</div>
+          <div class="kpi-value">247<span class="kpi-unit">匹</span></div>
+          <div class="kpi-sub">令和5年度（93匹）から大きく前進</div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="tag">ふるさとチョイス</span>
+          <div class="num-big">6,666,000円</div>
+          <p>453人から（目標400万円・2025年7月11日〜10月8日）</p>
+          <div class="card-link"><a href="https://www.furusato-tax.jp/gcf/4117" target="_blank" rel="noopener">プロジェクトページを見る →</a></div>
+        </div>
+        <div class="card">
+          <span class="tag">ふるなび</span>
+          <div class="num-big">15,621,500円</div>
+          <p>1,066人から（目標100万円）</p>
+          <div class="card-link"><a href="https://fcf.furunavi.jp/Project/Detail?projectid=877" target="_blank" rel="noopener">プロジェクトページを見る →</a></div>
+        </div>
+        <div class="card">
+          <span class="tag green">四万十町通信</span>
+          <h3>2025年7月号 特集</h3>
+          <p>「野良猫」から「地域猫」へ。町と3団体の取り組みが紹介されました。</p>
+          <div class="card-link"><a href="https://www.town.shimanto.lg.jp/dl/dtl.php?k=3&amp;i=207" target="_blank" rel="noopener">町のページで読む →</a></div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px">いただいたご寄付は、町内で飼い主のいない猫を見守る団体への、不妊・去勢手術費の補助（メス1匹上限15,000円、オス1匹上限10,000円）に使われています。町の担当課と団体が一緒に取り組んできたことが、全国の方に届いた結果だと受け止めています。</p>
+      <p class="note">金額・人数は各プロジェクトページの表示（2026年10月時点）より。年度別実績の出典は四万十町ふるさとチョイスページ。</p>
+    </div>
+  </section>
+
+  <!-- 3. TNR活動（骨子） -->
+  <section id="tnr" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">TNR ACTIVITY</p>
+        <h2>年間を通して、町のどこかで<br>TNR活動をしています</h2>
+      </div>
+
+      <div class="flow-steps" role="list" aria-label="TNRの流れ">
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">1</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-trap"/></svg>
+          <div>
+            <strong>捕まえる</strong>
+            <span>捕獲器で安全に</span>
+          </div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">2</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-van"/></svg>
+          <div>
+            <strong>手術する</strong>
+            <span>移動式手術車などで</span>
+          </div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">3</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-sakura"/></svg>
+          <div>
+            <strong>さくら耳に</strong>
+            <span>手術ずみのしるし</span>
+          </div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">4</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+          <div>
+            <strong>元の場所へ</strong>
+            <span>地域で見守ります</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="point-list">
+        <li><strong>TNR（ティーエヌアール）</strong>は、飼い主のいない猫を<strong>捕まえ（Trap）</strong>、<strong>不妊・去勢手術をして（Neuter）</strong>、<strong>もとの場所に戻す（Return）</strong>活動です。</li>
+        <li>手術がすんだ猫は、耳の先がV字の<strong>「さくら耳」</strong>になります。その猫の一代かぎり、地域で見守ります。</li>
+        <li>窪川・大正・十和の3つの地域のどこかで行っています。</li>
+      </ul>
+
+      <div class="data-grid">
+        <div class="table-card">
+          <h3>次回の予定</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>日にち</th><th>地域</th><th>内容</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="placeholder">○月○日</span></td>
+                  <td><span class="placeholder">○○地域</span></td>
+                  <td>TNR活動（手術日）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:12px">スプレッドシートと連動して随時更新する予定です。</p>
+        </div>
+
+        <div class="table-card">
+          <h3>これまでの実績報告</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>月</th><th>地域</th><th>手術した猫</th><th>オス／メス</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="placeholder">○月</span></td>
+                  <td><span class="placeholder">—</span></td>
+                  <td><span class="placeholder">○頭</span></td>
+                  <td><span class="placeholder">○／○</span></td>
+                </tr>
+                <tr>
+                  <td><span class="placeholder">○月</span></td>
+                  <td><span class="placeholder">—</span></td>
+                  <td><span class="placeholder">○頭</span></td>
+                  <td><span class="placeholder">○／○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:12px">年度ごとの合計や詳しい数字は、<a href="gyosei.html">福祉・行政・議会の方へのページ</a>にまとめています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 知ってほしいこと -->
+  <section class="alt reveal" id="know">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">PLEASE KNOW</p>
+        <h2>知ってほしいこと</h2>
+      </div>
+      <div class="cards cols-2">
+        <div class="know-card is-warn">
+          <span class="tag">放っておくと</span>
+          <h3>猫は、増え続けます</h3>
+          <p>猫は1年に何度も出産できます。1匹のメス猫から、数年のうちに数百〜数千頭に増える計算になることもあります。手術をしない限り、増えるのは止まりません。</p>
+          <p style="margin-top:12px"><span class="placeholder">ここに「1匹の雌猫が3年後2000頭に増える図」（猫のかいの資料）</span></p>
+        </div>
+        <div class="know-card is-law">
+          <span class="tag green">法律で</span>
+          <h3>捨てること・虐待は、犯罪です</h3>
+          <p>猫を捨てること（遺棄）や虐待は、動物愛護管理法で罰せられる犯罪です。「外で生きていける」は誤解です。</p>
+          <p style="margin-top:12px"><span class="placeholder">罰則の詳しい内容（条文を確認して掲載）</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 猫をきっかけに、人とまちへ -->
+  <section id="beyond" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">BEYOND CATS</p>
+        <h2>猫のことは、<br>人と地域のことでもある</h2>
+        <p class="lead">猫が増えて困っている地域には、ひとり暮らしの方、ご高齢者の暮らしの困りごとが隠れていることがあります。</p>
+      </div>
+      <p style="max-width:780px;margin-bottom:28px">福祉や行政の手がなかなか届かない場所でも、猫をきっかけに人と人がつながり、長いあいだ解けなかった地域の悩みが、少しずつほどけはじめた例もあります。</p>
+
+      <div class="cards">
+        <div class="card">
+          <span class="tag">高齢の方の暮らし</span>
+          <h3>多頭飼育崩壊の背景</h3>
+          <p>たくさんの猫を飼いきれなくなる「多頭飼育崩壊」は、本人だけの問題ではありません。</p>
+        </div>
+        <div class="card">
+          <span class="tag green">福祉とのつながり</span>
+          <h3>現場同士の横連携</h3>
+          <p>社会福祉協議会など、福祉の現場と連携して動いています。</p>
+        </div>
+        <div class="card">
+          <span class="tag">地域の安心</span>
+          <h3>暮らしやすい環境へ</h3>
+          <p>不妊・去勢手術で、増えすぎて困る猫を減らしていくことは、住む人の安心にもつながります。</p>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:20px"><span class="placeholder">事例：場所や個人が分からない形で、了解を得てから掲載します</span></p>
+    </div>
+  </section>
+
+  <!-- 6. 猫を見つけたら -->
+  <section class="alt reveal" id="found">
+    <div class="container">
+      <div class="split-feature">
+        <div>
+          <p class="eyebrow">IF YOU FIND A CAT</p>
+          <h2>猫を見つけたあなたが、<br>最初の一歩です</h2>
+          <p class="lead">どうすればいいか分からなくても大丈夫。私たちが一緒に考えます。</p>
+          <p>手順のご案内、捕獲器などの道具の貸し出し、町の手術費補助金の手続きまで、見つけた方が無理なく動けるようにサポートします。</p>
+        </div>
+        <figure class="feature-photo">
+          <img src="img/cat-rest-photo.webp" alt="日なたのコンクリートで落ち着いてくつろぐサビ猫" width="1200" height="800" loading="lazy">
+          <figcaption class="photo-cap-badge">イメージ（生成）</figcaption>
+        </figure>
+      </div>
+
+      <div class="flow-steps cols-5" role="list" aria-label="見つけてから戻すまでの手順">
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">1</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+          <div><strong>見つける</strong><span>さくら耳か見てみる</span></div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">2</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
+          <div><strong>相談する</strong><span>フォームから連絡</span></div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">3</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-trap"/></svg>
+          <div><strong>捕獲器を借りる</strong><span>道具を貸し出します</span></div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">4</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-van"/></svg>
+          <div><strong>手術する</strong><span>補助金の案内も</span></div>
+        </div>
+        <div class="flow-card" role="listitem">
+          <span class="flow-num">5</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+          <div><strong>元の場所へ</strong><span>戻して見守る</span></div>
+        </div>
+      </div>
+
+      <ol class="steps-list">
+        <li>
+          <h3>まず様子を見る</h3>
+          <p>耳の先がV字にカットされた「さくら耳」の猫は、手術がすんでいる地域の猫です。</p>
+        </li>
+        <li>
+          <h3>相談する</h3>
+          <p>下の相談フォームから、地区と猫のようすを教えてください。手術の手配や補助金のこと、捕まえ方などをお伝えします。<span class="placeholder">手順の詳細はマニュアルから作成予定</span></p>
+        </li>
+        <li>
+          <h3>あなたが保護し、私たちが支える</h3>
+          <p>保護や手術までの流れを、見つけた人が進められるように、道具の貸し出しや助言でサポートします。</p>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <h3>見つけた人が動くことを、大切にしています</h3>
+        <p>ボランティア団体だけが抱え込むと、活動そのものが続かなくなってしまうからです。また、猫や猫にまつわる地域の課題に少し関わってみると、ご近所同士のつながりや、暮らす地域の再発見につながります。地域への関心や愛着が育ち、コミュニティの再構築のきっかけにもなると考えています。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 関わり方いろいろ -->
+  <section id="ways" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">WAYS TO JOIN</p>
+        <h2>関わり方は、いろいろあります</h2>
+        <p class="lead">無理しすぎず、得意なことで。知識で、動きで、お金で。一人が頑張るのではなく、少しずつ持ち寄る活動です。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="関わり方の絞り込み">
+        <button class="filter-chip is-active" type="button" data-filter-btn="all" aria-pressed="true">すべて（9）</button>
+        <button class="filter-chip" type="button" data-filter-btn="knowledge" aria-pressed="false">知識で</button>
+        <button class="filter-chip" type="button" data-filter-btn="money" aria-pressed="false">お金・物で</button>
+        <button class="filter-chip" type="button" data-filter-btn="action" aria-pressed="false">動きで・迎える</button>
+        <button class="filter-chip" type="button" data-filter-btn="work" aria-pressed="false">仕事で</button>
+      </div>
+
+      <div class="ways-grid">
+        <div class="way-card" data-way-cat="knowledge">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="way-lv">知識で</span></div>
+          <h3>知る・シェアする</h3>
+          <p>この活動のことを知り、SNSでシェアするのも立派な関わりです。</p>
+        </div>
+        <div class="way-card" data-way-cat="knowledge">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-flyer"/></svg><span class="way-lv">知識で</span></div>
+          <h3>チラシを置く</h3>
+          <p>お店や集会所にチラシを置いていただけると助かります。</p>
+        </div>
+        <div class="way-card" data-way-cat="knowledge">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-hall"/></svg><span class="way-lv">知識で</span></div>
+          <h3>議会を見守る・声を届ける</h3>
+          <p>議会でどう話されているかを知り、議員に思いを伝えることも力になります。</p>
+        </div>
+        <div class="way-card" data-way-cat="money">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg><span class="way-lv">お金で</span></div>
+          <h3>寄付・ふるさと納税</h3>
+          <p>手術代や医療費、フード代などに使わせていただきます。</p>
+        </div>
+        <div class="way-card" data-way-cat="money">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="way-lv">物で</span></div>
+          <h3>物資を届ける</h3>
+          <p>フード、猫砂、タオルなど。<span class="placeholder">いま必要な物リスト</span></p>
+        </div>
+        <div class="way-card" data-way-cat="action">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-hands"/></svg><span class="way-lv">動きで</span></div>
+          <h3>手を貸す</h3>
+          <p>捕獲や病院への送り迎え、一時預かりなど、できるときにできることを。</p>
+        </div>
+        <div class="way-card" data-way-cat="action">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-cat"/></svg><span class="way-lv">動きで</span></div>
+          <h3>見つけた猫を保護する</h3>
+          <p>見つけたあなたが動くことを、私たちが支えます。</p>
+        </div>
+        <div class="way-card" data-way-cat="action">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-home-heart"/></svg><span class="way-lv">迎える</span></div>
+          <h3>里親になる</h3>
+          <p>保護された猫を家族に迎えていただけませんか。</p>
+        </div>
+        <div class="way-card is-pro" data-way-cat="work">
+          <div class="way-top"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg><span class="way-lv">仕事で</span></div>
+          <h3>福祉・行政の現場から</h3>
+          <p>お仕事の中で気づいたことを、つないでください。<a href="gyosei.html">専用ページへ →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 里親募集 -->
+  <section class="alt reveal" id="adopt">
+    <div class="container">
+      <div class="split-feature">
+        <div>
+          <p class="eyebrow">ADOPTION</p>
+          <h2>里親募集</h2>
+          <p class="lead">里親募集の猫は、Instagramでお知らせしています。</p>
+          <div class="callout green" style="margin-bottom:20px">
+            <p><span class="placeholder">ここに Instagram（とおわ猫のかい）の投稿を表示</span></p>
+          </div>
+          <div class="btn-row">
+            <a class="btn secondary" href="#adopt" aria-disabled="true">Instagramを見る（リンク準備中）</a>
+          </div>
+        </div>
+        <figure class="feature-photo">
+          <img src="img/cat-adopt-photo.webp" alt="木の床に座り、こちらを見るキジトラ猫" width="1200" height="800" loading="lazy">
+          <figcaption class="photo-cap-badge">イメージ（生成）</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 寄付・ボランティア & 3つの団体 -->
+  <section id="support" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">SUPPORT</p>
+        <h2>寄付・ボランティア</h2>
+      </div>
+      <div class="cards cols-2">
+        <div class="card">
+          <span class="tag">寄付</span>
+          <h3>活動を支える</h3>
+          <p><span class="placeholder">振込先・ふるさと納税のページ（確認中）</span></p>
+        </div>
+        <div class="card">
+          <span class="tag green">ボランティア</span>
+          <h3>できるときに、できることを</h3>
+          <p><span class="placeholder">ボランティア申込フォーム（Googleフォーム予定）</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt reveal" id="groups">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">GROUPS</p>
+        <h2>3つの団体</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">旧窪川町</span>
+          <h3>わんにゃんプロジェクト</h3>
+          <p><span class="placeholder">紹介文（各団体より確認予定）</span></p>
+        </div>
+        <div class="card">
+          <span class="tag green">旧大正町</span>
+          <h3>大正にゃんにゃん</h3>
+          <p><span class="placeholder">紹介文（各団体より確認予定）</span></p>
+        </div>
+        <div class="card">
+          <span class="tag">旧十和村</span>
+          <h3>とおわ猫のかい</h3>
+          <p><span class="placeholder">紹介文（各団体より確認予定）</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 相談・お問い合わせ -->
+  <section id="contact" class="reveal">
+    <div class="container-narrow">
+      <div class="sec-head">
+        <p class="eyebrow">CONTACT</p>
+        <h2>相談・お問い合わせ</h2>
+        <p class="lead">猫を見つけた方、まずは不安なことからお聞かせください。</p>
+      </div>
+
+      <div class="relief-grid">
+        <div class="relief-item">
+          <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
+          <div><b>一緒に考えます</b><span>やり方が分からなくても大丈夫</span></div>
+        </div>
+        <div class="relief-item">
+          <svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>
+          <div><b>手術費の補助金あり</b><span>手続きもご案内します</span></div>
+        </div>
+        <div class="relief-item">
+          <svg class="ico" aria-hidden="true"><use href="#i-trap"/></svg>
+          <div><b>道具をお貸しします</b><span>捕獲器などの貸し出し</span></div>
+        </div>
+      </div>
+
+      <div class="faq-list" aria-label="よくあるご質問">
+        <details class="faq-item">
+          <summary>捕まえたことがないのですが、大丈夫でしょうか？</summary>
+          <div class="faq-body">大丈夫です。捕獲器の貸し出しとあわせて、設置のしかたや手術当日までの流れをお伝えします。まずは地区と猫のようすをお知らせください。</div>
+        </details>
+        <details class="faq-item">
+          <summary>手術にかかる費用は、どれくらいでしょうか？</summary>
+          <div class="faq-body">四万十町では、飼い主のいない猫の不妊・去勢手術費の補助制度（メス1匹上限15,000円、オス1匹上限10,000円）があります。利用方法もご案内しています。</div>
+        </details>
+      </div>
+
+      <div class="before-form">
+        <p style="margin-bottom:8px"><strong>お送りいただく前に</strong></p>
+        <p>私たちは、猫の保護の代行はしていません。見つけた方が保護や手術を進められるよう、方法や手続きのご案内、道具の貸し出しなどでお手伝いしています。</p>
+      </div>
+
+      <div class="table-card" style="text-align:center;padding:30px 20px">
+        <p style="margin:0"><span class="placeholder">相談フォーム（Googleフォーム予定）</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. 福祉・行政・議会関係の方へ -->
+  <section class="pro-band" id="pro">
+    <div class="container-narrow">
+      <p class="eyebrow">FOR PROFESSIONALS</p>
+      <h2>福祉・行政・議会関係の方へ</h2>
+      <p>お仕事の中で「猫のことで困っている家・地域」に出会ったら、協働しませんか？<br>協働する、横連携することでしか解決できない問題もあります。</p>
+      <p class="note">協働の仕組み、年度ごとの数字、クラウドファンディングの実績をまとめています。</p>
+      <a class="btn white" href="gyosei.html">福祉・行政・議会関係の方へのページを見る →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong>四万十町 猫と人の連絡会（仮）</strong>
+        <div>わんにゃんプロジェクト（旧窪川町）・大正にゃんにゃん（旧大正町）・とおわ猫のかい（旧十和村）<br>四万十町 環境水道課と協働</div>
+      </div>
+      <div class="footer-links">
+        <a href="#top">トップ</a>
+        <a href="gyosei.html">福祉・行政・議会の方へ</a>
+        <a href="sekkei.html">設計シート（メンバー向け）</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="back-to-top" href="#top" aria-label="ページの先頭へ戻る">↑</a>
+
+<script src="app.js" defer></script>
+</body>
+</html>
