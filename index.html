@@ -41,6 +41,86 @@
       display: block;
     }
 
+    /* ===== 用途別カテゴリフォルダ（アコーディオン） ===== */
+    .works-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .works-group {
+      border: 1px solid rgba(192, 122, 74, 0.28);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+    }
+    .works-group__summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      user-select: none;
+      transition: background 0.18s;
+    }
+    .works-group__summary::-webkit-details-marker { display: none; }
+    .works-group__summary:hover {
+      background: rgba(192, 122, 74, 0.08);
+    }
+    .works-group__title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .works-group__count {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(192, 122, 74, 0.14);
+      color: #9e5c30;
+    }
+    .works-group__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8a7b72;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .works-group__toggle::before {
+      content: '開く';
+    }
+    .works-group[open] .works-group__toggle::before {
+      content: '閉じる';
+    }
+    .works-group__toggle i {
+      transition: transform 0.2s;
+    }
+    .works-group[open] .works-group__toggle i {
+      transform: rotate(180deg);
+    }
+    .works-group__body {
+      padding: 4px 18px 20px;
+    }
+    .works-group__note {
+      font-size: 13px;
+      color: #7a6860;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    @media (max-width: 640px) {
+      .works-group__summary { padding: 14px 14px; font-size: 14.5px; }
+      .works-group__body { padding: 4px 12px 16px; }
+    }
+
     /* LINEのQRコード：スマホでは自分の画面のQRを読めないので、パソコン幅でだけ出す */
     .contact__qr { display: none; }
     @media (min-width: 768px) {
@@ -165,455 +245,525 @@
         <button class="works-tab" data-filter="community">🤝 地域活動 <span class="tab-count" id="count-community"></span></button>
       </div>
 
-      <div class="works__grid" id="works-grid">
+      <div class="works-groups" id="works-groups">
 
-        <!-- O01 仕入帳の電子化（業務設計） -->
-        <div class="work-card" data-category="office">
-          <div class="work-card__preview">
-            <img src="img/work-o01-shiirecho.jpg" alt="仕入帳の電子化・業務設計のイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
-              <span class="work-card__number">O01</span>
-            </div>
-            <h3 class="work-card__title">仕入帳の電子化 設計（建設業・社名非公開）</h3>
-            <p class="work-card__desc">社内で使ってきたExcelの仕入帳を活かしたまま、紙の請求書からデータ化・運用するための業務設計。入力を始める前に、まず壊れない手順のほうを作りました。原本は退避してから触る／読み取ったデータは中間シートで検算してから貼る／既存の数式には手を入れない。2026年着手、進行中の案件です。</p>
-            <div class="work-card__tags">
-              <span>業務設計</span><span>経理事務</span><span>Excel</span><span>OCR・データ化</span>
-            </div>
-          </div>
-        </div>
+        <!-- グループ1：事務・業務設計（最初から開く） -->
+        <details class="works-group" open data-default-open="true">
+          <summary class="works-group__summary">
+            <span class="works-group__title">🗂️ 事務・業務設計・仕組み化 <span class="works-group__count">4件</span></span>
+            <span class="works-group__toggle"><i class="fas fa-chevron-down"></i></span>
+          </summary>
+          <div class="works-group__body">
+            <p class="works-group__note">帳簿・受発注・引き継ぎなど、現場のやり方に合わせた手順づくりや小さな業務ツールの試作・運用支援です。</p>
+            <div class="works__grid">
 
-        <!-- O02 受発注・出荷管理の仕組み化と運用支援（食品加工業・社名非公開） -->
-        <div class="work-card" data-category="office">
-          <div class="work-card__preview">
-            <img src="img/work-o02-juhachu.jpg" alt="受発注・出荷管理の仕組み化と運用支援のイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
-              <span class="work-card__number">O02</span>
-            </div>
-            <h3 class="work-card__title">受発注・出荷管理の仕組み化と運用支援（食品加工業・社名非公開）</h3>
-            <p class="work-card__desc">LINE・チャット・メールなど複数の窓口から届く注文を整理し、出荷状況一覧の整備、現場向けの小さな発注アシストアプリ（ツール）の試作・運用改善、月次締め資料の突き合わせまでを継続支援しています。現場の連絡の流れを変えすぎず、抜け漏れを防ぐ手順づくりを心がけています。</p>
-            <div class="work-card__tags">
-              <span>受発注管理</span><span>業務ツール試作</span><span>スプレッドシート</span><span>AI活用</span>
-            </div>
-          </div>
-        </div>
+              <!-- O01 仕入帳の電子化（業務設計） -->
+              <div class="work-card" data-category="office">
+                <div class="work-card__preview">
+                  <img src="img/work-o01-shiirecho.jpg" alt="仕入帳の電子化・業務設計のイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
+                    <span class="work-card__number">O01</span>
+                  </div>
+                  <h3 class="work-card__title">仕入帳の電子化 設計（建設業・社名非公開）</h3>
+                  <p class="work-card__desc">社内で使ってきたExcelの仕入帳を活かしたまま、紙の請求書からデータ化・運用するための業務設計。入力を始める前に、まず壊れない手順のほうを作りました。原本は退避してから触る／読み取ったデータは中間シートで検算してから貼る／既存の数式には手を入れない。2026年着手、進行中の案件です。</p>
+                  <div class="work-card__tags">
+                    <span>業務設計</span><span>経理事務</span><span>Excel</span><span>OCR・データ化</span>
+                  </div>
+                </div>
+              </div>
 
-        <!-- 21 四万十町 保護猫連絡会サイト（制作案） -->
-        <a href="https://tetiteti36-wq.github.io/portfolio/hn-shimanto-9m2x/" target="_blank" rel="noopener" class="work-card" data-category="web community">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/portfolio/hn-shimanto-9m2x/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">21</span>
-            </div>
-            <h3 class="work-card__title">四万十町 保護猫連絡会・TNR活動サイト（制作案・たたき台）</h3>
-            <p class="work-card__desc">地域猫・TNR活動に取り組む団体と住民・行政をつなぐためのWebサイト<strong>制作案（たたき台）</strong>です。猫を見つけた人・相談したい人・支援したい人など立場別の導線と、活動実績・よくある質問をスマートフォンでも迷わず探せる構成で設計しました。</p>
-            <div class="work-card__tags">
-              <span>制作案・たたき台</span><span>TNR・地域猫</span><span>情報設計</span><span>AI活用</span>
-            </div>
-            <span class="work-card__link">制作案を見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- O02 受発注・出荷管理の仕組み化と運用支援（食品加工業・社名非公開） -->
+              <div class="work-card" data-category="office">
+                <div class="work-card__preview">
+                  <img src="img/work-o02-juhachu.jpg" alt="受発注・出荷管理の仕組み化と運用支援のイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
+                    <span class="work-card__number">O02</span>
+                  </div>
+                  <h3 class="work-card__title">受発注・出荷管理の仕組み化と運用支援（食品加工業・社名非公開）</h3>
+                  <p class="work-card__desc">LINE・チャット・メールなど複数の窓口から届く注文を整理し、出荷状況一覧の整備、現場向けの小さな発注アシストアプリ（ツール）の試作・運用改善、月次締め資料の突き合わせまでを継続支援しています。現場の連絡の流れを変えすぎず、抜け漏れを防ぐ手順づくりを心がけています。</p>
+                  <div class="work-card__tags">
+                    <span>受発注管理</span><span>業務ツール試作</span><span>スプレッドシート</span><span>AI活用</span>
+                  </div>
+                </div>
+              </div>
 
-        <!-- 20 響きを届けるトークセン 和香 -->
-        <a href="https://waka-toksen.com/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://waka-toksen.com/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">20</span>
-            </div>
-            <h3 class="work-card__title">響きを届けるトークセン 和香</h3>
-            <p class="work-card__desc">高知県四万十町を拠点に活動するトークセン施術者のサイト。施術の内容と料金、セルフトークセン「kuksa」の案内を、スマートフォンでも探しやすい形に整理しました。公開時の独自ドメイン接続や、SNSで共有したときの表示、アクセス解析の設定まで担当しています。</p>
-            <div class="work-card__tags">
-              <span>個人事業のサイト</span><span>情報設計</span><span>独自ドメイン接続</span><span>AI活用</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- O03 委託事業の運営事務 -->
+              <div class="work-card" data-category="office">
+                <div class="work-card__preview">
+                  <img src="img/work-o03-itaku.jpg" alt="図書・公園機能の委託事業運営のイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
+                    <span class="work-card__number">O03</span>
+                  </div>
+                  <h3 class="work-card__title">委託事業の運営事務（図書・公園機能の提供）</h3>
+                  <p class="work-card__desc">四万十町で図書・公園機能を提供する活動を、委託事業として運営しています。契約、予算の執行、実績の報告までを年度で回す立場です。制度側が求める書式と、現場で実際に起きることの、両方が見える位置にいます。</p>
+                  <div class="work-card__tags">
+                    <span>委託事業</span><span>予算・実績報告</span><span>行政対応</span><span>年度処理</span>
+                  </div>
+                </div>
+              </div>
 
-        <!-- 19 ライダーズイン四万十 -->
-        <a href="https://ridersin40010.github.io/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://ridersin40010.github.io/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">19</span>
-            </div>
-            <h3 class="work-card__title">ライダーズイン四万十 サイト</h3>
-            <p class="work-card__desc">更新が止まっていた旧サイトの管理アカウントを調べて復旧し、四万十川のほとりの宿のサイトを新しく制作しました。デザイナーのパンフレットとカンプをWebに展開し、スマートフォンの改行や電話予約への導線を調整。Googleビジネスプロフィールの整備と、宿の名義で引き継げる体制づくりも担当しています。</p>
-            <div class="work-card__tags">
-              <span>宿泊施設のサイト</span><span>スマホ対応</span><span>引き継ぎ設計</span><span>AI活用</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- O04 謝金・領収書処理 -->
+              <div class="work-card" data-category="office">
+                <div class="work-card__preview">
+                  <img src="img/work-o04-shakin.jpg" alt="指導謝金・領収書の年度処理のイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
+                    <span class="work-card__number">O04</span>
+                  </div>
+                  <h3 class="work-card__title">指導謝金・領収書の年度処理（令和7年度）</h3>
+                  <p class="work-card__desc">地域の子ども向け教室の運営にともなう指導謝金の明細作成と、領収書の管理。年度単位で集計し、そのまま報告に使える形で保管しています。小さな金額を、あとから誰でも確認できる状態にしておく仕事です。</p>
+                  <div class="work-card__tags">
+                    <span>経理事務</span><span>明細作成</span><span>領収書管理</span><span>年度処理</span>
+                  </div>
+                </div>
+              </div>
 
-        <!-- 04 十和ガイド -->
-        <!-- 18 里山みのり舎（架空デモ） -->
-        <a href="https://satoyama-minori-demo.tetiteti36.chatgpt.site/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://satoyama-minori-demo.tetiteti36.chatgpt.site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">18</span>
             </div>
-            <h3 class="work-card__title">会社概要資料のWeb化｜里山みのり舎（架空デモ）</h3>
-            <p class="work-card__desc">会社概要資料にある団体の目的・事業・実績・連絡先を整理し、名刺代わりに共有できるWebサイトへ展開した制作デモです。サイトから詳しい会社案内資料も開けます。<strong>団体・人物・地域・数値は架空で、写真・イラストはAI生成</strong>です。</p>
-            <div class="work-card__tags">
-              <span>会社概要のWeb化</span><span>情報整理</span><span>AI活用</span><span>架空デモ</span>
-            </div>
-            <span class="work-card__link">デモを見る <i class="fas fa-arrow-right"></i></span>
           </div>
-        </a>
+        </details>
 
-        <a href="https://genuine-sfogliatella-c53cd0.netlify.app/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://genuine-sfogliatella-c53cd0.netlify.app/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">04</span>
-            </div>
-            <h3 class="work-card__title">四万十町十和 食事処・宿泊ガイド</h3>
-            <p class="work-card__desc">十和の飲食・宿泊情報を「訪れる人、紹介したい人に使ってもらえる形」で整理した地域ガイドサイト。情報が散在しがちなエリアの情報設計。準備中。</p>
-            <div class="work-card__tags">
-              <span>地域情報設計</span><span>静的サイト</span><span>AI活用</span><span>Netlify</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+        <!-- グループ2：お店・個人事業・団体のWebサイト（最初から開く） -->
+        <details class="works-group" open data-default-open="true">
+          <summary class="works-group__summary">
+            <span class="works-group__title">🌐 お店・個人事業・団体のWebサイト <span class="works-group__count">6件</span></span>
+            <span class="works-group__toggle"><i class="fas fa-chevron-down"></i></span>
+          </summary>
+          <div class="works-group__body">
+            <p class="works-group__note">お店・宿・個人事業・地域団体の公式サイトです。スマホでの見やすさと、運用・引き継ぎのしやすさを重視しています。</p>
+            <div class="works__grid">
 
-        <!-- 01 FIORE -->
-        <a href="https://fiore-site.pages.dev/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://fiore-site.pages.dev/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">01</span>
-            </div>
-            <h3 class="work-card__title">伊酒屋FIORE Webサイト</h3>
-            <p class="work-card__desc">インスタ運用メインのオーナーのニーズに合わせた、更新不要・メンテナンスフリーの静的サイト。SNS連携を前提とした情報設計が特徴。</p>
-            <div class="work-card__tags">
-              <span>Webディレクション</span><span>静的サイト</span><span>AI活用</span><span>Cloudflare Pages</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 20 響きを届けるトークセン 和香 -->
+              <a href="https://waka-toksen.com/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://waka-toksen.com/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">20</span>
+                  </div>
+                  <h3 class="work-card__title">響きを届けるトークセン 和香</h3>
+                  <p class="work-card__desc">高知県四万十町を拠点に活動するトークセン施術者のサイト。施術の内容と料金、セルフトークセン「kuksa」の案内を、スマートフォンでも探しやすい形に整理しました。公開時の独自ドメイン接続や、SNSで共有したときの表示、アクセス解析の設定まで担当しています。</p>
+                  <div class="work-card__tags">
+                    <span>個人事業のサイト</span><span>情報設計</span><span>独自ドメイン接続</span><span>AI活用</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 03 育つ会とおわ 広報紙アーカイブ -->
-        <a href="https://morning-credit-7f7f.tetiteti36.workers.dev/" target="_blank" rel="noopener" class="work-card" data-category="web office">
-          <div class="work-card__preview">
-            <iframe src="https://morning-credit-7f7f.tetiteti36.workers.dev/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">03</span>
-            </div>
-            <h3 class="work-card__title">育つ会とおわ 広報紙アーカイブ</h3>
-            <p class="work-card__desc">60号分の広報紙PDFを極限まで圧縮・高速配信。どんな端末からでもスムーズにアクセスできるバリアフリーなUX設計。</p>
-            <div class="work-card__tags">
-              <span>UX設計</span><span>アーカイブ</span><span>パフォーマンス最適化</span><span>Cloudflare Workers</span><span>GitHub Actions</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 19 ライダーズイン四万十 -->
+              <a href="https://ridersin40010.github.io/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://ridersin40010.github.io/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">19</span>
+                  </div>
+                  <h3 class="work-card__title">ライダーズイン四万十 サイト</h3>
+                  <p class="work-card__desc">更新が止まっていた旧サイトの管理アカウントを調べて復旧し、四万十川のほとりの宿のサイトを新しく制作しました。デザイナーのパンフレットとカンプをWebに展開し、スマートフォンの改行や電話予約への導線を調整。Googleビジネスプロフィールの整備と、宿の名義で引き継げる体制づくりも担当しています。</p>
+                  <div class="work-card__tags">
+                    <span>宿泊施設のサイト</span><span>スマホ対応</span><span>引き継ぎ設計</span><span>AI活用</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 02 議会ナビ -->
-        <a href="https://tetiteti36-wq.github.io/shimantochou-gikai/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/shimantochou-gikai/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">02</span>
-            </div>
-            <h3 class="work-card__title">議会ナビ（四万十町議会）</h3>
-            <p class="work-card__desc">公式HPの更新を自動検知し、情報の同期・LINE通知まで行うフルオートのシビックテックサイト。「住民の使いやすさ」から逆算したシステム。</p>
-            <div class="work-card__tags">
-              <span>シビックテック</span><span>自動化</span><span>GAS / LINE通知</span><span>GitHub Pages</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 01 FIORE -->
+              <a href="https://fiore-site.pages.dev/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://fiore-site.pages.dev/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">01</span>
+                  </div>
+                  <h3 class="work-card__title">伊酒屋FIORE Webサイト</h3>
+                  <p class="work-card__desc">インスタ運用メインのオーナーのニーズに合わせた、更新不要・メンテナンスフリーの静的サイト。SNS連携を前提とした情報設計が特徴。</p>
+                  <div class="work-card__tags">
+                    <span>Webディレクション</span><span>静的サイト</span><span>AI活用</span><span>Cloudflare Pages</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 17 引継ぎガイドの型 -->
-        <a href="https://tetiteti36-wq.github.io/towa-houkago-hikitsugi/model/" target="_blank" rel="noopener" class="work-card" data-category="web office">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/towa-houkago-hikitsugi/model/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">17</span>
-            </div>
-            <h3 class="work-card__title">引継ぎガイドの型（放課後子ども教室）</h3>
-            <p class="work-card__desc">役員が毎年入れ替わる現場で、引き継ぎを成立させるために作った実物の型。恒久マニュアルと実録ログの2ページに分け、全項目に参照元を付け、手順だけでなく「なぜやるか」を残す設計。※個人名・共有リンクを伏せた型紹介版。</p>
-            <div class="work-card__tags">
-              <span>属人化の解消</span><span>ドキュメント設計</span><span>引き継ぎ</span><span>GitHub Pages</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 06 とおわのお茶堂 -->
+              <a href="https://tetiteti36-wq.github.io/towaochadou-site/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/towaochadou-site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">06</span>
+                  </div>
+                  <h3 class="work-card__title">とおわのお茶堂 サイト</h3>
+                  <p class="work-card__desc">空き家を活用した「地域の交流拠点」サイト。FIORE同様、インスタメインのオーナーのニーズに合わせた、更新不要・メンテナンスフリーのサイト。</p>
+                  <div class="work-card__tags">
+                    <span>交流拠点</span><span>地域</span><span>静的サイト</span><span>HTML/CSS</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 06 とおわのお茶堂 -->
-        <a href="https://tetiteti36-wq.github.io/towaochadou-site/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/towaochadou-site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">06</span>
-            </div>
-            <h3 class="work-card__title">とおわのお茶堂 サイト</h3>
-            <p class="work-card__desc">空き家を活用した「地域の交流拠点」サイト。FIORE同様、インスタメインのオーナーのニーズに合わせた、更新不要・メンテナンスフリーのサイト。</p>
-            <div class="work-card__tags">
-              <span>交流拠点</span><span>地域</span><span>静的サイト</span><span>HTML/CSS</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 07 旧小鳩美術部 -->
+              <a href="https://tetiteti36-wq.github.io/kobato-art-site/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/kobato-art-site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">07</span>
+                  </div>
+                  <h3 class="work-card__title">旧小鳩美術部 サイト</h3>
+                  <p class="work-card__desc">四万十町十和地域の子どもたちの創造力を育む「旧小鳩美術部」の公式サイト。活動の世界観を伝え、地域の文化活動の記録と発信の場として設計しました。</p>
+                  <div class="work-card__tags">
+                    <span>地域文化</span><span>子ども・教育</span><span>静的サイト</span><span>HTML/CSS</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 07 旧小鳩美術部 -->
-        <a href="https://tetiteti36-wq.github.io/kobato-art-site/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/kobato-art-site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">07</span>
-            </div>
-            <h3 class="work-card__title">旧小鳩美術部 サイト</h3>
-            <p class="work-card__desc">四万十町十和地域の子どもたちの創造力を育む「旧小鳩美術部」の公式サイト。活動の世界観を伝え、地域の文化活動の記録と発信の場として設計しました。</p>
-            <div class="work-card__tags">
-              <span>地域文化</span><span>子ども・教育</span><span>静的サイト</span><span>HTML/CSS</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 21 四万十町 保護猫連絡会サイト（制作案） -->
+              <a href="https://tetiteti36-wq.github.io/portfolio/hn-shimanto-9m2x/" target="_blank" rel="noopener" class="work-card" data-category="web community">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/portfolio/hn-shimanto-9m2x/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">21</span>
+                  </div>
+                  <h3 class="work-card__title">四万十町 保護猫連絡会・TNR活動サイト（制作案・たたき台）</h3>
+                  <p class="work-card__desc">地域猫・TNR活動に取り組む団体と住民・行政をつなぐためのWebサイト<strong>制作案（たたき台）</strong>です。猫を見つけた人・相談したい人・支援したい人など立場別の導線と、活動実績・よくある質問をスマートフォンでも迷わず探せる構成で設計しました。</p>
+                  <div class="work-card__tags">
+                    <span>制作案・たたき台</span><span>TNR・地域猫</span><span>情報設計</span><span>AI活用</span>
+                  </div>
+                  <span class="work-card__link">制作案を見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 16 活動報告書のWeb公開 -->
-        <a href="https://tetiteti36-wq.github.io/kirin-kobato-2026/" target="_blank" rel="noopener" class="work-card" data-category="web office">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/kirin-kobato-2026/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">16</span>
             </div>
-            <h3 class="work-card__title">活動報告書のWeb公開（助成事業の記録サイト）</h3>
-            <p class="work-card__desc">紙やPDFで提出して終わりだった助成事業の活動報告を、URLひとつで誰でも読める形に。開催のたびに記事を追加していける構成で、助成元・地域・保護者へ同じ場所から継続的に届けられます。</p>
-            <div class="work-card__tags">
-              <span>活動報告・記録</span><span>助成事業</span><span>静的サイト</span><span>継続更新</span>
-            </div>
-            <span class="work-card__link">記録サイトを見る <i class="fas fa-arrow-right"></i></span>
           </div>
-        </a>
+        </details>
 
-        <!-- 二ヶ月の会 プレゼン資料（Web版） -->
-        <a href="https://tetiteti36-wq.github.io/nikagetsu-no-kai-proposal-demo/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/nikagetsu-no-kai-proposal-demo/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">14</span>
-            </div>
-            <h3 class="work-card__title">支援のお願い プレゼン資料（Web版）</h3>
-            <p class="work-card__desc">地域コミュニティ向けの提案内容を、ブラウザで閲覧できるWebプレゼン資料に。紙のスライドではなく、URLひとつで共有・更新できる形に設計しました。</p>
-            <div class="work-card__tags">
-              <span>プレゼン資料</span><span>Web制作</span><span>コミュニティ</span>
-            </div>
-            <span class="work-card__link">資料を見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+        <!-- グループ3：資料・報告・引き継ぎのWeb化（折りたたみ） -->
+        <details class="works-group" data-default-open="false">
+          <summary class="works-group__summary">
+            <span class="works-group__title">📄 名刺・パンフ・資料・報告・引き継ぎのWeb化 <span class="works-group__count">4件</span></span>
+            <span class="works-group__toggle"><i class="fas fa-chevron-down"></i></span>
+          </summary>
+          <div class="works-group__body">
+            <p class="works-group__note">会社案内・プレゼン資料・助成金の活動報告書・引き継ぎマニュアルなど、紙やPDFをURLひとつで共有できる形にした事例です。</p>
+            <div class="works__grid">
 
-        <!-- 09 キャラクター図鑑 -->
-        <a href="https://tetiteti36-wq.github.io/chara-zukan/" target="_blank" rel="noopener" class="work-card" data-category="design">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/chara-zukan/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-design">🎨 デザイン</span>
-              <span class="work-card__number">09</span>
-            </div>
-            <h3 class="work-card__title">キャラクターを使ったコンテンツ制作・展開</h3>
-            <p class="work-card__desc">オリジナルキャラクターを起点に、LINEスタンプ40種の商品化と、家計管理という身近だけど難しいテーマを描く連載マンガへ展開した制作例。キャラクターづくりから、発信・コンテンツ化までご相談に対応できます。</p>
-            <div class="work-card__tags">
-              <span>キャラクターデザイン</span><span>LINEスタンプ制作</span><span>マンガ化</span>
-            </div>
-            <span class="work-card__link">制作例を見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 18 里山みのり舎（架空デモ） -->
+              <a href="https://satoyama-minori-demo.tetiteti36.chatgpt.site/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://satoyama-minori-demo.tetiteti36.chatgpt.site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">18</span>
+                  </div>
+                  <h3 class="work-card__title">会社概要資料のWeb化｜里山みのり舎（架空デモ）</h3>
+                  <p class="work-card__desc">会社概要資料にある団体の目的・事業・実績・連絡先を整理し、名刺代わりに共有できるWebサイトへ展開した制作デモです。サイトから詳しい会社案内資料も開けます。<strong>団体・人物・地域・数値は架空で、写真・イラストはAI生成</strong>です。</p>
+                  <div class="work-card__tags">
+                    <span>会社概要のWeb化</span><span>情報整理</span><span>AI活用</span><span>架空デモ</span>
+                  </div>
+                  <span class="work-card__link">デモを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- オーケストラ招致イベントサイト -->
-        <a href="https://tetiteti36-wq.github.io/shimanto-orchestra-project-renewal-preview/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/shimanto-orchestra-project-renewal-preview/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">15</span>
-            </div>
-            <h3 class="work-card__title">オーケストラ公演 招致イベントサイト（非公式）</h3>
-            <p class="work-card__desc">地域に本格的なクラシック演奏会を招くプロジェクトを周囲の方へ紹介するため、個人で制作した非公式のデザイン制作例です（主催者からの依頼・監修は受けていません）。公演の魅力と参加導線を整理し、地域文化イベントの情報発信の形を提案しました。</p>
-            <div class="work-card__tags">
-              <span>非公式・自主制作</span><span>イベントサイト</span><span>地域文化</span><span>情報設計</span>
-            </div>
-            <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 14 二ヶ月の会 プレゼン資料（Web版） -->
+              <a href="https://tetiteti36-wq.github.io/nikagetsu-no-kai-proposal-demo/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/nikagetsu-no-kai-proposal-demo/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">14</span>
+                  </div>
+                  <h3 class="work-card__title">支援のお願い プレゼン資料（Web版）</h3>
+                  <p class="work-card__desc">地域コミュニティ向けの提案内容を、ブラウザで閲覧できるWebプレゼン資料に。紙のスライドではなく、URLひとつで共有・更新できる形に設計しました。</p>
+                  <div class="work-card__tags">
+                    <span>プレゼン資料</span><span>Web制作</span><span>コミュニティ</span>
+                  </div>
+                  <span class="work-card__link">資料を見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- Webアルバム共有サービス（制作デモ） -->
-        <a href="https://tetiteti36-wq.github.io/album-demo/" target="_blank" rel="noopener" class="work-card" data-category="web">
-          <div class="work-card__preview">
-            <iframe src="https://tetiteti36-wq.github.io/album-demo/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-            <div class="preview-overlay"></div>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-web">🌐 Web</span>
-              <span class="work-card__number">13</span>
-            </div>
-            <h3 class="work-card__title">Webアルバム共有サービス（制作デモ）</h3>
-            <p class="work-card__desc">LINE・みてねの隙間を埋める「半私的共有」Webアルバム。写真と物語を雑誌・旅しおり風UIで届ける、贈り物のような体験。実際の納品物はプライバシー保護のため非公開のため、登場人物を仮名・写真をAI生成画像に置き換えた制作デモを公開しています。</p>
-            <div class="work-card__tags">
-              <span>Webアルバム</span><span>UX設計</span><span>プライバシー設計</span><span>Cloudflare Workers</span>
-            </div>
-            <span class="work-card__link">デモを見る <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+              <!-- 16 活動報告書のWeb公開 -->
+              <a href="https://tetiteti36-wq.github.io/kirin-kobato-2026/" target="_blank" rel="noopener" class="work-card" data-category="web office">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/kirin-kobato-2026/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">16</span>
+                  </div>
+                  <h3 class="work-card__title">活動報告書のWeb公開（助成事業の記録サイト）</h3>
+                  <p class="work-card__desc">紙やPDFで提出して終わりだった助成事業の活動報告を、URLひとつで誰でも読める形に。開催のたびに記事を追加していける構成で、助成元・地域・保護者へ同じ場所から継続的に届けられます。</p>
+                  <div class="work-card__tags">
+                    <span>活動報告・記録</span><span>助成事業</span><span>静的サイト</span><span>継続更新</span>
+                  </div>
+                  <span class="work-card__link">記録サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- W01 図書館雑誌 -->
-        <div class="work-card" data-category="writing">
-          <div class="work-card__preview">
-            <img src="img/work-w01-toshokan.jpg" alt="図書館雑誌 寄稿論考のイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-writing">✍️ ライティング</span>
-              <span class="work-card__number">W01</span>
-            </div>
-            <h3 class="work-card__title">図書館雑誌（日本図書館協会）2026年6月号 寄稿論考</h3>
-            <p class="work-card__desc">特集「みんなで考え、つくり、育てる図書館の未来」に、市民の立場からの執筆依頼を受けて寄稿。「市民と図書館の未来プロジェクト」への期待と、これからの図書館のあり方についての論考。</p>
-            <div class="work-card__tags">
-              <span>依頼執筆</span><span>論考</span><span>図書館</span><span>地域実践</span>
-            </div>
-          </div>
-        </div>
+              <!-- 17 引継ぎガイドの型 -->
+              <a href="https://tetiteti36-wq.github.io/towa-houkago-hikitsugi/model/" target="_blank" rel="noopener" class="work-card" data-category="web office">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/towa-houkago-hikitsugi/model/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">17</span>
+                  </div>
+                  <h3 class="work-card__title">引継ぎガイドの型（放課後子ども教室）</h3>
+                  <p class="work-card__desc">役員が毎年入れ替わる現場で、引き継ぎを成立させるために作った実物の型。恒久マニュアルと実録ログの2ページに分け、全項目に参照元を付け、手順だけでなく「なぜやるか」を残す設計。※個人名・共有リンクを伏せた型紹介版。</p>
+                  <div class="work-card__tags">
+                    <span>属人化の解消</span><span>ドキュメント設計</span><span>引き継ぎ</span><span>GitHub Pages</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- W02 こどもの図書館 -->
-        <div class="work-card" data-category="writing">
-          <div class="work-card__preview">
-            <img src="img/work-w02-kodomo.jpg" alt="こどもの図書館 論考のイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-writing">✍️ ライティング</span>
-              <span class="work-card__number">W02</span>
-            </div>
-            <h3 class="work-card__title">こどもの図書館（児童図書館研究会機関誌）2024年9月号 論考</h3>
-            <p class="work-card__desc">特集「子どもの読書の権利は守られているか」への執筆依頼に応えた論考。子どもの読書環境と、議会・政治・環境である大人としての関わりについて、四万十での活動をもとに執筆。</p>
-            <div class="work-card__tags">
-              <span>依頼執筆</span><span>論考</span><span>児童図書館</span><span>地域実践</span>
             </div>
           </div>
-        </div>
+        </details>
 
-        <!-- O03 委託事業の運営事務 -->
-        <div class="work-card" data-category="office">
-          <div class="work-card__preview">
-            <img src="img/work-o03-itaku.jpg" alt="図書・公園機能の委託事業運営のイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
-              <span class="work-card__number">O03</span>
-            </div>
-            <h3 class="work-card__title">委託事業の運営事務（図書・公園機能の提供）</h3>
-            <p class="work-card__desc">四万十町で図書・公園機能を提供する活動を、委託事業として運営しています。契約、予算の執行、実績の報告までを年度で回す立場です。制度側が求める書式と、現場で実際に起きることの、両方が見える位置にいます。</p>
-            <div class="work-card__tags">
-              <span>委託事業</span><span>予算・実績報告</span><span>行政対応</span><span>年度処理</span>
-            </div>
-          </div>
-        </div>
+        <!-- グループ4：地域の情報・アーカイブ・イベント・Webアルバム（折りたたみ） -->
+        <details class="works-group" data-default-open="false">
+          <summary class="works-group__summary">
+            <span class="works-group__title">🗺️ 地域に根ざした仕組み・アーカイブ・Webアルバム <span class="works-group__count">5件</span></span>
+            <span class="works-group__toggle"><i class="fas fa-chevron-down"></i></span>
+          </summary>
+          <div class="works-group__body">
+            <p class="works-group__note">議会情報の自動通知や地域ガイド、広報紙アーカイブ、限定共有のWebアルバムなど、課題に合わせて仕組みから作ったサイトです。</p>
+            <div class="works__grid">
 
-        <!-- O04 謝金・領収書処理 -->
-        <div class="work-card" data-category="office">
-          <div class="work-card__preview">
-            <img src="img/work-o04-shakin.jpg" alt="指導謝金・領収書の年度処理のイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
-              <span class="work-card__number">O04</span>
-            </div>
-            <h3 class="work-card__title">指導謝金・領収書の年度処理（令和7年度）</h3>
-            <p class="work-card__desc">地域の子ども向け教室の運営にともなう指導謝金の明細作成と、領収書の管理。年度単位で集計し、そのまま報告に使える形で保管しています。小さな金額を、あとから誰でも確認できる状態にしておく仕事です。</p>
-            <div class="work-card__tags">
-              <span>経理事務</span><span>明細作成</span><span>領収書管理</span><span>年度処理</span>
-            </div>
-          </div>
-        </div>
+              <!-- 02 議会ナビ -->
+              <a href="https://tetiteti36-wq.github.io/shimantochou-gikai/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/shimantochou-gikai/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">02</span>
+                  </div>
+                  <h3 class="work-card__title">議会ナビ（四万十町議会）</h3>
+                  <p class="work-card__desc">公式HPの更新を自動検知し、情報の同期・LINE通知まで行うフルオートのシビックテックサイト。「住民の使いやすさ」から逆算したシステム。</p>
+                  <div class="work-card__tags">
+                    <span>シビックテック</span><span>自動化</span><span>GAS / LINE通知</span><span>GitHub Pages</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-        <!-- 12 スマホサポーター -->
-        <div class="work-card" data-category="community">
-          <div class="work-card__preview">
-            <img src="img/work-12-sumaho.jpg" alt="四万十町認定スマホサポーターのイメージ" loading="lazy">
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-community">🤝 地域活動</span>
-              <span class="work-card__number">12</span>
-            </div>
-            <h3 class="work-card__title">四万十町認定スマホサポーター</h3>
-            <p class="work-card__desc">四万十町が認定するスマートフォン・PC操作のサポーター。地域住民（主に高齢者）へのデジタル活用支援を行い、地域のデジタルデバイド解消に貢献。</p>
-            <div class="work-card__tags">
-              <span>スマホ・PCサポート</span><span>デジタル支援</span><span>地域活動</span><span>四万十町認定</span>
-            </div>
-          </div>
-        </div>
+              <!-- 04 十和ガイド -->
+              <a href="https://genuine-sfogliatella-c53cd0.netlify.app/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://genuine-sfogliatella-c53cd0.netlify.app/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">04</span>
+                  </div>
+                  <h3 class="work-card__title">四万十町十和 食事処・宿泊ガイド</h3>
+                  <p class="work-card__desc">十和の飲食・宿泊情報を「訪れる人、紹介したい人に使ってもらえる形」で整理した地域ガイドサイト。情報が散在しがちなエリアの情報設計。準備中。</p>
+                  <div class="work-card__tags">
+                    <span>地域情報設計</span><span>静的サイト</span><span>AI活用</span><span>Netlify</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
 
-      </div><!-- /works__grid -->
+              <!-- 03 育つ会とおわ 広報紙アーカイブ -->
+              <a href="https://morning-credit-7f7f.tetiteti36.workers.dev/" target="_blank" rel="noopener" class="work-card" data-category="web office">
+                <div class="work-card__preview">
+                  <iframe src="https://morning-credit-7f7f.tetiteti36.workers.dev/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">03</span>
+                  </div>
+                  <h3 class="work-card__title">育つ会とおわ 広報紙アーカイブ</h3>
+                  <p class="work-card__desc">60号分の広報紙PDFを極限まで圧縮・高速配信。どんな端末からでもスムーズにアクセスできるバリアフリーなUX設計。</p>
+                  <div class="work-card__tags">
+                    <span>UX設計</span><span>アーカイブ</span><span>パフォーマンス最適化</span><span>Cloudflare Workers</span><span>GitHub Actions</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+
+              <!-- 13 Webアルバム共有サービス（制作デモ） -->
+              <a href="https://tetiteti36-wq.github.io/album-demo/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/album-demo/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">13</span>
+                  </div>
+                  <h3 class="work-card__title">限定共有Webアルバム制作（体験デモ）</h3>
+                  <p class="work-card__desc">写真や思い出のデータをお預かりし、URLと合言葉だけで家族や関係者など限定された相手と共有できるWebアルバムを制作します（実際に制作・公開して届けた仕組みをもとにしています）。実物はプライバシー保護のため非公開とし、登場人物を仮名・写真をAI生成画像に置き換えた体験デモを公開しています。</p>
+                  <div class="work-card__tags">
+                    <span>限定共有アルバム</span><span>合言葉つき</span><span>思い出のデータ化</span><span>Cloudflare Workers</span>
+                  </div>
+                  <span class="work-card__link">体験デモを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+
+              <!-- 15 オーケストラ招致イベントサイト -->
+              <a href="https://tetiteti36-wq.github.io/shimanto-orchestra-project-renewal-preview/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/shimanto-orchestra-project-renewal-preview/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">15</span>
+                  </div>
+                  <h3 class="work-card__title">オーケストラ公演 招致イベントサイト（非公式）</h3>
+                  <p class="work-card__desc">地域に本格的なクラシック演奏会を招くプロジェクトを周囲の方へ紹介するため、個人で制作した非公式のデザイン制作例です（主催者からの依頼・監修は受けていません）。公演の魅力と参加導線を整理し、地域文化イベントの情報発信の形を提案しました。</p>
+                  <div class="work-card__tags">
+                    <span>非公式・自主制作</span><span>イベントサイト</span><span>地域文化</span><span>情報設計</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+
+            </div>
+          </div>
+        </details>
+
+        <!-- グループ5：執筆・キャラクター・地域活動（折りたたみ） -->
+        <details class="works-group" data-default-open="false">
+          <summary class="works-group__summary">
+            <span class="works-group__title">✍️ 執筆・キャラクター・地域活動 <span class="works-group__count">4件</span></span>
+            <span class="works-group__toggle"><i class="fas fa-chevron-down"></i></span>
+          </summary>
+          <div class="works-group__body">
+            <p class="works-group__note">専門誌への寄稿論考、オリジナルキャラクター展開、地域でのスマホ活用サポートの実績です。</p>
+            <div class="works__grid">
+
+              <!-- W01 図書館雑誌 -->
+              <div class="work-card" data-category="writing">
+                <div class="work-card__preview">
+                  <img src="img/work-w01-toshokan.jpg" alt="図書館雑誌 寄稿論考のイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-writing">✍️ ライティング</span>
+                    <span class="work-card__number">W01</span>
+                  </div>
+                  <h3 class="work-card__title">図書館雑誌（日本図書館協会）2026年6月号 寄稿論考</h3>
+                  <p class="work-card__desc">特集「みんなで考え、つくり、育てる図書館の未来」に、市民の立場からの執筆依頼を受けて寄稿。「市民と図書館の未来プロジェクト」への期待と、これからの図書館のあり方についての論考。</p>
+                  <div class="work-card__tags">
+                    <span>依頼執筆</span><span>論考</span><span>図書館</span><span>地域実践</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- W02 こどもの図書館 -->
+              <div class="work-card" data-category="writing">
+                <div class="work-card__preview">
+                  <img src="img/work-w02-kodomo.jpg" alt="こどもの図書館 論考のイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-writing">✍️ ライティング</span>
+                    <span class="work-card__number">W02</span>
+                  </div>
+                  <h3 class="work-card__title">こどもの図書館（児童図書館研究会機関誌）2024年9月号 論考</h3>
+                  <p class="work-card__desc">特集「子どもの読書の権利は守られているか」への執筆依頼に応えた論考。子どもの読書環境と、議会・政治・環境である大人としての関わりについて、四万十での活動をもとに執筆。</p>
+                  <div class="work-card__tags">
+                    <span>依頼執筆</span><span>論考</span><span>児童図書館</span><span>地域実践</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 09 キャラクター図鑑 -->
+              <a href="https://tetiteti36-wq.github.io/chara-zukan/" target="_blank" rel="noopener" class="work-card" data-category="design">
+                <div class="work-card__preview">
+                  <iframe src="https://tetiteti36-wq.github.io/chara-zukan/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-design">🎨 デザイン</span>
+                    <span class="work-card__number">09</span>
+                  </div>
+                  <h3 class="work-card__title">キャラクターを使ったコンテンツ制作・展開</h3>
+                  <p class="work-card__desc">オリジナルキャラクターを起点に、LINEスタンプ40種の商品化と、家計管理という身近だけど難しいテーマを描く連載マンガへ展開した制作例。キャラクターづくりから、発信・コンテンツ化までご相談に対応できます。</p>
+                  <div class="work-card__tags">
+                    <span>キャラクターデザイン</span><span>LINEスタンプ制作</span><span>マンガ化</span>
+                  </div>
+                  <span class="work-card__link">制作例を見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+
+              <!-- 12 スマホサポーター -->
+              <div class="work-card" data-category="community">
+                <div class="work-card__preview">
+                  <img src="img/work-12-sumaho.jpg" alt="四万十町認定スマホサポーターのイメージ" loading="lazy">
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-community">🤝 地域活動</span>
+                    <span class="work-card__number">12</span>
+                  </div>
+                  <h3 class="work-card__title">四万十町認定スマホサポーター</h3>
+                  <p class="work-card__desc">四万十町が認定するスマートフォン・PC操作のサポーター。地域住民（主に高齢者）へのデジタル活用支援を行い、地域のデジタルデバイド解消に貢献。</p>
+                  <div class="work-card__tags">
+                    <span>スマホ・PCサポート</span><span>デジタル支援</span><span>地域活動</span><span>四万十町認定</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </details>
+
+      </div><!-- /works-groups -->
     </div>
   </section>
 
@@ -659,6 +809,7 @@
     });
     const tabs = document.querySelectorAll('.works-tab');
     const cards = document.querySelectorAll('.work-card');
+    const groups = document.querySelectorAll('.works-group');
     function updateCounts() {
       const categories = ['web', 'office', 'design', 'writing', 'community'];
       document.getElementById('count-all').textContent = cards.length;
@@ -675,6 +826,17 @@
         cards.forEach(card => {
           const cats = (card.dataset.category || '').split(' ');
           card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+        });
+        groups.forEach(group => {
+          const visibleCount = Array.from(group.querySelectorAll('.work-card'))
+            .filter(c => c.style.display !== 'none').length;
+          if (filter === 'all') {
+            group.style.display = '';
+            group.open = (group.dataset.defaultOpen === 'true');
+          } else {
+            group.style.display = visibleCount > 0 ? '' : 'none';
+            if (visibleCount > 0) group.open = true;
+          }
         });
       });
     });
