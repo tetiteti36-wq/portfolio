@@ -149,6 +149,58 @@
       font-size: 11.5px;
       color: var(--ink-muted);
       margin-top: 7px;
+      line-height: 1.55;
+    }
+
+    /* LINEアプリ内ブラウザ用の案内ボックス */
+    .inapp-alert {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #fff7ed;
+      border: 1px solid #e6c7a8;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #5c3d22;
+      line-height: 1.65;
+    }
+
+    .inapp-alert.is-open {
+      display: block;
+    }
+
+    .inapp-alert strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #4a2e16;
+    }
+
+    .inapp-alert__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .inapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .inapp-btn--primary {
+      background: var(--accent);
+      color: #fff;
     }
 
     /* クイック連絡ボタン3つ */
@@ -354,11 +406,24 @@
       </header>
 
       <div class="body">
-        <a href="sakai-fuku.vcf" class="save-btn">
+        <a href="sakai-fuku.vcf" class="save-btn" id="saveVcfBtn">
           <i class="fas fa-address-book"></i>
           <span>連絡先をスマホに保存</span>
         </a>
-        <p class="save-note">押すと電話帳の登録画面が開きます</p>
+        <p class="save-note">押すと電話帳の登録画面が開きます<br>※LINE内で開いている場合はSafari・Chromeで開くと保存できます</p>
+
+        <div class="inapp-alert" id="inappAlert" role="alert">
+          <strong>LINEの画面内では電話帳ファイルを保存できません</strong>
+          下のボタンから標準ブラウザ（Safari・Chrome）で開き直すと、そのまま電話帳に保存できます。
+          <div class="inapp-alert__actions">
+            <a href="https://tetiteti36-wq.github.io/portfolio/card/?openExternalBrowser=1" class="inapp-btn inapp-btn--primary">
+              <i class="fas fa-external-link-alt"></i> ブラウザで開き直す
+            </a>
+            <button type="button" class="inapp-btn" id="copyContactBtn">
+              <i class="fas fa-copy"></i> 連絡先をコピー
+            </button>
+          </div>
+        </div>
 
         <div class="actions">
           <a href="https://line.me/ti/p/7126jfC-SK" target="_blank" rel="noopener" class="action-btn action-btn--line">
@@ -430,6 +495,38 @@
   </main>
 
   <script>
+    const ua = navigator.userAgent || '';
+    const isLineInApp = /Line\//i.test(ua);
+    const saveVcfBtn = document.getElementById('saveVcfBtn');
+    const inappAlert = document.getElementById('inappAlert');
+    const copyContactBtn = document.getElementById('copyContactBtn');
+
+    if (isLineInApp) {
+      saveVcfBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        inappAlert.classList.add('is-open');
+      });
+    }
+
+    copyContactBtn.addEventListener('click', async () => {
+      const text = [
+        '酒井 紀子（屋号：酒井 梟）',
+        '高知県四万十町拠点｜Web・広報制作／業務の引き継ぎ・仕組み化／AI実務活用支援',
+        'TEL: 080-9584-5086',
+        'Mail: tetiteti36@gmail.com',
+        'URL: https://tetiteti36-wq.github.io/portfolio/card/'
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyContactBtn.innerHTML = '<i class="fas fa-check"></i> コピーしました';
+        setTimeout(() => {
+          copyContactBtn.innerHTML = '<i class="fas fa-copy"></i> 連絡先をコピー';
+        }, 2200);
+      } catch (e) {
+        prompt('こちらをコピーしてください', text);
+      }
+    });
+
     const copyBtn = document.getElementById('copyUrlBtn');
     copyBtn.addEventListener('click', async () => {
       const url = 'https://tetiteti36-wq.github.io/portfolio/card/';

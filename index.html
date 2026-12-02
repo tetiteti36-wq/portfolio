@@ -34,6 +34,12 @@
     .skills__note         { font-size: 13px; color: #999; text-align: center; margin-top: 18px; line-height: 1.8; }
     .contact__btn         { font-size: 15px; }
     .footer p             { font-size: 13px; }
+    .work-card__preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     /* LINEのQRコード：スマホでは自分の画面のQRを読めないので、パソコン幅でだけ出す */
     .contact__qr { display: none; }
@@ -139,7 +145,6 @@
         <div class="skill-card"><i class="fas fa-code"></i><h3>技術スタック</h3><p>Cloudflare / GitHub / GAS ほか</p></div>
         <div class="skill-card"><i class="fas fa-palette"></i><h3>イラスト・キャラクター</h3><p>点描画・キャラクターデザイン</p></div>
         <div class="skill-card"><i class="fas fa-file-invoice"></i><h3>事務・バックオフィス</h3><p>業務設計・書類整備・データ化</p></div>
-        <div class="skill-card"><i class="fas fa-user-shield"></i><h3>情報管理・機密対応</h3><p>誓約書・持出記録・消去手順</p></div>
         <div class="skill-card"><i class="fas fa-folder-tree"></i><h3>記録の構造化</h3><p>案件・判断の経緯を整理し、引き継げる形に</p></div>
       </div>
       <p class="skills__note">※ ここに挙げているのは一例です。書かれていないことも、まずはご相談ください。</p>
@@ -464,9 +469,8 @@
 
         <!-- W01 図書館雑誌 -->
         <div class="work-card" data-category="writing">
-          <div class="work-card__preview work-card__preview--placeholder preview-writing">
-            <i class="fas fa-book-open"></i>
-            <span>学術誌寄稿</span>
+          <div class="work-card__preview">
+            <img src="img/work-w01-toshokan.jpg" alt="図書館雑誌 寄稿論考のイメージ" loading="lazy">
           </div>
           <div class="work-card__body">
             <div class="work-card__header">
@@ -483,9 +487,8 @@
 
         <!-- W02 こどもの図書館 -->
         <div class="work-card" data-category="writing">
-          <div class="work-card__preview work-card__preview--placeholder preview-writing">
-            <i class="fas fa-child"></i>
-            <span>機関誌寄稿</span>
+          <div class="work-card__preview">
+            <img src="img/work-w02-kodomo.jpg" alt="こどもの図書館 論考のイメージ" loading="lazy">
           </div>
           <div class="work-card__body">
             <div class="work-card__header">
@@ -502,9 +505,8 @@
 
         <!-- O01 仕入帳の電子化（業務設計） -->
         <div class="work-card" data-category="office">
-          <div class="work-card__preview work-card__preview--placeholder preview-office">
-            <i class="fas fa-file-invoice-dollar"></i>
-            <span>業務設計</span>
+          <div class="work-card__preview">
+            <img src="img/work-o01-shiirecho.jpg" alt="仕入帳の電子化・業務設計のイメージ" loading="lazy">
           </div>
           <div class="work-card__body">
             <div class="work-card__header">
@@ -512,37 +514,17 @@
               <span class="work-card__number">O01</span>
             </div>
             <h3 class="work-card__title">仕入帳の電子化 設計（建設業・社名非公開）</h3>
-            <p class="work-card__desc">数年分たまったまま止まっていた仕入帳を、社内で使ってきたExcelを活かしたまま動かすための設計。入力を始める前に、まず壊れない手順のほうを作りました。原本は退避してから触る／読み取ったデータは中間シートで検算してから貼る／既存の数式には手を入れない。2026年着手、進行中の案件です。</p>
+            <p class="work-card__desc">社内で使ってきたExcelの仕入帳を活かしたまま、紙の請求書からデータ化・運用するための業務設計。入力を始める前に、まず壊れない手順のほうを作りました。原本は退避してから触る／読み取ったデータは中間シートで検算してから貼る／既存の数式には手を入れない。2026年着手、進行中の案件です。</p>
             <div class="work-card__tags">
               <span>業務設計</span><span>経理事務</span><span>Excel</span><span>OCR・データ化</span>
             </div>
           </div>
         </div>
 
-        <!-- O02 機密書類の取り扱いルール整備 -->
-        <div class="work-card" data-category="office">
-          <div class="work-card__preview work-card__preview--placeholder preview-office">
-            <i class="fas fa-user-shield"></i>
-            <span>情報管理</span>
-          </div>
-          <div class="work-card__body">
-            <div class="work-card__header">
-              <span class="work-card__cat cat-office">🗂️ 事務・業務設計</span>
-              <span class="work-card__number">O02</span>
-            </div>
-            <h3 class="work-card__title">機密書類の取り扱いルール整備（外部委託を受ける側として）</h3>
-            <p class="work-card__desc">社外の人間に会社のデータを触らせる不安に対して、求められる前に自分から用意した一式です。秘密保持の誓約書、データ持出・返却の記録簿、外部サービス利用の申告書、書類の撮影と消去の手順。疑われない形を先に整えることを、条件ではなく前提にしています。</p>
-            <div class="work-card__tags">
-              <span>情報管理</span><span>機密保持</span><span>様式作成</span><span>リスク設計</span>
-            </div>
-          </div>
-        </div>
-
         <!-- O03 委託事業の運営事務 -->
         <div class="work-card" data-category="office">
-          <div class="work-card__preview work-card__preview--placeholder preview-office">
-            <i class="fas fa-clipboard-check"></i>
-            <span>委託事業</span>
+          <div class="work-card__preview">
+            <img src="img/work-o03-itaku.jpg" alt="図書・公園機能の委託事業運営のイメージ" loading="lazy">
           </div>
           <div class="work-card__body">
             <div class="work-card__header">
@@ -559,9 +541,8 @@
 
         <!-- O04 謝金・領収書処理 -->
         <div class="work-card" data-category="office">
-          <div class="work-card__preview work-card__preview--placeholder preview-office">
-            <i class="fas fa-receipt"></i>
-            <span>経理事務</span>
+          <div class="work-card__preview">
+            <img src="img/work-o04-shakin.jpg" alt="指導謝金・領収書の年度処理のイメージ" loading="lazy">
           </div>
           <div class="work-card__body">
             <div class="work-card__header">
@@ -578,9 +559,8 @@
 
         <!-- 12 スマホサポーター -->
         <div class="work-card" data-category="community">
-          <div class="work-card__preview work-card__preview--placeholder preview-community">
-            <i class="fas fa-mobile-alt"></i>
-            <span>四万十町認定</span>
+          <div class="work-card__preview">
+            <img src="img/work-12-sumaho.jpg" alt="四万十町認定スマホサポーターのイメージ" loading="lazy">
           </div>
           <div class="work-card__body">
             <div class="work-card__header">
