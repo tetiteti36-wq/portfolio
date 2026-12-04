@@ -19,6 +19,8 @@
     --purple-dark: #7C3AED;
     --rose: #E11D48;
     --rose-dark: #BE123C;
+    --cyan: #06B6D4;
+    --cyan-dark: #0891B2;
     --text: #2D3142;
     --sub: #64748B;
     --border: #E2E8F0;
@@ -31,15 +33,14 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 48px;
+    padding-bottom: 50px;
   }
-  ruby rt { font-size: 0.62em; color: #64748B; font-weight: 600; }
   .app { max-width: 580px; margin: 0 auto; padding: 14px; }
 
   /* Header */
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
   }
   .logo-btn {
     background: none; border: none; font-family: inherit; font-size: 18px;
@@ -58,20 +59,58 @@
   .hero-card {
     background: linear-gradient(135deg, #FF9F43 0%, #FF6B6B 100%);
     color: #fff; border-radius: 22px; padding: 18px 20px;
-    box-shadow: 0 7px 0 rgba(224, 109, 34, 0.25); margin-bottom: 18px;
+    box-shadow: 0 7px 0 rgba(224, 109, 34, 0.25); margin-bottom: 14px;
   }
-  .hero-card h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
-  .hero-card p { margin: 0 0 12px; font-size: 14px; opacity: 0.96; line-height: 1.55; }
-  .status-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-card h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; }
+  .hero-card p { margin: 0 0 12px; font-size: 13.5px; opacity: 0.96; line-height: 1.5; }
+  .status-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .badge {
-    background: rgba(255,255,255,0.22); backdrop-filter: blur(4px);
-    padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: rgba(255,255,255,0.24); backdrop-filter: blur(4px);
+    padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  }
+  .diamond-meter {
+    background: rgba(255,255,255,0.2); border-radius: 14px; padding: 10px 12px;
+  }
+  .dm-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; font-weight: 800; margin-bottom: 6px;
+  }
+  .dm-bar {
+    height: 10px; background: rgba(255,255,255,0.35); border-radius: 999px; overflow: hidden;
+  }
+  .dm-fill {
+    height: 100%; background: #38BDF8; border-radius: 999px; transition: width 0.35s;
+    box-shadow: 0 0 8px rgba(56,189,248,0.8);
+  }
+
+  /* Gacha Banner */
+  .gacha-banner {
+    background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+    color: #fff; border: none; border-radius: 20px; padding: 14px 16px;
+    width: 100%; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    box-shadow: 0 6px 0 #4338CA; margin-bottom: 16px; transition: transform 0.1s;
+    position: relative;
+  }
+  .gacha-banner:active { transform: translateY(3px); box-shadow: 0 3px 0 #4338CA; }
+  .gacha-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,0.22);
+    display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;
+  }
+  .gacha-cta {
+    background: #FACC15; color: #713F12; font-size: 12.5px; font-weight: 900;
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .pulse { animation: pulseAnim 1.4s infinite; }
+  @keyframes pulseAnim {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
   }
 
   /* Step headers & cards */
   .step-header {
     display: flex; align-items: center; gap: 8px;
-    margin: 20px 2px 10px; font-size: 14px; font-weight: 800; color: #334155;
+    margin: 18px 2px 9px; font-size: 14px; font-weight: 800; color: #334155;
   }
   .step-pill {
     font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #fff;
@@ -80,18 +119,23 @@
   .step-pill.p2 { background: #D97706; }
   .step-pill.p3 { background: #E11D48; }
   .step-pill.p4 { background: #475569; }
+  .step-pill.pex { background: linear-gradient(90deg, #06B6D4, #6366F1); }
 
-  .stage-grid { display: grid; gap: 11px; }
+  .stage-grid { display: grid; gap: 10px; }
   .stage-card {
     background: var(--card); border: 2px solid var(--border); border-radius: 18px;
-    padding: 14px 16px; display: flex; align-items: center; gap: 13px;
+    padding: 13px 15px; display: flex; align-items: center; gap: 12px;
     cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s;
     text-align: left; width: 100%; font-family: inherit;
   }
   .stage-card:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.08); }
+  .stage-card.locked {
+    background: #F1F5F9; border-style: dashed; border-color: #CBD5E1;
+    box-shadow: none; opacity: 0.85;
+  }
   .stage-icon {
-    width: 52px; height: 52px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 25px; flex-shrink: 0;
   }
   .s1 .stage-icon { background: #DCFCE7; }
   .s2 .stage-icon { background: #DBEAFE; }
@@ -100,6 +144,7 @@
   .s5 .stage-icon { background: #FFE4E6; }
   .s6 .stage-icon { background: #FCE7F3; }
   .s7 .stage-icon { background: #F1F5F9; }
+  .sex .stage-icon { background: #CFFAFE; }
   .stage-info { flex: 1; min-width: 0; }
   .stage-tag {
     display: inline-block; font-size: 11px; font-weight: 800;
@@ -112,7 +157,8 @@
   .s5 .stage-tag { background: #FFE4E6; color: #9F1239; }
   .s6 .stage-tag { background: #FCE7F3; color: #9D174D; }
   .s7 .stage-tag { background: #E2E8F0; color: #334155; }
-  .stage-name { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+  .sex .stage-tag { background: #CFFAFE; color: #155E75; }
+  .stage-name { font-size: 15.5px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
   .stage-desc { font-size: 12.5px; color: var(--sub); line-height: 1.4; }
   .stage-stars { font-size: 13px; font-weight: 800; color: #D97706; white-space: nowrap; }
 
@@ -137,20 +183,17 @@
     display: inline-block; font-size: 11.5px; font-weight: 800;
     padding: 4px 10px; border-radius: 999px; background: #F1F5F9; color: #475569;
   }
-  .level-badge {
-    font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-  }
+  .level-badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
   .lv-easy { background: #DCFCE7; color: #166534; }
   .lv-mid { background: #FEF3C7; color: #92400E; }
   .lv-real { background: #FFE4E6; color: #9F1239; }
 
   .q-instruction { font-size: 14.5px; font-weight: 700; color: #475569; margin: 0 0 12px; line-height: 1.5; }
-
   .scene-box {
     background: #F8FAFC; border: 2px dashed #CBD5E1; border-radius: 16px;
     padding: 16px 12px; text-align: center; margin-bottom: 14px;
   }
-  .scene-emoji { font-size: 56px; line-height: 1.15; margin-bottom: 6px; }
+  .scene-emoji { font-size: 54px; line-height: 1.15; margin-bottom: 6px; }
   .scene-caption { font-size: 13.5px; font-weight: 700; color: var(--sub); }
 
   .en-box {
@@ -171,7 +214,7 @@
   /* Real Exam Paper Style */
   .paper-box {
     background: #FFFFFF; border: 2px solid #334155; border-radius: 8px;
-    padding: 18px 16px; margin-bottom: 14px;
+    padding: 17px 15px; margin-bottom: 14px;
     font-family: "Times New Roman", "Georgia", "Yu Mincho", serif;
     box-shadow: 3px 3px 0 #CBD5E1;
   }
@@ -181,31 +224,26 @@
     border-bottom: 1.5px solid #334155; padding-bottom: 6px; margin-bottom: 12px;
     display: flex; justify-content: space-between; align-items: center;
   }
-  .paper-q {
-    font-size: 19px; line-height: 1.65; color: #0F172A; font-weight: 600;
-  }
+  .paper-q { font-size: 19px; line-height: 1.65; color: #0F172A; font-weight: 600; }
   .paper-jp {
     font-family: "BIZ UDPGothic", "Yu Gothic UI", sans-serif;
     font-size: 14.5px; color: #1E293B; margin-bottom: 8px; font-weight: 700;
   }
   .paper-words {
     font-size: 17px; margin: 10px 0; padding: 8px 12px;
-    background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px;
-    font-weight: 700; letter-spacing: 0.02em;
+    background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; font-weight: 700;
   }
-  .paper-slots {
-    font-size: 18px; margin-top: 10px; font-weight: 700; color: #0F172A;
-  }
+  .paper-slots { font-size: 18px; margin-top: 10px; font-weight: 700; color: #0F172A; }
   .paper-star {
     display: inline-block; border: 1.5px solid #0F172A; padding: 0 10px; margin: 0 3px;
     background: #FEF08A; border-radius: 4px;
   }
   .paper-blank {
-    display: inline-block; border-bottom: 1.5px solid #0F172A; min-width: 60px;
+    display: inline-block; border-bottom: 1.5px solid #0F172A; min-width: 56px;
     text-align: center; margin: 0 3px;
   }
 
-  /* Audio Buttons */
+  /* Buttons */
   .audio-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 13px; }
   .speak-btn {
     flex: 1; min-width: 135px; background: var(--blue); color: #fff; border: none;
@@ -241,9 +279,6 @@
   .choice-btn.correct { background: #DCFCE7; border-color: var(--green); box-shadow: 0 4px 0 #86EFAC; }
   .choice-btn.correct .mark-oval { background: #1E293B; border-color: #1E293B; color: #fff; }
   .choice-btn.tryagain { background: #FEF3C7; border-color: #F59E0B; opacity: 0.72; }
-  .choice-btn.selected-real { background: #FFF1F2; border-color: var(--rose); }
-  .choice-btn.selected-real .mark-oval { background: #1E293B; border-color: #1E293B; color: #fff; }
-  .choice-btn.wrong-real { background: #FEE2E2; border-color: #EF4444; }
   .choice-main { flex: 1; }
   .choice-sub { display: block; font-size: 12px; font-weight: 600; color: var(--sub); margin-top: 2px; }
   .mini-play {
@@ -251,7 +286,7 @@
     border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
   }
 
-  /* Sort / Reorder */
+  /* Sort */
   .sort-slots {
     display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px;
     background: #F8FAFC; border: 2px dashed #94A3B8; border-radius: 13px;
@@ -278,7 +313,6 @@
   .feedback.show { display: block; }
   .feedback.ok { background: #DCFCE7; border: 2px solid #4ADE80; color: #14532D; }
   .feedback.retry { background: #FEF3C7; border: 2px solid #FBBF24; color: #78350F; }
-  .feedback.info { background: #F1F5F9; border: 2px solid #94A3B8; color: #1E293B; }
   .feedback-title { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
   .script-box {
     background: #fff; border: 1.5px solid #CBD5E1; border-radius: 10px;
@@ -290,16 +324,79 @@
     cursor: pointer; box-shadow: 0 5px 0 var(--primary-dark);
   }
   .next-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--primary-dark); }
+  .next-btn.gacha-go {
+    background: linear-gradient(135deg, #0EA5E9, #6366F1);
+    box-shadow: 0 5px 0 #4338CA;
+  }
 
   /* Result */
   .result-card {
     background: #fff; border: 2px solid var(--border); border-radius: 22px;
     padding: 24px 18px; text-align: center; box-shadow: var(--shadow);
   }
-  .result-emoji { font-size: 60px; margin-bottom: 8px; }
+  .result-emoji { font-size: 58px; margin-bottom: 8px; }
   .result-title { font-size: 22px; font-weight: 800; margin: 0 0 8px; color: var(--primary-dark); }
   .result-score { font-size: 17px; font-weight: 800; margin: 0 0 12px; }
-  .result-msg { font-size: 14.5px; color: var(--sub); line-height: 1.6; margin-bottom: 18px; }
+  .diamond-get-banner {
+    display: none; background: linear-gradient(135deg, #E0F2FE, #EDE9FE);
+    border: 2px solid #38BDF8; border-radius: 16px; padding: 14px; margin: 12px 0;
+    color: #1E3A8A; font-weight: 800; font-size: 15px; line-height: 1.5;
+  }
+  .diamond-get-banner.show { display: block; }
+  .result-msg { font-size: 14.5px; color: var(--sub); line-height: 1.6; margin-bottom: 16px; }
+
+  /* Gacha Screen */
+  .gacha-machine {
+    background: linear-gradient(180deg, #1E1B4B 0%, #312E81 100%);
+    color: #fff; border-radius: 24px; padding: 22px 18px; text-align: center;
+    box-shadow: 0 8px 0 #1E1B4B; margin-bottom: 16px; position: relative; overflow: hidden;
+  }
+  .gacha-capsule {
+    width: 110px; height: 110px; margin: 12px auto 14px; border-radius: 50%;
+    background: linear-gradient(180deg, #F43F5E 0%, #F43F5E 48%, #1E293B 48%, #1E293B 54%, #F8FAFC 54%, #F8FAFC 100%);
+    border: 4px solid #FDE047; display: flex; align-items: center; justify-content: center;
+    font-size: 46px; box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+    transition: transform 0.2s;
+  }
+  .gacha-capsule.shaking { animation: shakeAnim 0.45s ease-in-out infinite; }
+  @keyframes shakeAnim {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-14deg) scale(1.06); }
+    50% { transform: rotate(14deg) scale(1.06); }
+    75% { transform: rotate(-10deg) scale(1.03); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  .gacha-spin-btn {
+    background: linear-gradient(135deg, #FACC15, #F59E0B); color: #713F12;
+    border: none; border-radius: 16px; padding: 14px 22px; font-family: inherit;
+    font-size: 17px; font-weight: 900; cursor: pointer; width: 100%;
+    box-shadow: 0 5px 0 #B45309;
+  }
+  .gacha-spin-btn:disabled {
+    background: #64748B; color: #E2E8F0; box-shadow: none; cursor: not-allowed;
+  }
+  .gacha-result-box {
+    display: none; background: #fff; color: var(--text); border-radius: 18px;
+    padding: 16px; margin-top: 14px; border: 3px solid #FACC15; text-align: center;
+  }
+  .gacha-result-box.show { display: block; animation: popIn 0.3s ease-out; }
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .rarity-tag {
+    display: inline-block; font-size: 12px; font-weight: 900; padding: 3px 10px;
+    border-radius: 999px; background: #FEF08A; color: #854D0E; margin-bottom: 6px;
+  }
+  .collection-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .col-item {
+    background: #fff; border: 2px solid var(--border); border-radius: 14px;
+    padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 800; color: var(--text);
+  }
+  .col-item.locked { background: #F1F5F9; color: #94A3B8; border-style: dashed; }
+  .col-emoji { font-size: 28px; display: block; margin-bottom: 4px; }
 
   /* Guide */
   .guide-card {
@@ -344,18 +441,33 @@
   <div id="homeScreen" class="screen active">
     <div class="hero-card">
       <h1>英検5級 ぼうけんクエスト！</h1>
-      <p>かんたんなクイズから、ほんばんそっくりのテストまでステップアップ！<br>ぜんぶマークシート（えらぶだけ）だから、まずは音と絵で遊んでみよう。</p>
+      <p>⭐を10こ集めると 💎ダイヤモンドが1こもらえる！<br>ダイヤでガチャを回して、ひみつのステージと相棒をゲットしよう！</p>
       <div class="status-bar">
         <span class="badge" id="starBadge">⭐ ほし：0こ</span>
-        <span class="badge" id="rankBadge">🏅 ランク：みならい</span>
+        <span class="badge" id="diamondBadge">💎 ダイヤ：0こ</span>
+        <span class="badge" id="rankBadge">🏅 みならい</span>
+      </div>
+      <div class="diamond-meter">
+        <div class="dm-top">
+          <span id="dmLabel">次の💎ダイヤまで あと10こ！</span>
+          <span id="dmCount">0 / 10 ⭐</span>
+        </div>
+        <div class="dm-bar"><div class="dm-fill" id="dmFill" style="width:0%"></div></div>
       </div>
     </div>
 
+    <!-- Gacha Banner -->
+    <button class="gacha-banner" onclick="openGacha()">
+      <div class="gacha-icon">🎰</div>
+      <div style="flex:1;">
+        <div style="font-size:16px; font-weight:900; margin-bottom:2px;">💎 ダイヤガチャ＆ずかん</div>
+        <div style="font-size:12px; opacity:0.95;" id="gachaBannerSub">💎1こで1回まわせる！ ひみつステージが追加されるよ</div>
+      </div>
+      <div class="gacha-cta" id="gachaCta">ひらく ▶</div>
+    </button>
+
     <!-- STEP 1 -->
-    <div class="step-header">
-      <span class="step-pill p1">STEP 1</span>
-      まずはウォーミングアップ（かんたん・音に慣れる）
-    </div>
+    <div class="step-header"><span class="step-pill p1">STEP 1</span> まずはウォーミングアップ（かんたん・音に慣れる）</div>
     <div class="stage-grid">
       <button class="stage-card s1" onclick="startStage('listen_pic')">
         <div class="stage-icon">🎧</div>
@@ -379,10 +491,7 @@
     </div>
 
     <!-- STEP 2 -->
-    <div class="step-header">
-      <span class="step-pill p2">STEP 2</span>
-      英検5級レベルにちょうせん（中1の定番問題）
-    </div>
+    <div class="step-header"><span class="step-pill p2">STEP 2</span> 英検5級レベルにちょうせん（中1の定番問題）</div>
     <div class="stage-grid">
       <button class="stage-card s3" onclick="startStage('fill')">
         <div class="stage-icon">🧩</div>
@@ -406,10 +515,7 @@
     </div>
 
     <!-- STEP 3 -->
-    <div class="step-header">
-      <span class="step-pill p3">STEP 3</span>
-      実際の英検5級とおなじ形式を体験！
-    </div>
+    <div class="step-header"><span class="step-pill p3">STEP 3</span> 実際の英検5級とおなじ形式を体験！</div>
     <div class="stage-grid">
       <button class="stage-card s5" onclick="startStage('mock_read')">
         <div class="stage-icon">📄</div>
@@ -426,17 +532,18 @@
         <div class="stage-info">
           <span class="stage-tag">全6問・本番そっくり（2回放送）</span>
           <div class="stage-name">⑥ 本番そっくり！リスニングミニ模試</div>
-          <div class="stage-desc">文字を見ずに耳だけで挑戦！第1部・第2部・第3部をまるごと体験</div>
+          <div class="stage-desc">文字を見ずに耳だけで挑戦！第1〜3部をまるごと体験</div>
         </div>
         <div class="stage-stars" id="star_mock_listen">☆☆☆</div>
       </button>
     </div>
 
+    <!-- EX STAGES (Unlocked by Gacha!) -->
+    <div class="step-header"><span class="step-pill pex">💎 ガチャで追加</span> ひみつのEXステージ（全4ステージ）</div>
+    <div class="stage-grid" id="exStageGrid"></div>
+
     <!-- GUIDE -->
-    <div class="step-header">
-      <span class="step-pill p4">ガイド</span>
-      勉強会の前にチェック！
-    </div>
+    <div class="step-header"><span class="step-pill p4">ガイド</span> 勉強会の前にチェック！</div>
     <div class="stage-grid">
       <button class="stage-card s7" onclick="openGuide()">
         <div class="stage-icon">📝</div>
@@ -447,6 +554,35 @@
         </div>
         <div class="stage-stars">見る ▶</div>
       </button>
+    </div>
+  </div>
+
+  <!-- GACHA SCREEN -->
+  <div id="gachaScreen" class="screen">
+    <div class="progress-wrap">
+      <button class="pill-btn" onclick="goHome()">← もどる</button>
+      <div class="progress-text" id="gachaTopDiamonds">💎 のこり：0こ</div>
+    </div>
+
+    <div class="gacha-machine">
+      <div style="font-size:13px; font-weight:800; color:#A5F3FC;">⭐10こ＝💎1こ！ ガチャでひみつステージを追加しよう！</div>
+      <div class="gacha-capsule" id="gachaCapsule">🎁</div>
+      <div style="font-size:14px; font-weight:800; margin-bottom:12px;" id="gachaStatusText">💎 ダイヤが 0こ あるよ</div>
+      <button class="gacha-spin-btn" id="gachaSpinBtn" onclick="spinGacha()">💎 ダイヤ1こで ガチャを回す！</button>
+
+      <div class="gacha-result-box" id="gachaResultBox">
+        <div class="rarity-tag" id="gachaRarity">✨ NEW ステージかいほう！ ✨</div>
+        <div style="font-size:52px; margin:4px 0;" id="gachaResEmoji">🦁</div>
+        <div style="font-size:18px; font-weight:900; color:#1E3A8A; margin-bottom:4px;" id="gachaResTitle"></div>
+        <div style="font-size:13.5px; color:#475569; line-height:1.5; margin-bottom:10px;" id="gachaResDesc"></div>
+        <button class="next-btn" id="gachaPlayNewBtn" style="display:none; margin-top:6px;">さっそく遊ぶ ▶</button>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <h2>🏆 ゲットした相棒＆お宝ずかん</h2>
+      <div style="font-size:12.5px; color:var(--sub);">ガチャを回すと、ひみつステージといっしょに相棒やお宝が集まるよ！</div>
+      <div class="collection-grid" id="collectionGrid"></div>
     </div>
   </div>
 
@@ -484,7 +620,9 @@
       <div class="result-emoji" id="resEmoji">🎉</div>
       <h2 class="result-title" id="resTitle">ステージ クリア！</h2>
       <p class="result-score" id="resScore"></p>
+      <div class="diamond-get-banner" id="diamondGetBanner"></div>
       <p class="result-msg" id="resMsg"></p>
+      <button class="next-btn gacha-go" id="resGachaBtn" style="display:none; margin-bottom:8px;" onclick="openGacha()">🎰 ダイヤガチャを回しに行く！</button>
       <button class="next-btn" onclick="goHome()">🏠 ステージ選びにもどる</button>
     </div>
   </div>
@@ -541,8 +679,7 @@
           <tr><td><strong>筆記</strong><br>(リーディング)</td><td>25分</td><td>大問1：短文の穴うめ（15問・4択）<br>大問2：会話の穴うめ（5問・4択）<br>大問3：日本文つき並べ替え（5問・4択・★を選ぶ）</td></tr>
           <tr><td><strong>リスニング</strong><br>(各2回放送)</td><td>約20分</td><td>第1部：会話の応答（10問・3択・イラストあり）<br>第2部：会話の内容一致（5問・4択）<br>第3部：イラスト一致（10問・3択）</td></tr>
         </table>
-        <strong>・合格ラインの目安：</strong>筆記・リスニング合わせて<strong>おおむね6割前後</strong>（CSEスコア419/850点）が目安とされています。<br>
-        <strong>・小3の最初の一歩として：</strong>まずはSTEP 1〜2で雰囲気をつかみ、最後にSTEP 3（ミニ模試）で「ほんばんの紙ってこんな感じなんだ！」と事前に見ておくだけで、勉強会での初見ショックがかなり減ります。
+        <strong>・合格ラインの目安：</strong>筆記・リスニング合わせて<strong>おおむね6割前後</strong>（CSEスコア419/850点）が目安とされています。
       </div>
     </div>
   </div>
@@ -560,10 +697,26 @@ let firstTryCorrect = 0;
 let answeredThisQ = false;
 let hadMissThisQ = false;
 let sortSelected = [];
+let spinning = false;
 
-const STORAGE_KEY = 'eiken5_quest_v2';
-let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"stars":0,"stages":{}}');
+const STORAGE_KEY = 'eiken5_quest_v3';
+const defaultProgress = {
+  stars: 0,
+  diamondsSpent: 0,
+  stages: {},
+  unlockedEx: [],
+  collection: []
+};
+let progress = Object.assign({}, defaultProgress, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+if (!Array.isArray(progress.unlockedEx)) progress.unlockedEx = [];
+if (!Array.isArray(progress.collection)) progress.collection = [];
 
+function getTotalDiamondsEarned() {
+  return Math.floor((progress.stars || 0) / 10);
+}
+function getAvailableDiamonds() {
+  return Math.max(0, getTotalDiamondsEarned() - (progress.diamondsSpent || 0));
+}
 function saveProgress() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   renderHomeStats();
@@ -598,12 +751,20 @@ function playTone(type) {
       gain.gain.setValueAtTime(0.11, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
       osc.start(now); osc.stop(now + 0.23);
-    } else if (type === 'clear') {
+    } else if (type === 'clear' || type === 'gacha') {
       osc.type = 'triangle';
-      [523, 659, 784, 1046].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.1));
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-      osc.start(now); osc.stop(now + 0.56);
+      const notes = type === 'gacha' ? [523, 659, 784, 1046, 1318] : [523, 659, 784, 1046];
+      notes.forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.09));
+      gain.gain.setValueAtTime(0.19, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+      osc.start(now); osc.stop(now + 0.64);
+    } else if (type === 'spin') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(350, now);
+      osc.frequency.linearRampToValueAtTime(700, now + 0.25);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now); osc.stop(now + 0.27);
     } else {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(440, now);
@@ -627,10 +788,7 @@ function speakEn(text, times = 1) {
     u.lang = 'en-US';
     u.rate = slowMode ? 0.80 : 0.96;
     u.pitch = 1.0;
-    u.onend = () => {
-      count++;
-      if (count < times) setTimeout(sayOnce, 750);
-    };
+    u.onend = () => { count++; if (count < times) setTimeout(sayOnce, 750); };
     window.speechSynthesis.speak(u);
   }
   sayOnce();
@@ -648,9 +806,7 @@ function speakSequence(lines, times = 1) {
     function nextLine() {
       if (i >= lines.length) {
         round++;
-        if (round < times) {
-          setTimeout(playRound, 900);
-        }
+        if (round < times) setTimeout(playRound, 900);
         return;
       }
       const item = lines[i++];
@@ -688,789 +844,169 @@ function toggleSfx() {
   btn.classList.toggle('active', sfxOn);
 }
 
-// ===== Question Bank (52 Questions Total!) =====
+// ===== Gacha Rewards (4 EX Stages + 8 Collectibles) =====
+const EX_ORDER = ['ex_vocab', 'ex_wh', 'ex_mock_read2', 'ex_mock_listen2'];
+const COLLECTION_ITEMS = [
+  { id: 'c_lion', emoji: '🦁', name: 'えいごライオン', rarity: 'SSR', desc: 'EX1「スピード単語バトル」といっしょに仲間になった！' },
+  { id: 'c_owl', emoji: '🦉', name: 'はかせフクロウ', rarity: 'SSR', desc: 'EX2「疑問詞マスター」といっしょに仲間になった！' },
+  { id: 'c_dragon', emoji: '🐉', name: 'もじドラゴン', rarity: 'UR', desc: 'EX3「本番そっくり筆記・第2弾」といっしょに仲間になった！' },
+  { id: 'c_unicorn', emoji: '🦄', name: 'リスニングユニコーン', rarity: 'UR', desc: 'EX4「本番そっくりリスニング・第2弾」といっしょに仲間になった！' },
+  { id: 'c_crown', emoji: '👑', name: '5きゅう王冠', rarity: 'SR', desc: 'がんばった勇者のあかし！' },
+  { id: 'c_sword', emoji: '⚔️', name: 'タンゴの剣', rarity: 'SR', desc: 'むずかしい単語もスパスパ読める！' },
+  { id: 'c_rocket', emoji: '🚀', name: 'せかいロケット', rarity: 'SSR', desc: '英語で世界中の人と話せるロケット！' },
+  { id: 'c_trophy', emoji: '🏆', name: 'でんせつトロフィー', rarity: 'UR', desc: 'コンプリートめざす冒険家の宝物！' }
+];
+
+// ===== Question Bank (78 Questions Total!) =====
 const STAGES = {
-  // ----- STAGE 1: Listen & Picture (8Q: Easy -> Grade 5) -----
+  // --- STEP 1 ---
   listen_pic: {
-    name: '① 絵と音あてクイズ',
-    pill: 'リスニング第3部（イラスト一致）',
+    name: '① 絵と音あてクイズ', pill: 'リスニング第3部（イラスト一致）', mode: 'listen_pic',
     questions: [
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '👦⚽', caption: '男の子がサッカーをしているよ',
-        instruction: '絵に合う英語を3つから選ぼう！（🔊で音を聞けるよ）',
-        choices: [
-          { en: 'He plays soccer.', kana: 'ヒー プレイズ サッカー', jp: 'かれはサッカーをします。' },
-          { en: 'He eats an apple.', kana: 'ヒー イーツ アン アップル', jp: 'かれはりんごを食べます。' },
-          { en: 'He has a dog.', kana: 'ヒー ハズ ア ドッグ', jp: 'かれは犬をかっています。' }
-        ],
-        answer: 0,
-        hint: '「サッカー (soccer)」と聞こえる文をさがしてみよう！',
-        explain: 'play soccer＝サッカーをする。ぜんぶ聞き取れなくても、知っている1単語（soccer）をひろうのがコツ！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '🐱😴', caption: 'ねこがすやすや寝ているよ',
-        instruction: '絵に合う英語を選ぼう！',
-        choices: [
-          { en: 'The dog is running.', kana: 'ザ ドッグ イズ ランニング', jp: '犬が走っています。' },
-          { en: 'The bird is flying.', kana: 'ザ バード イズ フライング', jp: '鳥が飛んでいます。' },
-          { en: 'The cat is sleeping.', kana: 'ザ キャット イズ スリーピング', jp: 'ねこが寝ています。' }
-        ],
-        answer: 2,
-        hint: '「ねこ」＝キャット (cat)、「寝る」＝スリープ (sleep) だよ！',
-        explain: 'cat（ねこ）と sleeping（寝ている）が聞こえたら大正解！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '🍎🍎🍎', caption: 'りんごが3つあるよ',
-        instruction: '数とくだものに気をつけて選ぼう！',
-        choices: [
-          { en: 'There are three apples.', kana: 'ゼア アー スリー アップルズ', jp: 'りんごが3つあります。' },
-          { en: 'There are two bananas.', kana: 'ゼア アー トゥー バナナズ', jp: 'バナナが2本あります。' },
-          { en: 'There is one orange.', kana: 'ゼア イズ ワン オレンジ', jp: 'オレンジが1つあります。' }
-        ],
-        answer: 0,
-        hint: '数（three＝3）とくだもの（apples＝りんご）を聞いてみよう！',
-        explain: '英検5級では、数（1〜20）やくだもの・食べ物の名前がよく出るよ！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '☔👦', caption: '外は雨！かさをさしているよ',
-        instruction: '天気に合う英語を選ぼう！',
-        choices: [
-          { en: 'It is sunny today.', kana: 'イット イズ サニー トゥデイ', jp: 'きょうは晴れです。' },
-          { en: 'It is rainy today.', kana: 'イット イズ レイニー トゥデイ', jp: 'きょうは雨です。' },
-          { en: 'It is snowy today.', kana: 'イット イズ スノーウィー トゥデイ', jp: 'きょうは雪です。' }
-        ],
-        answer: 1,
-        hint: 'sunny＝晴れ、rainy＝雨、snowy＝雪だよ。',
-        explain: 'rainy（レイニー）＝雨！天気の言葉はリスニングでも筆記でもよく出るよ。'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        emoji: '👧📖', caption: '女の子が本を読んでいるよ',
-        instruction: '何をしている絵かな？',
-        choices: [
-          { en: 'She is writing a letter.', kana: 'シー イズ ライティング ア レター', jp: 'かのじょは手紙を書いています。' },
-          { en: 'She is reading a book.', kana: 'シー イズ リーディング ア ブック', jp: 'かのじょは本を読んでいます。' },
-          { en: 'She is cooking dinner.', kana: 'シー イズ クッキング ディナー', jp: 'かのじょは夕ごはんを作っています。' }
-        ],
-        answer: 1,
-        hint: '「本」はブック (book)、「読む」はリード (read) だよ！',
-        explain: 'is 〜ing は「いま〜しているところ」。reading a book＝本を読んでいる。'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        emoji: '👦🚲🏫', caption: '男の子が自転車で学校へ行くよ',
-        instruction: '乗り物に注目して選ぼう！',
-        choices: [
-          { en: 'He goes to school by bus.', kana: 'ヒー ゴーズ トゥ スクール バイ バス', jp: 'かれはバスで学校へ行きます。' },
-          { en: 'He goes to school by bike.', kana: 'ヒー ゴーズ トゥ スクール バイ バイク', jp: 'かれは自転車で学校へ行きます。' },
-          { en: 'He walks to school.', kana: 'ヒー ウォークス トゥ スクール', jp: 'かれは歩いて学校へ行きます。' }
-        ],
-        answer: 1,
-        hint: '自転車は「バイク (bike)」だよ！',
-        explain: 'by bike＝自転車で、by bus＝バスで、walk＝歩く。5級の超定番！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        emoji: '📦🐱', caption: '箱の「上」にねこが乗っているよ',
-        instruction: 'どこにいるか（上・中・下）をよく聞こう！',
-        choices: [
-          { en: 'The cat is under the box.', kana: 'ザ キャット イズ アンダー ザ ボックス', jp: 'ねこは箱の下にいます。' },
-          { en: 'The cat is in the box.', kana: 'ザ キャット イズ イン ザ ボックス', jp: 'ねこは箱の中にいます。' },
-          { en: 'The cat is on the box.', kana: 'ザ キャット イズ オン ザ ボックス', jp: 'ねこは箱の上にいます。' }
-        ],
-        answer: 2,
-        hint: 'on＝上、in＝中、under＝下 だよ！',
-        explain: 'on（上）・in（中）・under（下）の違いは、英検5級リスニングでよくねらわれるポイント！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        emoji: '🕖🍽️', caption: '朝7時に朝ごはんを食べているよ',
-        instruction: '時間とごはんに合う英語はどれ？',
-        choices: [
-          { en: 'I eat breakfast at seven.', kana: 'アイ イート ブレックファスト アット セブン', jp: '私は7時に朝ごはんを食べます。' },
-          { en: 'I eat lunch at twelve.', kana: 'アイ イート ランチ アット トゥエルブ', jp: '私は12時に昼ごはんを食べます。' },
-          { en: 'I go to bed at nine.', kana: 'アイ ゴー トゥ ベッド アット ナイン', jp: '私は9時に寝ます。' }
-        ],
-        answer: 0,
-        hint: 'breakfast＝朝ごはん、seven＝7 だよ！',
-        explain: 'breakfast（朝ごはん）・lunch（昼ごはん）・dinner（夕ごはん）と時間の組み合わせは頻出だよ！'
-      }
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '👦⚽', caption: '男の子がサッカーをしているよ', instruction: '絵に合う英語を3つから選ぼう！（🔊で音を聞けるよ）', choices: [{ en: 'He plays soccer.', kana: 'ヒー プレイズ サッカー' }, { en: 'He eats an apple.', kana: 'ヒー イーツ アン アップル' }, { en: 'He has a dog.', kana: 'ヒー ハズ ア ドッグ' }], answer: 0, hint: '「サッカー (soccer)」と聞こえる文をさがしてみよう！', explain: 'play soccer＝サッカーをする。知っている1単語（soccer）をひろうのがコツ！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '🐱😴', caption: 'ねこがすやすや寝ているよ', instruction: '絵に合う英語を選ぼう！', choices: [{ en: 'The dog is running.', kana: 'ザ ドッグ イズ ランニング' }, { en: 'The bird is flying.', kana: 'ザ バード イズ フライング' }, { en: 'The cat is sleeping.', kana: 'ザ キャット イズ スリーピング' }], answer: 2, hint: '「ねこ」＝キャット (cat)、「寝る」＝スリープ (sleep)！', explain: 'cat（ねこ）と sleeping（寝ている）が聞こえたら大正解！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '🍎🍎🍎', caption: 'りんごが3つあるよ', instruction: '数とくだものに気をつけて選ぼう！', choices: [{ en: 'There are three apples.', kana: 'ゼア アー スリー アップルズ' }, { en: 'There are two bananas.', kana: 'ゼア アー トゥー バナナズ' }, { en: 'There is one orange.', kana: 'ゼア イズ ワン オレンジ' }], answer: 0, hint: '数（three＝3）とくだもの（apples＝りんご）を聞いてみよう！', explain: '英検5級では、数やくだもの・食べ物の名前がよく出るよ！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '☔👦', caption: '外は雨！かさをさしているよ', instruction: '天気に合う英語を選ぼう！', choices: [{ en: 'It is sunny today.', kana: 'イット イズ サニー トゥデイ' }, { en: 'It is rainy today.', kana: 'イット イズ レイニー トゥデイ' }, { en: 'It is snowy today.', kana: 'イット イズ スノーウィー トゥデイ' }], answer: 1, hint: 'sunny＝晴れ、rainy＝雨、snowy＝雪だよ。', explain: 'rainy（レイニー）＝雨！天気の言葉はリスニングでも筆記でもよく出るよ。' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', emoji: '👧📖', caption: '女の子が本を読んでいるよ', instruction: '何をしている絵かな？', choices: [{ en: 'She is writing a letter.', kana: 'シー イズ ライティング ア レター' }, { en: 'She is reading a book.', kana: 'シー イズ リーディング ア ブック' }, { en: 'She is cooking dinner.', kana: 'シー イズ クッキング ディナー' }], answer: 1, hint: '「本」はブック (book)、「読む」はリード (read) だよ！', explain: 'is 〜ing は「いま〜しているところ」。reading a book＝本を読んでいる。' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', emoji: '👦🚲🏫', caption: '男の子が自転車で学校へ行くよ', instruction: '乗り物に注目して選ぼう！', choices: [{ en: 'He goes to school by bus.', kana: 'ヒー ゴーズ トゥ スクール バイ バス' }, { en: 'He goes to school by bike.', kana: 'ヒー ゴーズ トゥ スクール バイ バイク' }, { en: 'He walks to school.', kana: 'ヒー ウォークス トゥ スクール' }], answer: 1, hint: '自転車は「バイク (bike)」だよ！', explain: 'by bike＝自転車で、by bus＝バスで、walk＝歩く。5級の超定番！' },
+      { lv: '5級レベル', lvClass: 'lv-real', emoji: '📦🐱', caption: '箱の「上」にねこが乗っているよ', instruction: 'どこにいるか（上・中・下）をよく聞こう！', choices: [{ en: 'The cat is under the box.', kana: 'ザ キャット イズ アンダー ザ ボックス' }, { en: 'The cat is in the box.', kana: 'ザ キャット イズ イン ザ ボックス' }, { en: 'The cat is on the box.', kana: 'ザ キャット イズ オン ザ ボックス' }], answer: 2, hint: 'on＝上、in＝中、under＝下 だよ！', explain: 'on（上）・in（中）・under（下）の違いは、5級リスニングでよくねらわれる！' },
+      { lv: '5級レベル', lvClass: 'lv-real', emoji: '🕖🍽️', caption: '朝7時に朝ごはんを食べているよ', instruction: '時間とごはんに合う英語はどれ？', choices: [{ en: 'I eat breakfast at seven.', kana: 'アイ イート ブレックファスト アット セブン' }, { en: 'I eat lunch at twelve.', kana: 'アイ イート ランチ アット トゥエルブ' }, { en: 'I go to bed at nine.', kana: 'アイ ゴー トゥ ベッド アット ナイン' }], answer: 0, hint: 'breakfast＝朝ごはん、seven＝7 だよ！', explain: 'breakfast（朝）・lunch（昼）・dinner（夕）と時間の組み合わせは頻出！' }
     ]
   },
 
-  // ----- STAGE 2: Dialog (8Q: Easy -> Grade 5) -----
   dialog: {
-    name: '② 会話キャッチボール',
-    pill: 'リスニング第1部＆筆記大問2',
+    name: '② 会話キャッチボール', pill: 'リスニング第1部＆筆記大問2', mode: 'dialog',
     questions: [
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '👋😊', speaker: 'A: How are you?', kana: 'ハウ アー ユー？', jp: 'げんき？',
-        instruction: '相手の言葉にピッタリの返事を選ぼう！',
-        choices: [
-          { en: "I'm fine, thank you.", kana: 'アイム ファイン、サンキュー' },
-          { en: 'Yes, it is a pen.', kana: 'イエス、イット イズ ア ペン' },
-          { en: 'Good night.', kana: 'グッド ナイト' }
-        ],
-        answer: 0,
-        hint: '「げんき？」と聞かれたら、なんて答えるかな？',
-        explain: 'How are you? → I\'m fine, thank you.（元気だよ、ありがとう）は定番のペア！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '🎁✨', speaker: 'A: Thank you very much!', kana: 'サンキュー ベリー マッチ！', jp: 'どうもありがとう！',
-        instruction: '「ありがとう」と言われたら、どう返す？',
-        choices: [
-          { en: 'My name is Ken.', kana: 'マイ ネーム イズ ケン' },
-          { en: "I'm hungry.", kana: 'アイム ハングリー' },
-          { en: "You're welcome.", kana: 'ユア ウェルカム' }
-        ],
-        answer: 2,
-        hint: '「どういたしまして」は英語でなんて言うかな？',
-        explain: 'Thank you! → You\'re welcome.（どういたしまして）。テストにとてもよく出るよ！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '🍰😋', speaker: 'A: Do you like cake?', kana: 'ドゥー ユー ライク ケーキ？', jp: 'ケーキは好き？',
-        instruction: '「〜が好き？」と聞かれたよ！',
-        choices: [
-          { en: 'It is seven.', kana: 'イット イズ セブン' },
-          { en: 'Yes, I do!', kana: 'イエス、アイ ドゥー！' },
-          { en: 'See you!', kana: 'シー ユー！' }
-        ],
-        answer: 1,
-        hint: 'Do you 〜? と聞かれたら、Yes, I do. か No, I don\'t. で答えるよ！',
-        explain: 'Do you 〜? → Yes, I do. 同じ「do」が入っているのが目じるし！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        emoji: '⏰🏠', speaker: 'A: What time is it?', kana: 'ワット タイム イズ イット？', jp: 'いま何時？',
-        instruction: '時間を聞かれたよ！どれが正解？',
-        choices: [
-          { en: "It's three o'clock.", kana: 'イッツ スリー オクロック' },
-          { en: 'It is red.', kana: 'イット イズ レッド' },
-          { en: 'I like dogs.', kana: 'アイ ライク ドッグス' }
-        ],
-        answer: 0,
-        hint: 'time（タイム）は時間！数字が入っている返事を選ぼう。',
-        explain: 'What time is it?（何時？）→ It\'s three o\'clock.（3時だよ）。'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        emoji: '🎂👦', speaker: 'A: How old are you?', kana: 'ハウ オールド アー ユー？', jp: '何さいですか？',
-        instruction: '年齢（ねんれい）を聞かれたよ！',
-        choices: [
-          { en: 'I am nine years old.', kana: 'アイ アム ナイン イヤーズ オールド' },
-          { en: 'I am from Japan.', kana: 'アイ アム フロム ジャパン' },
-          { en: 'I play tennis.', kana: 'アイ プレイ テニス' }
-        ],
-        answer: 0,
-        hint: 'How old＝何さい？ 数を言っているのはどれ？',
-        explain: 'How old are you?（何さい？）→ I am 〜 years old.（〜さいです）。'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        emoji: '🎒❓', speaker: 'A: Where is my bag?', kana: 'ウェア イズ マイ バッグ？', jp: 'ぼくのかばんはどこ？',
-        instruction: '「どこ？」と聞かれたよ！',
-        choices: [
-          { en: 'It is Monday.', kana: 'イット イズ マンデー' },
-          { en: 'It is on the desk.', kana: 'イット イズ オン ザ デスク' },
-          { en: 'Yes, I can.', kana: 'イエス、アイ キャン' }
-        ],
-        answer: 1,
-        hint: 'Where（ウェア）＝どこ！ 場所を答えているのはどれかな？',
-        explain: 'Where（どこ？）→ on the desk（机の上だよ）！疑問詞（What/Where/Who/When）の聞き分けは超重要！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        emoji: '🏊‍♂️✨', speaker: 'A: Can you swim?', kana: 'キャン ユー スイム？', jp: 'およげますか？',
-        instruction: 'Can you 〜?（〜できますか？）に答えよう！',
-        choices: [
-          { en: 'Yes, I am.', kana: 'イエス、アイ アム' },
-          { en: 'Yes, I do.', kana: 'イエス、アイ ドゥー' },
-          { en: 'Yes, I can.', kana: 'イエス、アイ キャン' }
-        ],
-        answer: 2,
-        hint: '「Can」で聞かれたら、答えにも「can」が入るよ！',
-        explain: '英検5級の大好きなひっかけ！ Do you?→Yes, I do. / Are you?→Yes, I am. / Can you?→Yes, I can. と同じ言葉で返すよ！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        emoji: '👨‍🏫🏫', speaker: 'A: Who is that man?', kana: 'フー イズ ザット マン？', jp: 'あの男の人はだれ？',
-        instruction: '「だれ？」と聞かれたよ！',
-        choices: [
-          { en: 'He is Mr. Sato.', kana: 'ヒー イズ ミスター サトウ' },
-          { en: 'In the park.', kana: 'イン ザ パーク' },
-          { en: 'At ten.', kana: 'アット テン' }
-        ],
-        answer: 0,
-        hint: 'Who（フー）＝だれ！ 人の名前を答えているのはどれ？',
-        explain: 'Who（だれ？）→ He is Mr. Sato.（佐藤先生／佐藤さんだよ）。疑問詞の頭を聞ければ勝ち！'
-      }
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '👋😊', speaker: 'A: How are you?', kana: 'ハウ アー ユー？', jp: 'げんき？', instruction: '相手の言葉にピッタリの返事を選ぼう！', choices: [{ en: "I'm fine, thank you.", kana: 'アイム ファイン、サンキュー' }, { en: 'Yes, it is a pen.', kana: 'イエス、イット イズ ア ペン' }, { en: 'Good night.', kana: 'グッド ナイト' }], answer: 0, hint: '「げんき？」と聞かれたら、なんて答えるかな？', explain: 'How are you? → I\'m fine, thank you.（元気だよ、ありがとう）！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '🎁✨', speaker: 'A: Thank you very much!', kana: 'サンキュー ベリー マッチ！', jp: 'どうもありがとう！', instruction: '「ありがとう」と言われたら、どう返す？', choices: [{ en: 'My name is Ken.', kana: 'マイ ネーム イズ ケン' }, { en: "I'm hungry.", kana: 'アイム ハングリー' }, { en: "You're welcome.", kana: 'ユア ウェルカム' }], answer: 2, hint: '「どういたしまして」は英語でなんて言うかな？', explain: 'Thank you! → You\'re welcome.（どういたしまして）。定番ペア！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '🍰😋', speaker: 'A: Do you like cake?', kana: 'ドゥー ユー ライク ケーキ？', jp: 'ケーキは好き？', instruction: '「〜が好き？」と聞かれたよ！', choices: [{ en: 'It is seven.', kana: 'イット イズ セブン' }, { en: 'Yes, I do!', kana: 'イエス、アイ ドゥー！' }, { en: 'See you!', kana: 'シー ユー！' }], answer: 1, hint: 'Do you 〜? と聞かれたら、Yes, I do. か No, I don\'t.！', explain: 'Do you 〜? → Yes, I do. 同じ「do」が入っているのが目じるし！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', emoji: '⏰🏠', speaker: 'A: What time is it?', kana: 'ワット タイム イズ イット？', jp: 'いま何時？', instruction: '時間を聞かれたよ！どれが正解？', choices: [{ en: "It's three o'clock.", kana: 'イッツ スリー オクロック' }, { en: 'It is red.', kana: 'イット イズ レッド' }, { en: 'I like dogs.', kana: 'アイ ライク ドッグス' }], answer: 0, hint: 'time（タイム）は時間！数字が入っている返事を選ぼう。', explain: 'What time is it?（何時？）→ It\'s three o\'clock.（3時だよ）。' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', emoji: '🎂👦', speaker: 'A: How old are you?', kana: 'ハウ オールド アー ユー？', jp: '何さいですか？', instruction: '年齢（ねんれい）を聞かれたよ！', choices: [{ en: 'I am nine years old.', kana: 'アイ アム ナイン イヤーズ オールド' }, { en: 'I am from Japan.', kana: 'アイ アム フロム ジャパン' }, { en: 'I play tennis.', kana: 'アイ プレイ テニス' }], answer: 0, hint: 'How old＝何さい？ 数を言っているのはどれ？', explain: 'How old are you?（何さい？）→ I am 〜 years old.！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', emoji: '🎒❓', speaker: 'A: Where is my bag?', kana: 'ウェア イズ マイ バッグ？', jp: 'ぼくのかばんはどこ？', instruction: '「どこ？」と聞かれたよ！', choices: [{ en: 'It is Monday.', kana: 'イット イズ マンデー' }, { en: 'It is on the desk.', kana: 'イット イズ オン ザ デスク' }, { en: 'Yes, I can.', kana: 'イエス、アイ キャン' }], answer: 1, hint: 'Where（ウェア）＝どこ！ 場所を答えているのはどれかな？', explain: 'Where（どこ？）→ on the desk（机の上だよ）！' },
+      { lv: '5級レベル', lvClass: 'lv-real', emoji: '🏊‍♂️✨', speaker: 'A: Can you swim?', kana: 'キャン ユー スイム？', jp: 'およげますか？', instruction: 'Can you 〜?（〜できますか？）に答えよう！', choices: [{ en: 'Yes, I am.', kana: 'イエス、アイ アム' }, { en: 'Yes, I do.', kana: 'イエス、アイ ドゥー' }, { en: 'Yes, I can.', kana: 'イエス、アイ キャン' }], answer: 2, hint: '「Can」で聞かれたら、答えにも「can」が入るよ！', explain: 'Can you?→Yes, I can. 聞かれた言葉と同じ言葉で返すよ！' },
+      { lv: '5級レベル', lvClass: 'lv-real', emoji: '👨‍🏫🏫', speaker: 'A: Who is that man?', kana: 'フー イズ ザット マン？', jp: 'あの男の人はだれ？', instruction: '「だれ？」と聞かれたよ！', choices: [{ en: 'He is Mr. Sato.', kana: 'ヒー イズ ミスター サトウ' }, { en: 'In the park.', kana: 'イン ザ パーク' }, { en: 'At ten.', kana: 'アット テン' }], answer: 0, hint: 'Who（フー）＝だれ！ 人の名前を答えているのはどれ？', explain: 'Who（だれ？）→ He is Mr. Sato.（佐藤先生だよ）。' }
     ]
   },
 
-  // ----- STAGE 3: Fill in the blank (12Q: Easy -> Grade 5 Grammar & Vocab) -----
+  // --- STEP 2 ---
   fill: {
-    name: '③ 穴うめパズル（入門→5級）',
-    pill: '筆記 大問1（短文の穴うめ）',
+    name: '③ 穴うめパズル（入門→5級）', pill: '筆記 大問1（短文の穴うめ）', mode: 'fill',
     questions: [
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        sentenceBefore: 'I ', sentenceAfter: ' baseball every day.',
-        fullEn: 'I play baseball every day.',
-        kana: 'アイ （　） ベースボール エブリデイ',
-        jp: 'ぼくは毎日やきゅうを（します）。',
-        instruction: '（　）に入る言葉を4つから選ぼう！',
-        choices: [
-          { en: 'play', kana: 'プレイ（する）' },
-          { en: 'eat', kana: 'イート（食べる）' },
-          { en: 'drink', kana: 'ドリンク（飲む）' },
-          { en: 'sleep', kana: 'スリープ（寝る）' }
-        ],
-        answer: 0,
-        hint: 'baseball（やきゅう）は「食べる」「飲む」「する」のどれ？',
-        explain: 'スポーツを「する」は play！ play soccer / play baseball / play tennis はぜんぶ play だよ。'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        sentenceBefore: 'Open your ', sentenceAfter: ', please.',
-        fullEn: 'Open your book, please.',
-        kana: 'オープン ユア （　）、プリーズ',
-        jp: 'あなたの（本）をひらいてください。',
-        instruction: '「ひらいてください」に合うものはどれ？',
-        choices: [
-          { en: 'milk', kana: 'ミルク（牛乳）' },
-          { en: 'dog', kana: 'ドッグ（犬）' },
-          { en: 'book', kana: 'ブック（本）' },
-          { en: 'chair', kana: 'チェアー（いす）' }
-        ],
-        answer: 2,
-        hint: 'Open（オープン）＝ひらく！ ひらけるものはどれかな？',
-        explain: 'Open your book, please.（本をひらいてね）は学校の授業でもよく使うよ！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        sentenceBefore: 'My favorite ', sentenceAfter: ' is summer.',
-        fullEn: 'My favorite season is summer.',
-        kana: 'マイ フェイバリット （　） イズ サマー',
-        jp: 'ぼくの一番好きな（きせつ）は夏です。',
-        instruction: 'summer（夏）はなんの仲間かな？',
-        choices: [
-          { en: 'animal', kana: 'アニマル（動物）' },
-          { en: 'season', kana: 'シーズン（きせつ）' },
-          { en: 'food', kana: 'フード（食べ物）' },
-          { en: 'color', kana: 'カラー（色）' }
-        ],
-        answer: 1,
-        hint: 'summer（夏）は動物？きせつ？食べ物？',
-        explain: 'summer（夏）は season（きせつ）！ spring（春）・summer（夏）・autumn/fall（秋）・winter（冬）もよく出るよ。'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        sentenceBefore: 'I go to school ', sentenceAfter: ' bus.',
-        fullEn: 'I go to school by bus.',
-        kana: 'アイ ゴー トゥ スクール （　） バス',
-        jp: 'ぼくはバス（で）学校へ行きます。',
-        instruction: '乗り物「〜で」を表す言葉はどれ？',
-        choices: [
-          { en: 'by', kana: 'バイ（〜で）' },
-          { en: 'under', kana: 'アンダー（〜の下）' },
-          { en: 'big', kana: 'ビッグ（大きい）' },
-          { en: 'happy', kana: 'ハッピー（うれしい）' }
-        ],
-        answer: 0,
-        hint: '「バスで」「自転車で」の「〜で」は2文字の言葉！',
-        explain: 'by bus（バスで）・by bike（自転車で）・by train（電車で）は5級でよく出るよ！'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        sentenceBefore: 'Ken ', sentenceAfter: ' ten years old.',
-        fullEn: 'Ken is ten years old.',
-        kana: 'ケン （　） テン イヤーズ オールド',
-        jp: 'ケンは10さいです。',
-        instruction: '「〜です」にあたる言葉（be動詞）を選ぼう！',
-        choices: [
-          { en: 'am', kana: 'アム（I のとき）' },
-          { en: 'are', kana: 'アー（You のとき）' },
-          { en: 'is', kana: 'イズ（1人の名前・He・She）' },
-          { en: 'do', kana: 'ドゥー' }
-        ],
-        answer: 2,
-        hint: 'I のときは am、You のときは are。ケン（1人の友だち）のときは？',
-        explain: 'I am / You are / Ken is！ 1人の名前（Ken, Tom, Mary）のうしろは is だよ。'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        sentenceBefore: 'I have two ', sentenceAfter: '.',
-        fullEn: 'I have two sisters.',
-        kana: 'アイ ハブ トゥー （　）',
-        jp: '私には2人の（お姉さん／妹）がいます。',
-        instruction: '「2人」のときは単語のさいごに何がつく？',
-        choices: [
-          { en: 'sister', kana: 'シスター（1人）' },
-          { en: 'sisters', kana: 'シスターズ（2人以上）' },
-          { en: 'a sister', kana: 'ア シスター（1人）' },
-          { en: 'sistering', kana: '（こんな言葉はないよ）' }
-        ],
-        answer: 1,
-        hint: 'two＝2！ 2つ以上のときは、さいごに「s」がつくよ！',
-        explain: '2つ以上（two, three, many など）のときは s をつける（複数形）。two dogs, three apples, two sisters！'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        sentenceBefore: 'Today is ', sentenceAfter: '. Tomorrow is Tuesday.',
-        fullEn: 'Today is Monday. Tomorrow is Tuesday.',
-        kana: 'トゥデイ イズ （　）。トゥモロー イズ チューズデー',
-        jp: 'きょうは（月よう日）です。あしたは火よう日です。',
-        instruction: '火よう日（Tuesday）の前のよう日はどれ？',
-        choices: [
-          { en: 'Monday', kana: 'マンデー（月）' },
-          { en: 'Wednesday', kana: 'ウェンズデー（水）' },
-          { en: 'Friday', kana: 'フライデー（金）' },
-          { en: 'Sunday', kana: 'サンデー（日）' }
-        ],
-        answer: 0,
-        hint: 'あした（Tomorrow）が火よう日だから、きょうは月よう日！',
-        explain: 'よう日（Sunday〜Saturday）と月（January〜December）は英検5級の定番問題だよ！'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        sentenceBefore: 'How ', sentenceAfter: ' pens do you have?',
-        fullEn: 'How many pens do you have?',
-        kana: 'ハウ （　） ペンズ ドゥー ユー ハブ？',
-        jp: 'あなたはペンを（何本）もっていますか？',
-        instruction: '「いくつ・何本」と数を聞くときのセットは？',
-        choices: [
-          { en: 'old', kana: 'オールド（年）' },
-          { en: 'many', kana: 'メニー（たくさんの・いくつ）' },
-          { en: 'long', kana: 'ロング（長い）' },
-          { en: 'tall', kana: 'トール（背が高い）' }
-        ],
-        answer: 1,
-        hint: '「いくつ？」は「How ＋ ○○」のセットで覚えるよ！',
-        explain: 'How many 〜?＝いくつ？何本？（例：How many books?）。How old?＝何さい？ と区別しよう！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        sentenceBefore: 'I get up ', sentenceAfter: ' six thirty every morning.',
-        fullEn: 'I get up at six thirty every morning.',
-        kana: 'アイ ゲット アップ （　） シックス サーティー エブリ モーニング',
-        jp: '私は毎朝6時30分（に）起きます。',
-        instruction: '「〜時に」の「に」にあたる言葉はどれ？',
-        choices: [
-          { en: 'in', kana: 'イン' },
-          { en: 'on', kana: 'オン' },
-          { en: 'at', kana: 'アット' },
-          { en: 'to', kana: 'トゥ' }
-        ],
-        answer: 2,
-        hint: '「7時に」「6時30分に」など、時間の前につく2文字の言葉！',
-        explain: '時間には「at」（at seven）、よう日には「on」（on Sunday）、月や季節には「in」（in July / in summer）！5級でよく出るよ。'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        sentenceBefore: 'This is Yuki. ', sentenceAfter: ' bag is red.',
-        fullEn: 'This is Yuki. Her bag is red.',
-        kana: 'ディス イズ ユキ。（　） バッグ イズ レッド',
-        jp: 'こちらはユキです。（かのじょの）かばんは赤いです。',
-        instruction: '「かのじょの」にあたる言葉はどれ？',
-        choices: [
-          { en: 'She', kana: 'シー（かのじょは）' },
-          { en: 'Her', kana: 'ハー（かのじょの）' },
-          { en: 'He', kana: 'ヒー（かれは）' },
-          { en: 'His', kana: 'ヒズ（かれの）' }
-        ],
-        answer: 1,
-        hint: '「かのじょは＝She」、「かのじょの＝？」（うしろに bag があるよ）',
-        explain: 'I→my（私の）、You→your（あなたの）、He→his（かれの）、She→her（かのじょの）！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        sentenceBefore: 'Tom ', sentenceAfter: ' music very much.',
-        fullEn: 'Tom likes music very much.',
-        kana: 'トム （　） ミュージック ベリー マッチ',
-        jp: 'トムは音楽がとても（好きです）。',
-        instruction: 'Tom（1人の友だち）が主語のとき、like はどう変わる？',
-        choices: [
-          { en: 'like', kana: 'ライク' },
-          { en: 'likes', kana: 'ライクス' },
-          { en: 'liking', kana: 'ライキング' },
-          { en: 'to like', kana: 'トゥ ライク' }
-        ],
-        answer: 1,
-        hint: 'I や You 以外の「1人の人（He / She / Tom）」のときは、動詞に「s」がつくよ！',
-        explain: '中学1年で習う「三単現のs」！ He plays / She likes / Tom has のように、1人のときは s がつくよ。'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        sentenceBefore: 'Please ', sentenceAfter: ' quiet in the library.',
-        fullEn: 'Please be quiet in the library.',
-        kana: 'プリーズ （　） クワイエット イン ザ ライブラリー',
-        jp: '図書館ではしずかにしてください。',
-        instruction: '「しずかにして（Be quiet）」の決まり文句は？',
-        choices: [
-          { en: 'am', kana: 'アム' },
-          { en: 'is', kana: 'イズ' },
-          { en: 'are', kana: 'アー' },
-          { en: 'be', kana: 'ビー' }
-        ],
-        answer: 3,
-        hint: '「Please 〜（〜してください）」のうしろは、もとの形を使うよ！',
-        explain: 'Be quiet.（しずかにしなさい）に Please をつけた形。英検5級の定番表現だよ！'
-      }
+      { lv: 'かんたん', lvClass: 'lv-easy', sentenceBefore: 'I ', sentenceAfter: ' baseball every day.', fullEn: 'I play baseball every day.', kana: 'アイ （　） ベースボール エブリデイ', jp: 'ぼくは毎日やきゅうを（します）。', instruction: '（　）に入る言葉を4つから選ぼう！', choices: [{ en: 'play', kana: 'プレイ（する）' }, { en: 'eat', kana: 'イート（食べる）' }, { en: 'drink', kana: 'ドリンク（飲む）' }, { en: 'sleep', kana: 'スリープ（寝る）' }], answer: 0, hint: 'baseball（やきゅう）は「食べる」「飲む」「する」のどれ？', explain: 'スポーツを「する」は play！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', sentenceBefore: 'Open your ', sentenceAfter: ', please.', fullEn: 'Open your book, please.', kana: 'オープン ユア （　）、プリーズ', jp: 'あなたの（本）をひらいてください。', instruction: '「ひらいてください」に合うものはどれ？', choices: [{ en: 'milk', kana: 'ミルク（牛乳）' }, { en: 'dog', kana: 'ドッグ（犬）' }, { en: 'book', kana: 'ブック（本）' }, { en: 'chair', kana: 'チェアー（いす）' }], answer: 2, hint: 'Open（オープン）＝ひらく！ ひらけるものはどれかな？', explain: 'Open your book, please.（本をひらいてね）！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', sentenceBefore: 'My favorite ', sentenceAfter: ' is summer.', fullEn: 'My favorite season is summer.', kana: 'マイ フェイバリット （　） イズ サマー', jp: 'ぼくの一番好きな（きせつ）は夏です。', instruction: 'summer（夏）はなんの仲間かな？', choices: [{ en: 'animal', kana: 'アニマル（動物）' }, { en: 'season', kana: 'シーズン（きせつ）' }, { en: 'food', kana: 'フード（食べ物）' }, { en: 'color', kana: 'カラー（色）' }], answer: 1, hint: 'summer（夏）は動物？きせつ？食べ物？', explain: 'summer（夏）は season（きせつ）！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', sentenceBefore: 'I go to school ', sentenceAfter: ' bus.', fullEn: 'I go to school by bus.', kana: 'アイ ゴー トゥ スクール （　） バス', jp: 'ぼくはバス（で）学校へ行きます。', instruction: '乗り物「〜で」を表す言葉はどれ？', choices: [{ en: 'by', kana: 'バイ（〜で）' }, { en: 'under', kana: 'アンダー（〜の下）' }, { en: 'big', kana: 'ビッグ（大きい）' }, { en: 'happy', kana: 'ハッピー（うれしい）' }], answer: 0, hint: '「バスで」「自転車で」の「〜で」は2文字の言葉！', explain: 'by bus（バスで）・by bike（自転車で）・by train（電車で）！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', sentenceBefore: 'Ken ', sentenceAfter: ' ten years old.', fullEn: 'Ken is ten years old.', kana: 'ケン （　） テン イヤーズ オールド', jp: 'ケンは10さいです。', instruction: '「〜です」にあたる言葉（be動詞）を選ぼう！', choices: [{ en: 'am', kana: 'アム（I のとき）' }, { en: 'are', kana: 'アー（You のとき）' }, { en: 'is', kana: 'イズ（1人の名前・He・She）' }, { en: 'do', kana: 'ドゥー' }], answer: 2, hint: 'I のときは am、You のときは are。ケン（1人の友だち）のときは？', explain: 'I am / You are / Ken is！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', sentenceBefore: 'I have two ', sentenceAfter: '.', fullEn: 'I have two sisters.', kana: 'アイ ハブ トゥー （　）', jp: '私には2人の（お姉さん／妹）がいます。', instruction: '「2人」のときは単語のさいごに何がつく？', choices: [{ en: 'sister', kana: 'シスター（1人）' }, { en: 'sisters', kana: 'シスターズ（2人以上）' }, { en: 'a sister', kana: 'ア シスター（1人）' }, { en: 'sistering', kana: '（こんな言葉はないよ）' }], answer: 1, hint: 'two＝2！ 2つ以上のときは、さいごに「s」がつくよ！', explain: '2つ以上（two, three など）のときは s をつける（複数形）！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', sentenceBefore: 'Today is ', sentenceAfter: '. Tomorrow is Tuesday.', fullEn: 'Today is Monday. Tomorrow is Tuesday.', kana: 'トゥデイ イズ （　）。トゥモロー イズ チューズデー', jp: 'きょうは（月よう日）です。あしたは火よう日です。', instruction: '火よう日（Tuesday）の前のよう日はどれ？', choices: [{ en: 'Monday', kana: 'マンデー（月）' }, { en: 'Wednesday', kana: 'ウェンズデー（水）' }, { en: 'Friday', kana: 'フライデー（金）' }, { en: 'Sunday', kana: 'サンデー（日）' }], answer: 0, hint: 'あした（Tomorrow）が火よう日だから、きょうは月よう日！', explain: 'よう日（Sunday〜Saturday）は5級の定番問題だよ！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', sentenceBefore: 'How ', sentenceAfter: ' pens do you have?', fullEn: 'How many pens do you have?', kana: 'ハウ （　） ペンズ ドゥー ユー ハブ？', jp: 'あなたはペンを（何本）もっていますか？', instruction: '「いくつ・何本」と数を聞くときのセットは？', choices: [{ en: 'old', kana: 'オールド（年）' }, { en: 'many', kana: 'メニー（いくつ）' }, { en: 'long', kana: 'ロング（長い）' }, { en: 'tall', kana: 'トール（背が高い）' }], answer: 1, hint: '「いくつ？」は「How ＋ ○○」のセットで覚えるよ！', explain: 'How many 〜?＝いくつ？何本？' },
+      { lv: '5級レベル', lvClass: 'lv-real', sentenceBefore: 'I get up ', sentenceAfter: ' six thirty every morning.', fullEn: 'I get up at six thirty every morning.', kana: 'アイ ゲット アップ （　） シックス サーティー エブリ モーニング', jp: '私は毎朝6時30分（に）起きます。', instruction: '「〜時に」の「に」にあたる言葉はどれ？', choices: [{ en: 'in', kana: 'イン' }, { en: 'on', kana: 'オン' }, { en: 'at', kana: 'アット' }, { en: 'to', kana: 'トゥ' }], answer: 2, hint: '時間の前につく2文字の言葉！', explain: '時間には at、よう日には on、月や季節には in！' },
+      { lv: '5級レベル', lvClass: 'lv-real', sentenceBefore: 'This is Yuki. ', sentenceAfter: ' bag is red.', fullEn: 'This is Yuki. Her bag is red.', kana: 'ディス イズ ユキ。（　） バッグ イズ レッド', jp: 'こちらはユキです。（かのじょの）かばんは赤いです。', instruction: '「かのじょの」にあたる言葉はどれ？', choices: [{ en: 'She', kana: 'シー（かのじょは）' }, { en: 'Her', kana: 'ハー（かのじょの）' }, { en: 'He', kana: 'ヒー（かれは）' }, { en: 'His', kana: 'ヒズ（かれの）' }], answer: 1, hint: 'うしろに bag があるから「かのじょの」を選ぶよ！', explain: 'I→my、You→your、He→his、She→her！' },
+      { lv: '5級レベル', lvClass: 'lv-real', sentenceBefore: 'Tom ', sentenceAfter: ' music very much.', fullEn: 'Tom likes music very much.', kana: 'トム （　） ミュージック ベリー マッチ', jp: 'トムは音楽がとても（好きです）。', instruction: 'Tom（1人の友だち）が主語のとき、like はどう変わる？', choices: [{ en: 'like', kana: 'ライク' }, { en: 'likes', kana: 'ライクス' }, { en: 'liking', kana: 'ライキング' }, { en: 'to like', kana: 'トゥ ライク' }], answer: 1, hint: '1人の人（He / She / Tom）のときは、動詞に「s」がつくよ！', explain: '三単現のs！ He plays / She likes / Tom likes！' },
+      { lv: '5級レベル', lvClass: 'lv-real', sentenceBefore: 'Please ', sentenceAfter: ' quiet in the library.', fullEn: 'Please be quiet in the library.', kana: 'プリーズ （　） クワイエット イン ザ ライブラリー', jp: '図書館ではしずかにしてください。', instruction: '「しずかにして（Be quiet）」の決まり文句は？', choices: [{ en: 'am', kana: 'アム' }, { en: 'is', kana: 'イズ' }, { en: 'are', kana: 'アー' }, { en: 'be', kana: 'ビー' }], answer: 3, hint: 'Please 〜 のうしろは、もとの形を使うよ！', explain: 'Please be quiet.（しずかにしてください）。5級の超定番！' }
     ]
   },
 
-  // ----- STAGE 4: Sort / Reorder (8Q: Easy -> Grade 5) -----
   sort: {
-    name: '④ 並べかえミッション',
-    pill: '筆記 大問3（語句整序・★ルール）',
+    name: '④ 並べかえミッション', pill: '筆記 大問3（語句整序・★ルール）', mode: 'sort',
     questions: [
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        jp: 'これは私のペンです。',
-        words: [{ id: 1, text: 'is' }, { id: 2, text: 'pen' }, { id: 3, text: 'This' }, { id: 4, text: 'my' }],
-        correctOrder: [3, 1, 4, 2], starIndex: 2,
-        fullEn: 'This is my pen.', kana: 'ディス イズ マイ ペン',
-        hint: '大文字の「This（これは）」が最初！ This → is → my → pen。',
-        explain: '本番のテストでは、全部並べたあと「⭐の場所に来た番号」だけをマークシートに塗るよ！この問題なら「4 (my)」が答え！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        jp: '私は犬が好きです。',
-        words: [{ id: 1, text: 'dogs' }, { id: 2, text: 'like' }, { id: 3, text: 'I' }],
-        correctOrder: [3, 2, 1], starIndex: 1,
-        fullEn: 'I like dogs.', kana: 'アイ ライク ドッグス',
-        hint: '英語は「だれが(I) → どうする(like) → なにを(dogs)」の順番！',
-        explain: 'I like dogs. → ⭐（2番目）は「2 (like)」！'
-      },
-      {
-        lv: 'かんたん', lvClass: 'lv-easy',
-        jp: 'あなたはピアノをひけますか？',
-        words: [{ id: 1, text: 'play' }, { id: 2, text: 'you' }, { id: 3, text: 'Can' }, { id: 4, text: 'the piano' }],
-        correctOrder: [3, 2, 1, 4], starIndex: 1,
-        fullEn: 'Can you play the piano?', kana: 'キャン ユー プレイ ザ ピアノ？',
-        hint: '大文字の「Can」が一番最初！ Can you 〜?（〜できますか？）',
-        explain: '「大文字」で始まる単語が最初に来るよ！これ、本番でもすごく使えるヒント！'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        jp: 'きょうはとてもさむいです。',
-        words: [{ id: 1, text: 'very cold' }, { id: 2, text: 'today' }, { id: 3, text: 'It' }, { id: 4, text: 'is' }],
-        correctOrder: [3, 4, 1, 2], starIndex: 2,
-        fullEn: 'It is very cold today.', kana: 'イット イズ ベリー コールド トゥデイ',
-        hint: '大文字の「It」からスタート！ today（きょう）は一番さいご。',
-        explain: 'It is very cold today. → ⭐は「1 (very cold)」！'
-      },
-      {
-        lv: 'すこし5級', lvClass: 'lv-mid',
-        jp: 'かのじょは英語を話せます。',
-        words: [{ id: 1, text: 'English' }, { id: 2, text: 'can' }, { id: 3, text: 'She' }, { id: 4, text: 'speak' }],
-        correctOrder: [3, 2, 4, 1], starIndex: 2,
-        fullEn: 'She can speak English.', kana: 'シー キャン スピーク イングリッシュ',
-        hint: 'She（かのじょは）→ can（〜できる）→ speak（話す）→ English（英語）！',
-        explain: 'can のうしろに動詞（speak）が来るよ！ ⭐は「4 (speak)」。'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        jp: 'あなたは日曜日にサッカーをしますか？',
-        words: [{ id: 1, text: 'soccer' }, { id: 2, text: 'Do' }, { id: 3, text: 'on Sunday' }, { id: 4, text: 'you play' }],
-        correctOrder: [2, 4, 1, 3], starIndex: 2,
-        fullEn: 'Do you play soccer on Sunday?', kana: 'ドゥー ユー プレイ サッカー オン サンデー？',
-        hint: 'しつもんの文は「Do you 〜?」から！ よう日（on Sunday）はさいご。',
-        explain: 'Do you play soccer on Sunday? → ⭐は「1 (soccer)」。実際の5級の大問3にそっくりな問題だよ！'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        jp: 'あなたは何時に起きますか？',
-        words: [{ id: 1, text: 'do you' }, { id: 2, text: 'What time' }, { id: 3, text: 'get up' }],
-        correctOrder: [2, 1, 3], starIndex: 1,
-        fullEn: 'What time do you get up?', kana: 'ワット タイム ドゥー ユー ゲット アップ？',
-        hint: '「何時に」は What time！ うしろに「do you ＋ 動詞」がつづくよ。',
-        explain: 'What time do you get up?（何時に起きますか？）は5級の超定番！ ⭐は「1 (do you)」。'
-      },
-      {
-        lv: '5級レベル', lvClass: 'lv-real',
-        jp: '私は今、本を読んでいます。',
-        words: [{ id: 1, text: 'reading' }, { id: 2, text: 'I am' }, { id: 3, text: 'now' }, { id: 4, text: 'a book' }],
-        correctOrder: [2, 1, 4, 3], starIndex: 2,
-        fullEn: 'I am reading a book now.', kana: 'アイ アム リーディング ア ブック ナウ',
-        hint: '「I am 〜ing（今〜している）」の形！ now（今）は一番さいご。',
-        explain: 'I am reading a book now. → ⭐は「4 (a book)」。これで大問3のルールはバッチリ！'
-      }
+      { lv: 'かんたん', lvClass: 'lv-easy', jp: 'これは私のペンです。', words: [{ id: 1, text: 'is' }, { id: 2, text: 'pen' }, { id: 3, text: 'This' }, { id: 4, text: 'my' }], correctOrder: [3, 1, 4, 2], starIndex: 2, fullEn: 'This is my pen.', kana: 'ディス イズ マイ ペン', hint: '大文字の「This」が最初！ This → is → my → pen。', explain: '本番では⭐に来た番号「4 (my)」だけをマークシートに塗るよ！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', jp: '私は犬が好きです。', words: [{ id: 1, text: 'dogs' }, { id: 2, text: 'like' }, { id: 3, text: 'I' }], correctOrder: [3, 2, 1], starIndex: 1, fullEn: 'I like dogs.', kana: 'アイ ライク ドッグス', hint: '英語は「だれが(I) → どうする(like) → なにを(dogs)」！', explain: 'I like dogs. → ⭐は「2 (like)」！' },
+      { lv: 'かんたん', lvClass: 'lv-easy', jp: 'あなたはピアノをひけますか？', words: [{ id: 1, text: 'play' }, { id: 2, text: 'you' }, { id: 3, text: 'Can' }, { id: 4, text: 'the piano' }], correctOrder: [3, 2, 1, 4], starIndex: 1, fullEn: 'Can you play the piano?', kana: 'キャン ユー プレイ ザ ピアノ？', hint: '大文字の「Can」が一番最初！ Can you 〜?', explain: '大文字で始まる単語が最初に来るよ！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', jp: 'きょうはとてもさむいです。', words: [{ id: 1, text: 'very cold' }, { id: 2, text: 'today' }, { id: 3, text: 'It' }, { id: 4, text: 'is' }], correctOrder: [3, 4, 1, 2], starIndex: 2, fullEn: 'It is very cold today.', kana: 'イット イズ ベリー コールド トゥデイ', hint: '大文字の「It」からスタート！ today は一番さいご。', explain: 'It is very cold today. → ⭐は「1 (very cold)」！' },
+      { lv: 'すこし5級', lvClass: 'lv-mid', jp: 'かのじょは英語を話せます。', words: [{ id: 1, text: 'English' }, { id: 2, text: 'can' }, { id: 3, text: 'She' }, { id: 4, text: 'speak' }], correctOrder: [3, 2, 4, 1], starIndex: 2, fullEn: 'She can speak English.', kana: 'シー キャン スピーク イングリッシュ', hint: 'She → can → speak → English！', explain: 'can のうしろに動詞（speak）が来るよ！' },
+      { lv: '5級レベル', lvClass: 'lv-real', jp: 'あなたは日曜日にサッカーをしますか？', words: [{ id: 1, text: 'soccer' }, { id: 2, text: 'Do' }, { id: 3, text: 'on Sunday' }, { id: 4, text: 'you play' }], correctOrder: [2, 4, 1, 3], starIndex: 2, fullEn: 'Do you play soccer on Sunday?', kana: 'ドゥー ユー プレイ サッカー オン サンデー？', hint: 'しつもんは「Do you 〜?」から！ on Sunday はさいご。', explain: 'Do you play soccer on Sunday? → ⭐は「1 (soccer)」！' },
+      { lv: '5級レベル', lvClass: 'lv-real', jp: 'あなたは何時に起きますか？', words: [{ id: 1, text: 'do you' }, { id: 2, text: 'What time' }, { id: 3, text: 'get up' }], correctOrder: [2, 1, 3], starIndex: 1, fullEn: 'What time do you get up?', kana: 'ワット タイム ドゥー ユー ゲット アップ？', hint: '「何時に」は What time！ うしろに do you ＋ 動詞。', explain: 'What time do you get up? は5級の超定番！' },
+      { lv: '5級レベル', lvClass: 'lv-real', jp: '私は今、本を読んでいます。', words: [{ id: 1, text: 'reading' }, { id: 2, text: 'I am' }, { id: 3, text: 'now' }, { id: 4, text: 'a book' }], correctOrder: [2, 1, 4, 3], starIndex: 2, fullEn: 'I am reading a book now.', kana: 'アイ アム リーディング ア ブック ナウ', hint: '「I am 〜ing（今〜している）」の形！ now はさいご。', explain: 'I am reading a book now. → ⭐は「4 (a book)」！' }
     ]
   },
 
-  // ----- STAGE 5: REAL EXAM MOCK READING (10Q: Exact Eiken 5 Format) -----
+  // --- STEP 3: REAL MOCK ---
   mock_read: {
-    name: '⑤ 本番そっくり！筆記ミニ模試',
-    pill: '本番そっくり 筆記（大問1〜3）',
-    isRealMock: true,
+    name: '⑤ 本番そっくり！筆記ミニ模試', pill: '本番そっくり 筆記（大問1〜3）', mode: 'mock_read',
     questions: [
-      // 大問1 (5問)
-      {
-        part: '大問1（短文の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read1',
-        qNo: '(1)',
-        promptEn: 'A: Good morning, Ken.<br>B: Good (　　　), Mom.',
-        choices: ['morning', 'desk', 'apple', 'blue'],
-        answer: 0,
-        fullEn: 'Good morning, Ken. Good morning, Mom.',
-        hint: '「おはよう」と言われたら、同じ言葉で返すよ！',
-        explain: '「おはよう、ケン」「おはよう、お母さん」。本番の(1)〜(3)あたりはこういうやさしい問題から始まることが多いよ！'
-      },
-      {
-        part: '大問1（短文の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read1',
-        qNo: '(2)',
-        promptEn: 'I like music. I play the (　　　) every day.',
-        choices: ['park', 'guitar', 'water', 'winter'],
-        answer: 1,
-        fullEn: 'I like music. I play the guitar every day.',
-        hint: 'music（音楽）が好き。play the ○○ で「楽器をひく」だよ！',
-        explain: '「私は音楽が好きです。毎日ギターをひきます」。play the guitar / play the piano はよく出るよ！'
-      },
-      {
-        part: '大問1（短文の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read1',
-        qNo: '(3)',
-        promptEn: 'My father (　　　) in Tokyo.',
-        choices: ['live', 'lives', 'living', 'to live'],
-        answer: 1,
-        fullEn: 'My father lives in Tokyo.',
-        hint: 'My father（お父さん＝1人の人）のうしろは、動詞に「s」がつくよ！',
-        explain: '「私の父は東京に住んでいます」。1人の人（My father＝He）が主語なので lives（三単現のs）！'
-      },
-      {
-        part: '大問1（短文の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read1',
-        qNo: '(4)',
-        promptEn: 'A: (　　　) is your birthday?<br>B: It is in May.',
-        choices: ['Who', 'Where', 'When', 'How'],
-        answer: 2,
-        fullEn: 'When is your birthday? It is in May.',
-        hint: '答えが「in May（5月だよ）」！ 「いつ？」と聞く言葉はどれ？',
-        explain: 'When＝いつ？「誕生日はいつ？」「5月だよ」。Who＝だれ、Where＝どこ、When＝いつ、How＝どうやって。'
-      },
-      {
-        part: '大問1（短文の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read1',
-        qNo: '(5)',
-        promptEn: 'Look at (　　　) birds in the tree.',
-        choices: ['that', 'this', 'those', 'it'],
-        answer: 2,
-        fullEn: 'Look at those birds in the tree.',
-        hint: 'birds に「s」がついている（2羽以上）！ 「あれらの」はどれ？',
-        explain: '「木にいるあの鳥たちを見て！」。1つなら that、2つ以上（birds）なら those を使うよ。5級のちょっと難しめレベル！'
-      },
-      // 大問2 (2問)
-      {
-        part: '大問2（会話の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read2',
-        qNo: '(6)',
-        promptEn: 'Boy: Excuse me. Where is the station?<br>Woman: (　　　)<br>Boy: Thank you.',
-        choices: ["It's over there.", "I'm fine.", 'Yes, I do.', 'See you tomorrow.'],
-        answer: 0,
-        fullEn: 'Excuse me. Where is the station? It is over there. Thank you.',
-        hint: 'Where is the station?（駅はどこですか？）→ 場所を教えているのはどれ？',
-        explain: 'It\'s over there.（あそこですよ）。道あんないの会話は英検5級の大問2でよく出るよ！'
-      },
-      {
-        part: '大問2（会話の穴うめ）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read2',
-        qNo: '(7)',
-        promptEn: 'Girl: Let\'s play tennis after school!<br>Boy: (　　　) I have my racket.',
-        choices: ['No, thank you.', 'Good idea!', 'You are welcome.', 'Nice to meet you.'],
-        answer: 1,
-        fullEn: "Let's play tennis after school! Good idea! I have my racket.",
-        hint: 'Let\'s play tennis!（テニスしよう！）→ うしろに「ラケット持ってるよ」とあるから、さんせいしているね！',
-        explain: 'Good idea!（いいね！いい考えだね！）。Let\'s 〜! のさそいにさんせいする時の決まり文句！'
-      },
-      // 大問3 (3問：本番と同じ見た目で★の番号をマークシートで選ぶ！)
-      {
-        part: '大問3（日本文つき並べ替え）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read3',
-        qNo: '(8)',
-        jp: '私は日曜日に公園へ行きます。',
-        wordsLine: '1. go　　2. to　　3. the park　　4. I',
-        slotsHtml: '<span class="paper-blank"></span> <span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> on Sunday.',
-        choices: ['1 (go)', '2 (to)', '3 (the park)', '4 (I)'],
-        answer: 1,
-        fullEn: 'I go to the park on Sunday.',
-        hint: '正しい順番は「4(I) → 1(go) → 2(to) → 3(the park)」。3番目（★）に入る番号は？',
-        explain: 'I (4) go (1) 【to (2)】 the park (3) on Sunday. だから、★に入るのは「2」！ 本番の大問3はまさにこの見た目だよ！'
-      },
-      {
-        part: '大問3（日本文つき並べ替え）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read3',
-        qNo: '(9)',
-        jp: 'あなたは英語を話せますか。',
-        wordsLine: '1. speak　　2. Can　　3. English　　4. you',
-        slotsHtml: '<span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> <span class="paper-blank"></span> ?',
-        choices: ['1 (speak)', '2 (Can)', '3 (English)', '4 (you)'],
-        answer: 3,
-        fullEn: 'Can you speak English?',
-        hint: '「Can → you → speak → English?」の順番！ 2番目（★）はどれ？',
-        explain: 'Can (2) 【you (4)】 speak (1) English (3)? だから、★に入るのは「4」！'
-      },
-      {
-        part: '大問3（日本文つき並べ替え）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'read3',
-        qNo: '(10)',
-        jp: 'これはとても大きな犬です。',
-        wordsLine: '1. big　　2. a　　3. very　　4. dog',
-        slotsHtml: 'This is <span class="paper-blank"></span> <span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> .',
-        choices: ['1 (big)', '2 (a)', '3 (very)', '4 (dog)'],
-        answer: 0,
-        fullEn: 'This is a very big dog.',
-        hint: '「a → very → big → dog（とても大きな1ぴきの犬）」の順番！ 3番目（★）は？',
-        explain: 'This is a (2) very (3) 【big (1)】 dog (4). だから★は「1」！ a very big dog の語順はよく出るよ。'
-      }
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(1)', promptEn: 'A: Good morning, Ken.<br>B: Good (　　　), Mom.', choices: ['morning', 'desk', 'apple', 'blue'], answer: 0, fullEn: 'Good morning, Ken. Good morning, Mom.', hint: '「おはよう」と言われたら、同じ言葉で返すよ！', explain: '「おはよう、ケン」「おはよう、お母さん」。本番もやさしい問題から始まることが多いよ！' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(2)', promptEn: 'I like music. I play the (　　　) every day.', choices: ['park', 'guitar', 'water', 'winter'], answer: 1, fullEn: 'I like music. I play the guitar every day.', hint: 'music（音楽）が好き。play the ○○ で「楽器をひく」！', explain: '「私は音楽が好きです。毎日ギターをひきます」。' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(3)', promptEn: 'My father (　　　) in Tokyo.', choices: ['live', 'lives', 'living', 'to live'], answer: 1, fullEn: 'My father lives in Tokyo.', hint: 'My father（1人の人）のうしろは、動詞に「s」がつくよ！', explain: '「私の父は東京に住んでいます」。三単現のsで lives！' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(4)', promptEn: 'A: (　　　) is your birthday?<br>B: It is in May.', choices: ['Who', 'Where', 'When', 'How'], answer: 2, fullEn: 'When is your birthday? It is in May.', hint: '答えが「in May（5月だよ）」！ 「いつ？」と聞く言葉は？', explain: 'When＝いつ？「誕生日はいつ？」「5月だよ」。' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(5)', promptEn: 'Look at (　　　) birds in the tree.', choices: ['that', 'this', 'those', 'it'], answer: 2, fullEn: 'Look at those birds in the tree.', hint: 'birds に「s」がついている（2羽以上）！ 「あれらの」は？', explain: '「木にいるあの鳥たちを見て！」。2羽以上なので those！' },
+      { part: '大問2（会話の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read2', qNo: '(6)', promptEn: 'Boy: Excuse me. Where is the station?<br>Woman: (　　　)<br>Boy: Thank you.', choices: ["It's over there.", "I'm fine.", 'Yes, I do.', 'See you tomorrow.'], answer: 0, fullEn: 'Excuse me. Where is the station? It is over there. Thank you.', hint: 'Where is the station?（駅はどこ？）→ 場所を教えているのは？', explain: 'It\'s over there.（あそこですよ）。道あんないの定番！' },
+      { part: '大問2（会話の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read2', qNo: '(7)', promptEn: 'Girl: Let\'s play tennis after school!<br>Boy: (　　　) I have my racket.', choices: ['No, thank you.', 'Good idea!', 'You are welcome.', 'Nice to meet you.'], answer: 1, fullEn: "Let's play tennis after school! Good idea! I have my racket.", hint: '「ラケット持ってるよ」とあるから、さんせいしているね！', explain: 'Good idea!（いいね！）。Let\'s 〜! のさそいに返す決まり文句！' },
+      { part: '大問3（日本文つき並べ替え）', lv: '本番レベル', lvClass: 'lv-real', type: 'read3', qNo: '(8)', jp: '私は日曜日に公園へ行きます。', wordsLine: '1. go　　2. to　　3. the park　　4. I', slotsHtml: '<span class="paper-blank"></span> <span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> on Sunday.', choices: ['1 (go)', '2 (to)', '3 (the park)', '4 (I)'], answer: 1, fullEn: 'I go to the park on Sunday.', hint: '順番は「4(I) → 1(go) → 2(to) → 3(the park)」。★は3番目！', explain: 'I (4) go (1) 【to (2)】 the park (3) on Sunday. だから★は「2」！' },
+      { part: '大問3（日本文つき並べ替え）', lv: '本番レベル', lvClass: 'lv-real', type: 'read3', qNo: '(9)', jp: 'あなたは英語を話せますか。', wordsLine: '1. speak　　2. Can　　3. English　　4. you', slotsHtml: '<span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> <span class="paper-blank"></span> ?', choices: ['1 (speak)', '2 (Can)', '3 (English)', '4 (you)'], answer: 3, fullEn: 'Can you speak English?', hint: '「Can → you → speak → English?」！ 2番目（★）は？', explain: 'Can (2) 【you (4)】 speak (1) English (3)? だから★は「4」！' },
+      { part: '大問3（日本文つき並べ替え）', lv: '本番レベル', lvClass: 'lv-real', type: 'read3', qNo: '(10)', jp: 'これはとても大きな犬です。', wordsLine: '1. big　　2. a　　3. very　　4. dog', slotsHtml: 'This is <span class="paper-blank"></span> <span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> .', choices: ['1 (big)', '2 (a)', '3 (very)', '4 (dog)'], answer: 0, fullEn: 'This is a very big dog.', hint: '「a → very → big → dog」！ 3番目（★）は？', explain: 'This is a (2) very (3) 【big (1)】 dog (4). だから★は「1」！' }
     ]
   },
 
-  // ----- STAGE 6: REAL EXAM MOCK LISTENING (6Q: Exact Eiken 5 Format, 2x Audio) -----
   mock_listen: {
-    name: '⑥ 本番そっくり！リスニングミニ模試',
-    pill: '本番そっくり リスニング（2回放送）',
-    isRealMock: true,
+    name: '⑥ 本番そっくり！リスニングミニ模試', pill: '本番そっくり リスニング（2回放送）', mode: 'mock_listen',
     questions: [
-      // 第1部：会話の応答 (2問・3択・イラストあり・文字なし)
-      {
-        part: 'リスニング第1部（会話の応答・3択）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'listen_no_text',
-        emoji: '👦👩📚',
-        caption: '女の子が男の子に話しかけています。返事として合うのは 1〜3 のどれ？',
-        audioLines: [
-          { text: 'Number 1.', pitch: 1.0, pause: 500 },
-          { text: 'Do you have a red pen?', pitch: 1.15, pause: 650 },
-          { text: 'One. Yes, I do.', pitch: 0.9, pause: 500 },
-          { text: 'Two. It is two o clock.', pitch: 0.9, pause: 500 },
-          { text: 'Three. Nice to meet you.', pitch: 0.9, pause: 500 }
-        ],
-        choices: ['1', '2', '3'],
-        answer: 0,
-        script: '女: Do you have a red pen?（赤いペンを持ってる？）<br>1. Yes, I do.（うん、持ってるよ）<br>2. It is two o\'clock.（2時だよ）<br>3. Nice to meet you.（はじめまして）',
-        hint: 'Do you have 〜? と聞いているよ！ Yes, I do. が聞こえたかな？',
-        explain: '本番の第1部は、イラストを見ながら英語を聞くよ（文字は印刷されていない）。2回流れるから、1回目で聞きのがしても大丈夫！'
-      },
-      {
-        part: 'リスニング第1部（会話の応答・3択）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'listen_no_text',
-        emoji: '👧🍨🏪',
-        caption: 'お店で話しています。返事として合うのは 1〜3 のどれ？',
-        audioLines: [
-          { text: 'Number 2.', pitch: 1.0, pause: 500 },
-          { text: 'How much is this ice cream?', pitch: 1.15, pause: 650 },
-          { text: 'One. I like chocolate.', pitch: 0.9, pause: 500 },
-          { text: 'Two. It is two hundred yen.', pitch: 0.9, pause: 500 },
-          { text: 'Three. In the kitchen.', pitch: 0.9, pause: 500 }
-        ],
-        choices: ['1', '2', '3'],
-        answer: 1,
-        script: '女: How much is this ice cream?（このアイスはいくらですか？）<br>1. I like chocolate.（チョコが好き）<br>2. It is two hundred yen.（200円です）<br>3. In the kitchen.（台所だよ）',
-        hint: 'How much＝いくら？ 「yen（円）」が聞こえた番号はどれ？',
-        explain: '買い物の会話で「yen（円）」や「dollars（ドル）」が聞こえたら値段の答え！'
-      },
-      // 第2部：会話の内容一致 (2問・4択・選択肢の文字あり)
-      {
-        part: 'リスニング第2部（会話の内容一致・4択）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'listen_with_choices',
-        emoji: '🗣️❓',
-        caption: '2人の会話と、さいごの質問（Question）を聞いて答えを選ぼう！',
-        audioLines: [
-          { text: 'Number 3.', pitch: 1.0, pause: 500 },
-          { text: 'What sport do you like, Ken?', pitch: 1.15, pause: 450 },
-          { text: 'I like soccer. How about you, Mika?', pitch: 0.9, pause: 450 },
-          { text: 'I like basketball.', pitch: 1.15, pause: 650 },
-          { text: 'Question. What sport does Mika like?', pitch: 1.0, pause: 400 }
-        ],
-        choices: ['Soccer.', 'Baseball.', 'Basketball.', 'Tennis.'],
-        answer: 2,
-        script: '女(Mika): What sport do you like, Ken?（ケンは何のスポーツが好き？）<br>男(Ken): I like soccer. How about you, Mika?（サッカーだよ。ミカは？）<br>女(Mika): I like basketball.（バスケが好き）<br><strong>Question: What sport does Mika like?（ミカは何のスポーツが好き？）</strong>',
-        hint: 'さいごの質問は「ミカ（女の子）」が好きなスポーツを聞いているよ！',
-        explain: '第2部は、選択肢の文字だけが問題用紙に書いてあるよ！ 「だれのこと」を聞かれているか（Ken か Mika か）に注意！'
-      },
-      {
-        part: 'リスニング第2部（会話の内容一致・4択）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'listen_with_choices',
-        emoji: '🗣️⏰',
-        caption: '2人の会話と、さいごの質問（Question）を聞いて答えを選ぼう！',
-        audioLines: [
-          { text: 'Number 4.', pitch: 1.0, pause: 500 },
-          { text: 'Let us go to the library after school.', pitch: 0.9, pause: 450 },
-          { text: 'OK. What time?', pitch: 1.15, pause: 450 },
-          { text: 'How about four o clock?', pitch: 0.9, pause: 450 },
-          { text: 'Sounds good!', pitch: 1.15, pause: 650 },
-          { text: 'Question. Where will they go after school?', pitch: 1.0, pause: 400 }
-        ],
-        choices: ['To the park.', 'To the library.', 'To the station.', 'To the zoo.'],
-        answer: 1,
-        script: '男: Let\'s go to the library after school.（放課後、図書館へ行こう）<br>女: OK. What time?（いいよ。何時に？）<br>男: How about four o\'clock?（4時はどう？）<br>女: Sounds good!（いいね！）<br><strong>Question: Where will they go after school?（放課後どこへ行く？）</strong>',
-        hint: 'Where（どこ）と聞いているよ！ 会話の最初に出てきた場所は？',
-        explain: 'library（図書館）が聞こえたかな？ 本番でも先に選択肢（park / library / station / zoo）を見ておくと聞き取りやすいよ！'
-      },
-      // 第3部：イラスト一致 (2問・3択・文字なし)
-      {
-        part: 'リスニング第3部（イラスト一致・3択）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'listen_no_text',
-        emoji: '👧🎹🎶',
-        caption: 'イラストに合う英文は 1〜3 のどれ？（本番と同じく文字なし！）',
-        audioLines: [
-          { text: 'Number 5.', pitch: 1.0, pause: 500 },
-          { text: 'One. The girl is playing the piano.', pitch: 1.0, pause: 600 },
-          { text: 'Two. The girl is watching TV.', pitch: 1.0, pause: 600 },
-          { text: 'Three. The girl is eating lunch.', pitch: 1.0, pause: 500 }
-        ],
-        choices: ['1', '2', '3'],
-        answer: 0,
-        script: '1. The girl is playing the piano.（女の子がピアノをひいています）<br>2. The girl is watching TV.（テレビを見ています）<br>3. The girl is eating lunch.（昼ごはんを食べています）',
-        hint: '絵を見て！「ピアノ (piano)」が聞こえたのは何番？',
-        explain: '第3部はぜんぶ10問もあるよ！ 絵から「piano かな？」と予想してから聞くと、すごく当たりやすい！'
-      },
-      {
-        part: 'リスニング第3部（イラスト一致・3択）',
-        lv: '本番レベル', lvClass: 'lv-real',
-        type: 'listen_no_text',
-        emoji: '👦🐕🌳',
-        caption: '男の子が公園で犬と走っています。合う英文は 1〜3 のどれ？',
-        audioLines: [
-          { text: 'Number 6.', pitch: 1.0, pause: 500 },
-          { text: 'One. The boy has two cats.', pitch: 1.0, pause: 600 },
-          { text: 'Two. The boy is sleeping on the bed.', pitch: 1.0, pause: 600 },
-          { text: 'Three. The boy is running with his dog.', pitch: 1.0, pause: 500 }
-        ],
-        choices: ['1', '2', '3'],
-        answer: 2,
-        script: '1. The boy has two cats.（男の子はねこを2ひきかっています）<br>2. The boy is sleeping on the bed.（ベッドで寝ています）<br>3. The boy is running with his dog.（犬と走っています）',
-        hint: '「dog（犬）」「running（走る）」が聞こえた番号を選ぼう！',
-        explain: '本番そっくりリスニング完走！ 2回流れるから落ち着いてキーワードをさがせば大丈夫だよ！'
-      }
+      { part: 'リスニング第1部（会話の応答・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👦👩📚', caption: '女の子が男の子に話しかけています。返事として合うのは 1〜3 のどれ？', audioLines: [{ text: 'Number 1.', pitch: 1.0, pause: 500 }, { text: 'Do you have a red pen?', pitch: 1.15, pause: 650 }, { text: 'One. Yes, I do.', pitch: 0.9, pause: 500 }, { text: 'Two. It is two o clock.', pitch: 0.9, pause: 500 }, { text: 'Three. Nice to meet you.', pitch: 0.9, pause: 500 }], choices: ['1', '2', '3'], answer: 0, script: '女: Do you have a red pen?（赤いペンを持ってる？）<br>1. Yes, I do.（うん、持ってるよ）<br>2. It is two o\'clock.（2時だよ）<br>3. Nice to meet you.（はじめまして）', hint: 'Do you have 〜? と聞いているよ！ Yes, I do. が聞こえたかな？', explain: '第1部はイラストを見ながら英語を聞くよ（文字なし）。2回流れるから安心！' },
+      { part: 'リスニング第1部（会話の応答・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👧🍨🏪', caption: 'お店で話しています。返事として合うのは 1〜3 のどれ？', audioLines: [{ text: 'Number 2.', pitch: 1.0, pause: 500 }, { text: 'How much is this ice cream?', pitch: 1.15, pause: 650 }, { text: 'One. I like chocolate.', pitch: 0.9, pause: 500 }, { text: 'Two. It is two hundred yen.', pitch: 0.9, pause: 500 }, { text: 'Three. In the kitchen.', pitch: 0.9, pause: 500 }], choices: ['1', '2', '3'], answer: 1, script: '女: How much is this ice cream?（このアイスはいくらですか？）<br>1. I like chocolate.<br>2. It is two hundred yen.（200円です）<br>3. In the kitchen.', hint: 'How much＝いくら？ 「yen（円）」が聞こえた番号は？', explain: '買い物の会話で yen や dollars が聞こえたら値段の答え！' },
+      { part: 'リスニング第2部（会話の内容一致・4択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_with_choices', emoji: '🗣️❓', caption: '2人の会話と、さいごの質問（Question）を聞いて答えを選ぼう！', audioLines: [{ text: 'Number 3.', pitch: 1.0, pause: 500 }, { text: 'What sport do you like, Ken?', pitch: 1.15, pause: 450 }, { text: 'I like soccer. How about you, Mika?', pitch: 0.9, pause: 450 }, { text: 'I like basketball.', pitch: 1.15, pause: 650 }, { text: 'Question. What sport does Mika like?', pitch: 1.0, pause: 400 }], choices: ['Soccer.', 'Baseball.', 'Basketball.', 'Tennis.'], answer: 2, script: '女(Mika): What sport do you like, Ken?<br>男(Ken): I like soccer. How about you, Mika?<br>女(Mika): I like basketball.<br><strong>Question: What sport does Mika like?（ミカは何のスポーツが好き？）</strong>', hint: 'さいごの質問は「ミカ（女の子）」が好きなスポーツを聞いているよ！', explain: '第2部は選択肢の文字だけ印刷されているよ。だれのことか（Ken か Mika か）に注意！' },
+      { part: 'リスニング第2部（会話の内容一致・4択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_with_choices', emoji: '🗣️⏰', caption: '2人の会話と、さいごの質問（Question）を聞いて答えを選ぼう！', audioLines: [{ text: 'Number 4.', pitch: 1.0, pause: 500 }, { text: 'Let us go to the library after school.', pitch: 0.9, pause: 450 }, { text: 'OK. What time?', pitch: 1.15, pause: 450 }, { text: 'How about four o clock?', pitch: 0.9, pause: 450 }, { text: 'Sounds good!', pitch: 1.15, pause: 650 }, { text: 'Question. Where will they go after school?', pitch: 1.0, pause: 400 }], choices: ['To the park.', 'To the library.', 'To the station.', 'To the zoo.'], answer: 1, script: '男: Let\'s go to the library after school.<br>女: OK. What time?<br>男: How about four o\'clock?<br>女: Sounds good!<br><strong>Question: Where will they go after school?（放課後どこへ行く？）</strong>', hint: 'Where（どこ）と聞いているよ！ 会話の最初に出てきた場所は？', explain: 'library（図書館）が聞こえたかな？先に選択肢を見ておくと聞き取りやすいよ！' },
+      { part: 'リスニング第3部（イラスト一致・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👧🎹🎶', caption: 'イラストに合う英文は 1〜3 のどれ？（本番と同じく文字なし！）', audioLines: [{ text: 'Number 5.', pitch: 1.0, pause: 500 }, { text: 'One. The girl is playing the piano.', pitch: 1.0, pause: 600 }, { text: 'Two. The girl is watching TV.', pitch: 1.0, pause: 600 }, { text: 'Three. The girl is eating lunch.', pitch: 1.0, pause: 500 }], choices: ['1', '2', '3'], answer: 0, script: '1. The girl is playing the piano.（女の子がピアノをひいています）<br>2. The girl is watching TV.<br>3. The girl is eating lunch.', hint: '絵を見て！「ピアノ (piano)」が聞こえたのは何番？', explain: '絵から「piano かな？」と予想してから聞くと、すごく当たりやすい！' },
+      { part: 'リスニング第3部（イラスト一致・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👦🐕🌳', caption: '男の子が公園で犬と走っています。合う英文は 1〜3 のどれ？', audioLines: [{ text: 'Number 6.', pitch: 1.0, pause: 500 }, { text: 'One. The boy has two cats.', pitch: 1.0, pause: 600 }, { text: 'Two. The boy is sleeping on the bed.', pitch: 1.0, pause: 600 }, { text: 'Three. The boy is running with his dog.', pitch: 1.0, pause: 500 }], choices: ['1', '2', '3'], answer: 2, script: '1. The boy has two cats.<br>2. The boy is sleeping on the bed.<br>3. The boy is running with his dog.（犬と走っています）', hint: '「dog（犬）」「running（走る）」が聞こえた番号を選ぼう！', explain: '本番そっくりリスニング完走！2回流れるから落ち着いてキーワードをさがせば大丈夫！' }
+    ]
+  },
+
+  // --- EX STAGES (Unlocked by Diamond Gacha!) ---
+  ex_vocab: {
+    name: 'EX① スピード単語バトル', pill: '💎 ひみつステージ EX1（基本単語）', mode: 'listen_pic',
+    isEx: true, icon: '🦁', tag: '全6問・ガチャ解放', desc: '動物・食べ物・学校・季節の英単語を楽しくマスター！',
+    questions: [
+      { lv: 'EXかんたん', lvClass: 'lv-easy', emoji: '🐘', caption: 'ながい鼻の動物はどれ？', instruction: '絵に合う英単語を選ぼう！', choices: [{ en: 'elephant', kana: 'エレファント' }, { en: 'rabbit', kana: 'ラビット' }, { en: 'monkey', kana: 'モンキー' }], answer: 0, hint: 'ゾウは「エレファント」！', explain: 'elephant＝ゾウ、rabbit＝ウサギ、monkey＝サル！' },
+      { lv: 'EXかんたん', lvClass: 'lv-easy', emoji: '🍓', caption: 'あかくてあまいくだものは？', instruction: '絵に合う英単語を選ぼう！', choices: [{ en: 'grape', kana: 'グレープ' }, { en: 'strawberry', kana: 'ストロベリー' }, { en: 'peach', kana: 'ピーチ' }], answer: 1, hint: 'イチゴは「ストロベリー」！', explain: 'strawberry＝イチゴ、grape＝ブドウ、peach＝モモ！' },
+      { lv: 'EXすこし5級', lvClass: 'lv-mid', emoji: '🏥', caption: 'びょういん は英語でどれ？', instruction: '建物の名前を選ぼう！', choices: [{ en: 'station', kana: 'ステーション' }, { en: 'library', kana: 'ライブラリー' }, { en: 'hospital', kana: 'ホスピタル' }], answer: 2, hint: 'station＝駅、library＝図書館。のこりの1つは？', explain: 'hospital＝病院！ 5級では建物の名前がよく出るよ。' },
+      { lv: 'EXすこし5級', lvClass: 'lv-mid', emoji: '⛄❄️', caption: 'さむい季節「冬」はどれ？', instruction: '季節の名前を選ぼう！', choices: [{ en: 'spring', kana: 'スプリング' }, { en: 'winter', kana: 'ウィンター' }, { en: 'autumn', kana: 'オータム' }], answer: 1, hint: 'spring＝春、autumn＝秋。冬は「ウィンター」！', explain: 'winter＝冬！ 4つの季節（spring/summer/autumn/winter）を覚えよう！' },
+      { lv: 'EX5級レベル', lvClass: 'lv-real', emoji: '🍳👩‍🍳', caption: '台所（キッチン）は英語でどれ？', instruction: '部屋の名前を選ぼう！', choices: [{ en: 'kitchen', kana: 'キッチン' }, { en: 'bathroom', kana: 'バスルーム' }, { en: 'garden', kana: 'ガーデン' }], answer: 0, hint: '料理するところは「キッチン」！', explain: 'kitchen＝台所、bathroom＝お風呂場、garden＝庭！' },
+      { lv: 'EX5級レベル', lvClass: 'lv-real', emoji: '🗓️🔟', caption: '10月（ハロウィンがある月）はどれ？', instruction: '月の名前を選ぼう！', choices: [{ en: 'January', kana: 'ジャニュアリー（1月）' }, { en: 'October', kana: 'オクトーバー（10月）' }, { en: 'December', kana: 'ディセンバー（12月）' }], answer: 1, hint: '1月はJanuary、12月はDecember。10月は「オクトーバー」！', explain: 'October＝10月！ 自分の誕生月も英語で言えるとテストに強いよ！' }
+    ]
+  },
+
+  ex_wh: {
+    name: 'EX② 疑問詞（ぎもんし）マスター', pill: '💎 ひみつステージ EX2（What/Where/Who/When）', mode: 'fill',
+    isEx: true, icon: '🦉', tag: '全6問・ガチャ解放', desc: '5級で毎回出る「なに・どこ・だれ・いつ」を完全攻略！',
+    questions: [
+      { lv: 'EX5級定番', lvClass: 'lv-mid', sentenceBefore: '', sentenceAfter: ' is your name? — My name is Taro.', fullEn: 'What is your name? My name is Taro.', kana: '（　） イズ ユア ネーム？', jp: 'あなたの名前は（なん）ですか？', instruction: '「なに・なん」を聞く言葉はどれ？', choices: [{ en: 'What', kana: 'ワット（なに）' }, { en: 'Who', kana: 'フー（だれ）' }, { en: 'Where', kana: 'ウェア（どこ）' }, { en: 'When', kana: 'ウェン（いつ）' }], answer: 0, hint: 'What is your name? は聞いたことがあるかな？', explain: 'What＝なに！ What time / What color / What sport でも使うよ！' },
+      { lv: 'EX5級定番', lvClass: 'lv-mid', sentenceBefore: '', sentenceAfter: ' is the station? — It is near the park.', fullEn: 'Where is the station? It is near the park.', kana: '（　） イズ ザ ステーション？', jp: '駅は（どこ）ですか？ — 公園の近くです。', instruction: '「どこ」を聞く言葉はどれ？', choices: [{ en: 'When', kana: 'ウェン（いつ）' }, { en: 'Where', kana: 'ウェア（どこ）' }, { en: 'Who', kana: 'フー（だれ）' }, { en: 'What', kana: 'ワット（なに）' }], answer: 1, hint: '答えが「公園の近く（場所）」だよ！', explain: 'Where＝どこ！ 場所を聞くときは Where！' },
+      { lv: 'EX5級定番', lvClass: 'lv-mid', sentenceBefore: '', sentenceAfter: ' is that girl? — She is my sister.', fullEn: 'Who is that girl? She is my sister.', kana: '（　） イズ ザット ガール？', jp: 'あの女の子は（だれ）ですか？ — 私の妹です。', instruction: '「だれ」を聞く言葉はどれ？', choices: [{ en: 'Where', kana: 'ウェア（どこ）' }, { en: 'What', kana: 'ワット（なに）' }, { en: 'Who', kana: 'フー（だれ）' }, { en: 'When', kana: 'ウェン（いつ）' }], answer: 2, hint: '答えが「私の妹（人）」だよ！', explain: 'Who＝だれ！ 人について聞くときは Who！' },
+      { lv: 'EX5級レベル', lvClass: 'lv-real', sentenceBefore: '', sentenceAfter: ' do you play soccer? — On Saturday.', fullEn: 'When do you play soccer? On Saturday.', kana: '（　） ドゥー ユー プレイ サッカー？', jp: 'あなたは（いつ）サッカーをしますか？ — 土曜日に。', instruction: '「いつ」を聞く言葉はどれ？', choices: [{ en: 'Who', kana: 'フー（だれ）' }, { en: 'Where', kana: 'ウェア（どこ）' }, { en: 'When', kana: 'ウェン（いつ）' }, { en: 'What', kana: 'ワット（なに）' }], answer: 2, hint: '答えが「土曜日に（とき）」だよ！', explain: 'When＝いつ！ よう日や月・日付で答えるときは When！' },
+      { lv: 'EX5級レベル', lvClass: 'lv-real', sentenceBefore: '', sentenceAfter: ' do you go to school? — By bike.', fullEn: 'How do you go to school? By bike.', kana: '（　） ドゥー ユー ゴー トゥ スクール？', jp: 'あなたは（どうやって）学校へ行きますか？ — 自転車で。', instruction: '「どうやって」を聞く言葉はどれ？', choices: [{ en: 'Who', kana: 'フー（だれ）' }, { en: 'How', kana: 'ハウ（どうやって）' }, { en: 'When', kana: 'ウェン（いつ）' }, { en: 'Where', kana: 'ウェア（どこ）' }], answer: 1, hint: '「自転車で」と方法を答えているよ！', explain: 'How＝どうやって・どのくらい！ How old / How many / How much も仲間！' },
+      { lv: 'EX5級レベル', lvClass: 'lv-real', sentenceBefore: '', sentenceAfter: ' notebook is this? — It is Ken\'s.', fullEn: "Whose notebook is this? It is Ken's.", kana: '（　） ノートブック イズ ディス？', jp: 'これは（だれの）ノートですか？ — ケンのです。', instruction: '「だれの」を聞く言葉はどれ？', choices: [{ en: 'Who', kana: 'フー（だれ）' }, { en: 'Whose', kana: 'フーズ（だれの）' }, { en: 'Where', kana: 'ウェア（どこ）' }, { en: 'When', kana: 'ウェン（いつ）' }], answer: 1, hint: '答えが「Ken\'s（ケンの）」！ Who によく似た言葉だよ。', explain: 'Whose＝だれの！ これを知っていたら5級上級者だよ！' }
+    ]
+  },
+
+  ex_mock_read2: {
+    name: 'EX③ 本番そっくり！筆記・第2弾', pill: '💎 ひみつステージ EX3（本番模試2）', mode: 'mock_read',
+    isEx: true, icon: '🐉', tag: '全8問・ガチャ解放', desc: '本番と同じ見た目の別問題セット！もう1回チャレンジ！',
+    questions: [
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(1)', promptEn: 'I am hungry. Let\'s eat (　　　).', choices: ['lunch', 'music', 'pencil', 'chair'], answer: 0, fullEn: "I am hungry. Let's eat lunch.", hint: 'hungry＝おなかすいた、eat＝食べる！ 食べられるのは？', explain: '「おなかすいた。昼ごはんを食べよう！」。' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(2)', promptEn: 'She (　　　) to the library every Sunday.', choices: ['go', 'goes', 'going', 'to go'], answer: 1, fullEn: 'She goes to the library every Sunday.', hint: 'She（かのじょ＝1人）のうしろは、go が goes に変わるよ！', explain: '三単現のs！ go → goes、have → has も5級の超定番！' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(3)', promptEn: 'My brother (　　　) swim very fast.', choices: ['is', 'are', 'can', 'am'], answer: 2, fullEn: 'My brother can swim very fast.', hint: '「およぐ（swim）」の前に置いて「〜できる」にする言葉は？', explain: '「ぼくの兄はとても速くおよげます」。can＋動詞のもとの形！' },
+      { part: '大問1（短文の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read1', qNo: '(4)', promptEn: 'Don\'t (　　　) in the classroom.', choices: ['run', 'runs', 'running', 'to run'], answer: 0, fullEn: "Don't run in the classroom.", hint: 'Don\'t 〜（〜するな）のうしろは、動詞のもとの形（sもingもなし）！', explain: '「教室で走ってはいけません」。Don\'t ＋ 動詞の原形！' },
+      { part: '大問2（会話の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read2', qNo: '(5)', promptEn: 'Girl: What day is it today?<br>Boy: (　　　)', choices: ['It is Friday.', 'It is rainy.', 'It is ten o\'clock.', 'It is a dog.'], answer: 0, fullEn: 'What day is it today? It is Friday.', hint: 'What day ＝ 何よう日？ よう日を答えているのはどれ？', explain: 'What day is it today?（きょうは何よう日？）→ It is Friday.（金よう日だよ）。' },
+      { part: '大問2（会話の穴うめ）', lv: '本番レベル', lvClass: 'lv-real', type: 'read2', qNo: '(6)', promptEn: 'Man: Here you are.<br>Girl: (　　　)', choices: ['Thank you.', 'Good night.', 'I am ten.', 'In Tokyo.'], answer: 0, fullEn: 'Here you are. Thank you.', hint: 'Here you are.＝「はい、どうぞ」。何かをもらったら何と言う？', explain: 'Here you are.（はいどうぞ）→ Thank you.（ありがとう）は定番セット！' },
+      { part: '大問3（日本文つき並べ替え）', lv: '本番レベル', lvClass: 'lv-real', type: 'read3', qNo: '(7)', jp: 'あなたは毎日テレビを見ますか。', wordsLine: '1. watch TV　　2. Do　　3. every day　　4. you', slotsHtml: '<span class="paper-blank"></span> <span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> ?', choices: ['1 (watch TV)', '2 (Do)', '3 (every day)', '4 (you)'], answer: 0, fullEn: 'Do you watch TV every day?', hint: '「Do → you → watch TV → every day?」！ 3番目（★）は？', explain: 'Do (2) you (4) 【watch TV (1)】 every day (3)? だから★は「1」！' },
+      { part: '大問3（日本文つき並べ替え）', lv: '本番レベル', lvClass: 'lv-real', type: 'read3', qNo: '(8)', jp: 'かれは今、宿題をしています。', wordsLine: '1. doing　　2. He is　　3. now　　4. his homework', slotsHtml: '<span class="paper-blank"></span> <span class="paper-star">★</span> <span class="paper-blank"></span> <span class="paper-blank"></span> .', choices: ['1 (doing)', '2 (He is)', '3 (now)', '4 (his homework)'], answer: 0, fullEn: 'He is doing his homework now.', hint: '「He is → doing → his homework → now.」！ 2番目（★）は？', explain: 'He is (2) 【doing (1)】 his homework (4) now (3). だから★は「1」！' }
+    ]
+  },
+
+  ex_mock_listen2: {
+    name: 'EX④ 本番そっくり！リスニング・第2弾', pill: '💎 ひみつステージ EX4（リスニング模試2）', mode: 'mock_listen',
+    isEx: true, icon: '🦄', tag: '全6問・ガチャ解放', desc: '本番どおり2回放送の別問題セット！耳のレベルアップ！',
+    questions: [
+      { part: 'リスニング第1部（会話の応答・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👦☀️🌳', caption: '天気の話をしています。返事として合うのは 1〜3 のどれ？', audioLines: [{ text: 'Number 1.', pitch: 1.0, pause: 500 }, { text: 'How is the weather today?', pitch: 1.15, pause: 650 }, { text: 'One. It is sunny.', pitch: 0.9, pause: 500 }, { text: 'Two. I like apples.', pitch: 0.9, pause: 500 }, { text: 'Three. My name is Tom.', pitch: 0.9, pause: 500 }], choices: ['1', '2', '3'], answer: 0, script: '女: How is the weather today?（きょうの天気はどう？）<br>1. It is sunny.（晴れだよ）<br>2. I like apples.<br>3. My name is Tom.', hint: 'weather＝天気！ 「sunny（晴れ）」が聞こえたのは？', explain: 'How is the weather?（天気はどう？）→ It is sunny / rainy / cloudy！' },
+      { part: 'リスニング第1部（会話の応答・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👧🎂🎉', caption: '誕生日の話をしています。返事として合うのは 1〜3 のどれ？', audioLines: [{ text: 'Number 2.', pitch: 1.0, pause: 500 }, { text: 'Happy birthday, Yumi!', pitch: 0.9, pause: 650 }, { text: 'One. See you.', pitch: 1.15, pause: 500 }, { text: 'Two. Thank you!', pitch: 1.15, pause: 500 }, { text: 'Three. Good morning.', pitch: 1.15, pause: 500 }], choices: ['1', '2', '3'], answer: 1, script: '男: Happy birthday, Yumi!（誕生日おめでとう！）<br>1. See you.<br>2. Thank you!（ありがとう！）<br>3. Good morning.', hint: 'おめでとうと言われたら何て返す？', explain: 'Happy birthday! → Thank you! とても自然な会話だね！' },
+      { part: 'リスニング第2部（会話の内容一致・4択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_with_choices', emoji: '🗣️🐶🐱', caption: '2人の会話と質問を聞いて、正しい答えを選ぼう！', audioLines: [{ text: 'Number 3.', pitch: 1.0, pause: 500 }, { text: 'Do you have any pets, Tom?', pitch: 1.15, pause: 450 }, { text: 'Yes. I have two dogs and one cat.', pitch: 0.9, pause: 650 }, { text: 'Question. How many dogs does Tom have?', pitch: 1.0, pause: 400 }], choices: ['One.', 'Two.', 'Three.', 'Four.'], answer: 1, script: '女: Do you have any pets, Tom?（ペット飼ってる？）<br>男: Yes. I have two dogs and one cat.（犬2ひきとねこ1ぴきだよ）<br><strong>Question: How many dogs does Tom have?（犬は何びき？）</strong>', hint: '聞かれたのは「dogs（犬）」の数だよ！', explain: 'two dogs（犬2ひき）！ dogs と cat を聞き分けられたかな？' },
+      { part: 'リスニング第2部（会話の内容一致・4択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_with_choices', emoji: '🗣️🍝🍕', caption: '2人の会話と質問を聞いて、正しい答えを選ぼう！', audioLines: [{ text: 'Number 4.', pitch: 1.0, pause: 500 }, { text: 'What do you want for dinner, Lisa?', pitch: 0.9, pause: 450 }, { text: 'I want pizza, Dad.', pitch: 1.15, pause: 450 }, { text: 'OK. Let us eat pizza tonight.', pitch: 0.9, pause: 650 }, { text: 'Question. What will they eat for dinner?', pitch: 1.0, pause: 400 }], choices: ['Sushi.', 'Curry.', 'Pizza.', 'Ramen.'], answer: 2, script: '男: What do you want for dinner, Lisa?（夕ごはん何が食べたい？）<br>女: I want pizza, Dad.（ピザが食べたい！）<br>男: OK. Let\'s eat pizza tonight.<br><strong>Question: What will they eat for dinner?</strong>', hint: '食べ物の名前が聞こえたよ！', explain: 'Pizza! 知っている言葉が聞こえたらすぐマークできるね！' },
+      { part: 'リスニング第3部（イラスト一致・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👨‍🍳🍔', caption: '男の人が料理をしています。合う英文は 1〜3 のどれ？', audioLines: [{ text: 'Number 5.', pitch: 1.0, pause: 500 }, { text: 'One. The man is cooking.', pitch: 1.0, pause: 600 }, { text: 'Two. The man is swimming.', pitch: 1.0, pause: 600 }, { text: 'Three. The man is driving a car.', pitch: 1.0, pause: 500 }], choices: ['1', '2', '3'], answer: 0, script: '1. The man is cooking.（男の人は料理をしています）<br>2. The man is swimming.<br>3. The man is driving a car.', hint: '料理する＝cooking（クッキング）！', explain: 'cooking＝料理中！ 動詞の ing 形は第3部でよく出るよ！' },
+      { part: 'リスニング第3部（イラスト一致・3択）', lv: '本番レベル', lvClass: 'lv-real', type: 'listen_no_text', emoji: '👧🎸🎤', caption: '女の子が歌をうたっています。合う英文は 1〜3 のどれ？', audioLines: [{ text: 'Number 6.', pitch: 1.0, pause: 500 }, { text: 'One. She is studying math.', pitch: 1.0, pause: 600 }, { text: 'Two. She is drinking water.', pitch: 1.0, pause: 600 }, { text: 'Three. She is singing a song.', pitch: 1.0, pause: 500 }], choices: ['1', '2', '3'], answer: 2, script: '1. She is studying math.<br>2. She is drinking water.<br>3. She is singing a song.（歌をうたっています）', hint: '「sing（うたう）」「song（うた）」が聞こえた番号は？', explain: 'singing a song＝歌をうたっている！ EXステージ完全制覇おめでとう！' }
     ]
   }
 };
 
-// ===== Navigation =====
+// ===== Navigation & Render Home =====
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -1488,26 +1024,175 @@ function openGuide() {
   showScreen('guideScreen');
 }
 
+function openGacha() {
+  playTone('tap');
+  renderGachaScreen();
+  showScreen('gachaScreen');
+}
+
 function renderHomeStats() {
   const stars = progress.stars || 0;
-  document.getElementById('starBadge').textContent = `⭐ ほし：${stars}こ`;
-  let rank = 'みならい';
-  if (stars >= 35) rank = '英検5級マスター👑';
-  else if (stars >= 20) rank = '英語ゆうしゃ⚔️';
-  else if (stars >= 8) rank = 'ぼうけんか🧭';
-  document.getElementById('rankBadge').textContent = `🏅 ランク：${rank}`;
+  const avail = getAvailableDiamonds();
+  const mod = stars % 10;
+  const remain = 10 - mod;
 
-  Object.keys(STAGES).forEach(k => {
+  document.getElementById('starBadge').textContent = `⭐ ほし：${stars}こ`;
+  document.getElementById('diamondBadge').textContent = `💎 ダイヤ：${avail}こ`;
+
+  let rank = 'みならい';
+  if (stars >= 50) rank = 'でんせつ5級マスター👑';
+  else if (stars >= 30) rank = '英検5級ゆうしゃ⚔️';
+  else if (stars >= 15) rank = 'えいごぼうけんか🧭';
+  else if (stars >= 5) rank = 'ルーキー🌟';
+  document.getElementById('rankBadge').textContent = `🏅 ${rank}`;
+
+  document.getElementById('dmLabel').textContent = `次の💎ダイヤまで あと${remain}こ！（10こごとに+1💎）`;
+  document.getElementById('dmCount').textContent = `${mod} / 10 ⭐`;
+  document.getElementById('dmFill').style.width = `${(mod / 10) * 100}%`;
+
+  const cta = document.getElementById('gachaCta');
+  const sub = document.getElementById('gachaBannerSub');
+  if (avail > 0) {
+    cta.textContent = `まわせる！(${avail}) ▶`;
+    cta.classList.add('pulse');
+    sub.textContent = `💎ダイヤが ${avail}こ あるよ！ タップしてガチャを回そう！`;
+  } else {
+    cta.textContent = 'ひらく ▶';
+    cta.classList.remove('pulse');
+    sub.textContent = `⭐あと${remain}こで💎1こ！ ガチャでひみつステージが追加されるよ`;
+  }
+
+  // Normal stages stars
+  ['listen_pic', 'dialog', 'fill', 'sort', 'mock_read', 'mock_listen'].forEach(k => {
     const best = (progress.stages && progress.stages[k]) || 0;
     const total = STAGES[k].questions.length;
     const el = document.getElementById('star_' + k);
     if (!el) return;
-    const ratio = best / total;
-    if (ratio >= 0.85) el.textContent = '★★★';
-    else if (ratio >= 0.5) el.textContent = '★★☆';
-    else if (best >= 1) el.textContent = '★☆☆';
-    else el.textContent = '☆☆☆';
+    const r = best / total;
+    el.textContent = r >= 0.85 ? '★★★' : r >= 0.5 ? '★★☆' : best >= 1 ? '★☆☆' : '☆☆☆';
   });
+
+  // EX Stages
+  const exGrid = document.getElementById('exStageGrid');
+  let exHtml = '';
+  EX_ORDER.forEach((key, i) => {
+    const st = STAGES[key];
+    const unlocked = progress.unlockedEx.includes(key);
+    if (unlocked) {
+      const best = (progress.stages && progress.stages[key]) || 0;
+      const r = best / st.questions.length;
+      const starsStr = r >= 0.85 ? '★★★' : r >= 0.5 ? '★★☆' : best >= 1 ? '★☆☆' : 'NEW!';
+      exHtml += `
+        <button class="stage-card sex" onclick="startStage('${key}')">
+          <div class="stage-icon">${st.icon}</div>
+          <div class="stage-info">
+            <span class="stage-tag">${st.tag}</span>
+            <div class="stage-name">${st.name}</div>
+            <div class="stage-desc">${st.desc}</div>
+          </div>
+          <div class="stage-stars">${starsStr}</div>
+        </button>
+      `;
+    } else {
+      exHtml += `
+        <button class="stage-card locked" onclick="openGacha()">
+          <div class="stage-icon" style="background:#E2E8F0;">🔒</div>
+          <div class="stage-info">
+            <span class="stage-tag" style="background:#E2E8F0;color:#475569;">ガチャで追加！</span>
+            <div class="stage-name" style="color:#64748B;">ひみつステージ EX${i + 1}（？？？ ）</div>
+            <div class="stage-desc">⭐を10こ貯めて💎ダイヤガチャを回すと解放されるよ！</div>
+          </div>
+          <div class="stage-stars" style="color:#64748B;">🎰へ</div>
+        </button>
+      `;
+    }
+  });
+  exGrid.innerHTML = exHtml;
+}
+
+// ===== Gacha Logic =====
+function renderGachaScreen() {
+  const avail = getAvailableDiamonds();
+  const totalEarned = getTotalDiamondsEarned();
+  document.getElementById('gachaTopDiamonds').textContent = `💎 のこり：${avail}こ（累計${totalEarned}こ）`;
+  document.getElementById('gachaStatusText').textContent = avail > 0
+    ? `💎 ダイヤが ${avail}こ あるよ！ ガチャを回そう！`
+    : `いまダイヤは 0こ。クイズで⭐をあと${10 - ((progress.stars || 0) % 10)}こ集めよう！`;
+  const btn = document.getElementById('gachaSpinBtn');
+  btn.disabled = avail <= 0 || spinning;
+  btn.textContent = avail > 0 ? '💎 ダイヤ1こで ガチャを回す！' : '⭐を集めてダイヤをゲットしよう';
+
+  // Collection grid
+  const grid = document.getElementById('collectionGrid');
+  grid.innerHTML = COLLECTION_ITEMS.map(item => {
+    const owned = progress.collection.includes(item.id);
+    return `
+      <div class="col-item ${owned ? '' : 'locked'}">
+        <span class="col-emoji">${owned ? item.emoji : '❓'}</span>
+        <div>${owned ? item.name : '？？？'}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function spinGacha() {
+  if (spinning || getAvailableDiamonds() <= 0) return;
+  spinning = true;
+  document.getElementById('gachaSpinBtn').disabled = true;
+  document.getElementById('gachaResultBox').classList.remove('show');
+  const cap = document.getElementById('gachaCapsule');
+  cap.textContent = '🎁';
+  cap.classList.add('shaking');
+  playTone('spin');
+
+  setTimeout(() => {
+    cap.classList.remove('shaking');
+    progress.diamondsSpent = (progress.diamondsSpent || 0) + 1;
+
+    // 1) Unlock next EX stage if any locked
+    const nextExKey = EX_ORDER.find(k => !progress.unlockedEx.includes(k));
+    const resBox = document.getElementById('gachaResultBox');
+    const playBtn = document.getElementById('gachaPlayNewBtn');
+
+    if (nextExKey) {
+      const exIdx = EX_ORDER.indexOf(nextExKey);
+      const st = STAGES[nextExKey];
+      const buddy = COLLECTION_ITEMS[exIdx];
+      progress.unlockedEx.push(nextExKey);
+      if (buddy && !progress.collection.includes(buddy.id)) progress.collection.push(buddy.id);
+      saveProgress();
+
+      cap.textContent = buddy ? buddy.emoji : st.icon;
+      playTone('gacha');
+      document.getElementById('gachaRarity').textContent = `✨ NEWステージ追加 ＋ ${buddy.rarity}相棒ゲット！ ✨`;
+      document.getElementById('gachaResEmoji').textContent = buddy.emoji;
+      document.getElementById('gachaResTitle').textContent = `「${st.name}」が解放された！`;
+      document.getElementById('gachaResDesc').textContent = `${buddy.name}も仲間になったよ！ ${st.desc}`;
+      playBtn.style.display = 'block';
+      playBtn.onclick = () => startStage(nextExKey);
+    } else {
+      // All EX unlocked -> collect remaining treasures or random bonus
+      const unowned = COLLECTION_ITEMS.filter(c => !progress.collection.includes(c.id));
+      const picked = unowned.length > 0
+        ? unowned[Math.floor(Math.random() * unowned.length)]
+        : COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)];
+      const isNew = !progress.collection.includes(picked.id);
+      if (isNew) progress.collection.push(picked.id);
+      saveProgress();
+
+      cap.textContent = picked.emoji;
+      playTone('gacha');
+      document.getElementById('gachaRarity').textContent = isNew ? `✨ NEW ${picked.rarity} お宝ゲット！ ✨` : `✨ ${picked.rarity} キラキラお宝！ ✨`;
+      document.getElementById('gachaResEmoji').textContent = picked.emoji;
+      document.getElementById('gachaResTitle').textContent = picked.name;
+      document.getElementById('gachaResDesc').textContent = picked.desc;
+      playBtn.style.display = 'none';
+    }
+
+    resBox.classList.add('show');
+    spinning = false;
+    renderGachaScreen();
+  }, 950);
 }
 
 // ===== Quiz Engine =====
@@ -1523,6 +1208,7 @@ function startStage(key) {
 
 function renderQuestion() {
   const stage = STAGES[currentStageKey];
+  const mode = stage.mode;
   const q = currentQuestions[qIndex];
   answeredThisQ = false;
   hadMissThisQ = false;
@@ -1535,7 +1221,6 @@ function renderQuestion() {
   const lvBadge = document.getElementById('qLevelBadge');
   lvBadge.textContent = `レベル：${q.lv || '5級'}`;
   lvBadge.className = `level-badge ${q.lvClass || 'lv-mid'}`;
-
   document.getElementById('qInstruction').textContent = q.instruction || '';
 
   const qBody = document.getElementById('qBody');
@@ -1546,20 +1231,14 @@ function renderQuestion() {
 
   hintBox.classList.remove('show');
   hintBox.textContent = '💡 ヒント：' + (q.hint || '');
-  fb.classList.remove('show', 'ok', 'retry', 'info');
+  fb.classList.remove('show', 'ok', 'retry');
 
   qBody.innerHTML = '';
   audioRow.innerHTML = '';
   choicesArea.innerHTML = '';
 
-  // 1. Listen & Picture
-  if (currentStageKey === 'listen_pic') {
-    qBody.innerHTML = `
-      <div class="scene-box">
-        <div class="scene-emoji">${q.emoji}</div>
-        <div class="scene-caption">${q.caption}</div>
-      </div>
-    `;
+  if (mode === 'listen_pic') {
+    qBody.innerHTML = `<div class="scene-box"><div class="scene-emoji">${q.emoji}</div><div class="scene-caption">${q.caption}</div></div>`;
     audioRow.innerHTML = `
       <button class="speak-btn" onclick="speakAllListenChoices()">🔊 3つ全部きく</button>
       <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>
@@ -1570,88 +1249,63 @@ function renderQuestion() {
         <div style="display:flex; gap:8px; align-items:stretch;">
           <button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})" style="flex:1;">
             <span class="mark-oval">${idx + 1}</span>
-            <span class="choice-main">
-              ${c.en}
-              ${showKana ? `<span class="choice-sub">${c.kana}</span>` : ''}
-            </span>
+            <span class="choice-main">${c.en}${showKana ? `<span class="choice-sub">${c.kana}</span>` : ''}</span>
           </button>
           <button class="mini-play" onclick="speakEn('${escapeQuote(c.en)}', 1)">🔊</button>
-        </div>
-      `;
+        </div>`;
     });
-    html += '</div>';
-    choicesArea.innerHTML = html;
+    choicesArea.innerHTML = html + '</div>';
   }
-
-  // 2. Dialog
-  else if (currentStageKey === 'dialog') {
+  else if (mode === 'dialog') {
     qBody.innerHTML = `
       <div class="scene-box" style="padding:11px;"><div style="font-size:42px;">${q.emoji}</div></div>
       <div class="en-box">
         <div class="en-text">${q.speaker}</div>
         ${showKana ? `<div class="kana-text">${q.kana}</div>` : ''}
         <div class="jp-text">${q.jp}</div>
-      </div>
-    `;
+      </div>`;
     const spoken = q.speaker.replace(/^A:\s*/, '');
     audioRow.innerHTML = `
       <button class="speak-btn" onclick="speakEn('${escapeQuote(spoken)}', 1)">🔊 音をきく</button>
       <button class="speak-btn sub-btn" onclick="speakEn('${escapeQuote(spoken)}', 2)">🔁 2回きく</button>
-      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>
-    `;
+      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>`;
     let html = '<div class="choices">';
     q.choices.forEach((c, idx) => {
       html += `
         <div style="display:flex; gap:8px; align-items:stretch;">
           <button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})" style="flex:1;">
             <span class="mark-oval">${idx + 1}</span>
-            <span class="choice-main">
-              ${c.en}
-              ${showKana ? `<span class="choice-sub">${c.kana}</span>` : ''}
-            </span>
+            <span class="choice-main">${c.en}${showKana ? `<span class="choice-sub">${c.kana}</span>` : ''}</span>
           </button>
           <button class="mini-play" onclick="speakEn('${escapeQuote(c.en)}', 1)">🔊</button>
-        </div>
-      `;
+        </div>`;
     });
-    html += '</div>';
-    choicesArea.innerHTML = html;
+    choicesArea.innerHTML = html + '</div>';
   }
-
-  // 3. Fill in the blank
-  else if (currentStageKey === 'fill') {
+  else if (mode === 'fill') {
     qBody.innerHTML = `
       <div class="en-box">
         <div class="en-text">${q.sentenceBefore}<span class="en-blank">（ ？ ）</span>${q.sentenceAfter}</div>
         ${showKana ? `<div class="kana-text">${q.kana}</div>` : ''}
         <div class="jp-text">${q.jp}</div>
-      </div>
-    `;
+      </div>`;
     audioRow.innerHTML = `
       <button class="speak-btn" onclick="speakEn('${escapeQuote(q.sentenceBefore + ' blank ' + q.sentenceAfter)}', 1)">🔊 文をきく</button>
-      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>
-    `;
+      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>`;
     let html = '<div class="choices">';
     q.choices.forEach((c, idx) => {
       html += `
         <div style="display:flex; gap:8px; align-items:stretch;">
           <button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})" style="flex:1;">
             <span class="mark-oval">${idx + 1}</span>
-            <span class="choice-main">
-              ${c.en}
-              ${showKana ? `<span class="choice-sub">${c.kana}</span>` : ''}
-            </span>
+            <span class="choice-main">${c.en}${showKana ? `<span class="choice-sub">${c.kana}</span>` : ''}</span>
           </button>
           <button class="mini-play" onclick="speakEn('${escapeQuote(c.en)}', 1)">🔊</button>
-        </div>
-      `;
+        </div>`;
     });
-    html += '</div>';
-    choicesArea.innerHTML = html;
+    choicesArea.innerHTML = html + '</div>';
   }
-
-  // 4. Sort
-  else if (currentStageKey === 'sort') {
+  else if (mode === 'sort') {
     document.getElementById('qInstruction').textContent = '下のブロックを順番にタップして並べよう！（⭐の場所が本番の答えになるよ）';
     qBody.innerHTML = `
       <div class="en-box">
@@ -1659,17 +1313,13 @@ function renderQuestion() {
         <div style="font-size:18.5px; font-weight:800; color:#1E3A8A;">「${q.jp}」</div>
       </div>
       <div class="sort-slots" id="sortSlots"></div>
-      <div class="word-bank" id="wordBank"></div>
-    `;
+      <div class="word-bank" id="wordBank"></div>`;
     audioRow.innerHTML = `
       <button class="speak-btn sub-btn" onclick="resetSort()">↩ やりなおす</button>
-      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>
-    `;
+      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>`;
     renderSortArea();
   }
-
-  // 5. Real Mock Reading
-  else if (currentStageKey === 'mock_read') {
+  else if (mode === 'mock_read') {
     if (q.type === 'read3') {
       document.getElementById('qInstruction').textContent = '日本語に合うように並べかえたとき、★に入る番号を1〜4から選ぼう！';
       qBody.innerHTML = `
@@ -1678,81 +1328,48 @@ function renderQuestion() {
           <div class="paper-jp">${q.jp}</div>
           <div class="paper-words">${q.wordsLine}</div>
           <div class="paper-slots">${q.slotsHtml}</div>
-        </div>
-      `;
+        </div>`;
     } else {
       document.getElementById('qInstruction').textContent = '（　　　）に入る最も適切なものを1〜4から1つ選ぼう！';
       qBody.innerHTML = `
         <div class="paper-box">
           <div class="paper-head"><span>英検5級 筆記テスト（本番そっくり）</span><span>${q.qNo}</span></div>
           <div class="paper-q">${q.promptEn}</div>
-        </div>
-      `;
+        </div>`;
     }
-    audioRow.innerHTML = `
-      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 どうしても分からない時のヒント</button>
-    `;
+    audioRow.innerHTML = `<button class="speak-btn hint-btn" onclick="toggleHint()">💡 どうしても分からない時のヒント</button>`;
     let html = '<div class="choices">';
     q.choices.forEach((c, idx) => {
-      html += `
-        <button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})">
-          <span class="mark-oval">${idx + 1}</span>
-          <span class="choice-main">${c}</span>
-        </button>
-      `;
+      html += `<button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})"><span class="mark-oval">${idx + 1}</span><span class="choice-main">${c}</span></button>`;
     });
-    html += '</div>';
-    choicesArea.innerHTML = html;
+    choicesArea.innerHTML = html + '</div>';
   }
-
-  // 6. Real Mock Listening
-  else if (currentStageKey === 'mock_listen') {
+  else if (mode === 'mock_listen') {
     document.getElementById('qInstruction').textContent = '「▶ 本番どおり2回きく」を押して、耳だけで答えを選ぼう！';
-    qBody.innerHTML = `
-      <div class="scene-box">
-        <div class="scene-emoji">${q.emoji}</div>
-        <div class="scene-caption">${q.caption}</div>
-      </div>
-    `;
+    qBody.innerHTML = `<div class="scene-box"><div class="scene-emoji">${q.emoji}</div><div class="scene-caption">${q.caption}</div></div>`;
     audioRow.innerHTML = `
       <button class="speak-btn real-btn" onclick="playMockListening(2)">▶ 本番どおり2回きく</button>
       <button class="speak-btn sub-btn" onclick="playMockListening(1)">🔊 1回だけ</button>
-      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>
-    `;
+      <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>`;
     let html = '<div class="choices">';
     q.choices.forEach((c, idx) => {
-      html += `
-        <button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})">
-          <span class="mark-oval">${idx + 1}</span>
-          <span class="choice-main">${q.type === 'listen_no_text' ? `${idx + 1}番` : c}</span>
-        </button>
-      `;
+      html += `<button class="choice-btn" id="choice_${idx}" onclick="selectChoice(${idx})"><span class="mark-oval">${idx + 1}</span><span class="choice-main">${q.type === 'listen_no_text' ? `${idx + 1}番` : c}</span></button>`;
     });
-    html += '</div>';
-    choicesArea.innerHTML = html;
+    choicesArea.innerHTML = html + '</div>';
   }
 }
 
 function escapeQuote(s) { return s.replace(/'/g, "\\'"); }
-
-function toggleHint() {
-  playTone('tap');
-  document.getElementById('hintBox').classList.toggle('show');
-}
-
+function toggleHint() { playTone('tap'); document.getElementById('hintBox').classList.toggle('show'); }
 function speakAllListenChoices() {
   const q = currentQuestions[qIndex];
-  const full = q.choices.map((c, i) => `Number ${i + 1}. ${c.en}`).join(' ... ');
-  speakEn(full, 1);
+  speakEn(q.choices.map((c, i) => `Number ${i + 1}. ${c.en}`).join(' ... '), 1);
 }
-
-function playMockListening(times) {
-  const q = currentQuestions[qIndex];
-  speakSequence(q.audioLines, times);
-}
+function playMockListening(times) { speakSequence(currentQuestions[qIndex].audioLines, times); }
 
 function selectChoice(idx) {
   if (answeredThisQ) return;
+  const stage = STAGES[currentStageKey];
   const q = currentQuestions[qIndex];
   const btn = document.getElementById('choice_' + idx);
   const fb = document.getElementById('feedbackBox');
@@ -1768,17 +1385,13 @@ function selectChoice(idx) {
 
     fb.className = 'feedback show ok';
     fbTitle.textContent = '🎉 だいせいかい！';
-
     let extra = '';
-    if (q.script) {
-      extra += `<div class="script-box"><strong>📖 読まれた英語（スクリプト）：</strong><br>${q.script}</div>`;
-    }
+    if (q.script) extra += `<div class="script-box"><strong>📖 読まれた英語（スクリプト）：</strong><br>${q.script}</div>`;
     const speakText = q.fullEn || (typeof q.choices[idx] === 'object' ? q.choices[idx].en : '');
     if (speakText) {
       extra += `<div style="margin-top:8px;"><button class="pill-btn" onclick="speakEn('${escapeQuote(speakText)}', 1)">🔊 英語をきく：${speakText}</button></div>`;
-      if (currentStageKey !== 'mock_listen') speakEn(speakText, 1);
+      if (stage.mode !== 'mock_listen') speakEn(speakText, 1);
     }
-
     fbBody.innerHTML = `<div>${q.explain}</div>${extra}`;
     nextBtn.style.display = 'block';
     nextBtn.textContent = (qIndex === currentQuestions.length - 1) ? '結果を見る ▶' : '次の問題へ ▶';
@@ -1798,7 +1411,6 @@ function renderSortArea() {
   const q = currentQuestions[qIndex];
   const slotsEl = document.getElementById('sortSlots');
   const bankEl = document.getElementById('wordBank');
-
   let slotsHtml = '';
   for (let i = 0; i < q.correctOrder.length; i++) {
     const isStar = (i === q.starIndex);
@@ -1811,13 +1423,9 @@ function renderSortArea() {
     }
   }
   slotsEl.innerHTML = slotsHtml;
-
-  let bankHtml = '';
-  q.words.forEach(w => {
-    const used = sortSelected.includes(w.id);
-    bankHtml += `<button class="word-chip ${used ? 'used' : ''}" onclick="pickSortWord(${w.id})">(${w.id}) ${w.text}</button>`;
-  });
-  bankEl.innerHTML = bankHtml;
+  bankEl.innerHTML = q.words.map(w =>
+    `<button class="word-chip ${sortSelected.includes(w.id) ? 'used' : ''}" onclick="pickSortWord(${w.id})">(${w.id}) ${w.text}</button>`
+  ).join('');
 }
 
 function pickSortWord(id) {
@@ -1831,20 +1439,8 @@ function pickSortWord(id) {
   renderSortArea();
   if (sortSelected.length === q.correctOrder.length) checkSortAnswer();
 }
-
-function removeSortAt(pos) {
-  if (answeredThisQ) return;
-  playTone('tap');
-  sortSelected.splice(pos, 1);
-  renderSortArea();
-}
-
-function resetSort() {
-  if (answeredThisQ) return;
-  playTone('tap');
-  sortSelected = [];
-  renderSortArea();
-}
+function removeSortAt(pos) { if (answeredThisQ) return; playTone('tap'); sortSelected.splice(pos, 1); renderSortArea(); }
+function resetSort() { if (answeredThisQ) return; playTone('tap'); sortSelected = []; renderSortArea(); }
 
 function checkSortAnswer() {
   const q = currentQuestions[qIndex];
@@ -1860,10 +1456,7 @@ function checkSortAnswer() {
     if (!hadMissThisQ) firstTryCorrect++;
     fb.className = 'feedback show ok';
     fbTitle.textContent = '🎉 並べかえ だいせいかい！';
-    fbBody.innerHTML = `
-      <div style="font-size:17px; font-weight:800; margin-bottom:6px;">${q.fullEn} ${showKana ? `（${q.kana}）` : ''}</div>
-      <div>${q.explain}</div>
-    `;
+    fbBody.innerHTML = `<div style="font-size:17px; font-weight:800; margin-bottom:6px;">${q.fullEn} ${showKana ? `（${q.kana}）` : ''}</div><div>${q.explain}</div>`;
     nextBtn.style.display = 'block';
     nextBtn.textContent = (qIndex === currentQuestions.length - 1) ? '結果を見る ▶' : '次の問題へ ▶';
     speakEn(q.fullEn, 1);
@@ -1885,22 +1478,44 @@ function nextQuestion() {
 }
 
 function finishStage() {
-  playTone('clear');
   const total = currentQuestions.length;
-  const earned = Math.max(1, firstTryCorrect);
-  progress.stars = (progress.stars || 0) + earned;
+  const earnedStars = Math.max(2, firstTryCorrect); // やりきったら最低2⭐保証！
+  const beforeDiamonds = getTotalDiamondsEarned();
+
+  progress.stars = (progress.stars || 0) + earnedStars;
   progress.stages = progress.stages || {};
   progress.stages[currentStageKey] = Math.max(progress.stages[currentStageKey] || 0, firstTryCorrect);
   saveProgress();
 
+  const afterDiamonds = getTotalDiamondsEarned();
+  const newDiamonds = afterDiamonds - beforeDiamonds;
+
+  playTone(newDiamonds > 0 ? 'gacha' : 'clear');
+
   document.getElementById('progressFill').style.width = '100%';
-  document.getElementById('resEmoji').textContent = (firstTryCorrect / total >= 0.8) ? '🏆' : '🎉';
+  document.getElementById('resEmoji').textContent = newDiamonds > 0 ? '💎' : (firstTryCorrect / total >= 0.8 ? '🏆' : '🎉');
   document.getElementById('resTitle').textContent = `${STAGES[currentStageKey].name} クリア！`;
-  document.getElementById('resScore').textContent = `1ぱつ正解：${firstTryCorrect} / ${total} 問（⭐ +${earned}こ）`;
+  document.getElementById('resScore').textContent = `1ぱつ正解：${firstTryCorrect} / ${total} 問（⭐ +${earnedStars}こ ゲット！）`;
+
+  const banner = document.getElementById('diamondGetBanner');
+  const gachaBtn = document.getElementById('resGachaBtn');
+  if (newDiamonds > 0) {
+    banner.className = 'diamond-get-banner show';
+    banner.innerHTML = `🎉 ⭐が10こたまった！！<br>💎 ダイヤモンドを <strong>+${newDiamonds}こ</strong> ゲット！<br>ガチャを回して ひみつステージを追加しよう！`;
+    gachaBtn.style.display = 'block';
+  } else if (getAvailableDiamonds() > 0) {
+    banner.className = 'diamond-get-banner show';
+    banner.innerHTML = `💎 いまダイヤが <strong>${getAvailableDiamonds()}こ</strong> あるよ！ ガチャを回せるよ！`;
+    gachaBtn.style.display = 'block';
+  } else {
+    const remain = 10 - ((progress.stars || 0) % 10);
+    banner.className = 'diamond-get-banner show';
+    banner.innerHTML = `⭐ ぜんぶで ${progress.stars}こ！ 次の💎ダイヤまで あと <strong>${remain}こ</strong>！`;
+    gachaBtn.style.display = 'none';
+  }
 
   let msg = 'さいごまでやりきったね！ 英検5級のかたちにだいぶ慣れてきたよ！';
   if (firstTryCorrect === total) msg = 'パーフェクト！！ すごいぞ！ 自信をもって勉強会にいけるね！';
-  else if (currentStageKey.startsWith('mock_')) msg = '本番そっくりの形式を体験できたね！ 勉強会で同じ形が出ても「あ、知ってる！」と思えるよ。';
   document.getElementById('resMsg').textContent = msg;
   showScreen('resultScreen');
 }
