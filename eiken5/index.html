@@ -775,7 +775,56 @@ function playTone(type) {
   } catch (e) {}
 }
 
-// ===== Speech Synthesis =====
+// ===== Speech Synthesis (Best Native English Voice Auto-Select) =====
+let cachedEnVoice = null;
+
+function pickBestEnglishVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+
+  const enVoices = voices.filter(v => /^en(-|_)/i.test(v.lang));
+  if (!enVoices.length) return null;
+
+  // Prefer natural/high-quality voices across Chrome, Edge, Safari/iOS, Android
+  const preferredPatterns = [
+    /Google US English/i,
+    /Microsoft (Aria|Jenny|Guy|Ana).*Natural/i,
+    /Samantha/i,
+    /Ava|Allison|Nicky|Siri/i,
+    /Google UK English Female/i,
+    /Microsoft (Zira|David)/i,
+    /en[-_]US/i
+  ];
+  for (const pat of preferredPatterns) {
+    const found = enVoices.find(v => pat.test(v.name) || pat.test(v.lang));
+    if (found) return found;
+  }
+  return enVoices[0];
+}
+
+function initVoices() {
+  cachedEnVoice = pickBestEnglishVoice();
+}
+if ('speechSynthesis' in window) {
+  initVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+}
+
+function makeUtterance(text, pitch = 1.0) {
+  const u = new SpeechSynthesisUtterance(text);
+  if (!cachedEnVoice) cachedEnVoice = pickBestEnglishVoice();
+  if (cachedEnVoice) {
+    u.voice = cachedEnVoice;
+    u.lang = cachedEnVoice.lang;
+  } else {
+    u.lang = 'en-US';
+  }
+  u.rate = slowMode ? 0.86 : 0.98;
+  u.pitch = pitch;
+  return u;
+}
+
 function speakEn(text, times = 1) {
   if (!('speechSynthesis' in window)) {
     alert('この端末は音声読み上げに対応していません。カタカナや解説を使ってね！');
@@ -784,10 +833,7 @@ function speakEn(text, times = 1) {
   window.speechSynthesis.cancel();
   let count = 0;
   function sayOnce() {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = slowMode ? 0.80 : 0.96;
-    u.pitch = 1.0;
+    const u = makeUtterance(text, 1.0);
     u.onend = () => { count++; if (count < times) setTimeout(sayOnce, 750); };
     window.speechSynthesis.speak(u);
   }
@@ -810,10 +856,7 @@ function speakSequence(lines, times = 1) {
         return;
       }
       const item = lines[i++];
-      const u = new SpeechSynthesisUtterance(item.text);
-      u.lang = 'en-US';
-      u.rate = slowMode ? 0.80 : 0.96;
-      u.pitch = item.pitch || 1.0;
+      const u = makeUtterance(item.text, item.pitch || 1.0);
       u.onend = () => setTimeout(nextLine, item.pause || 400);
       window.speechSynthesis.speak(u);
     }
