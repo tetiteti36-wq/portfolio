@@ -775,90 +775,76 @@ function playTone(type) {
   } catch (e) {}
 }
 
-// ===== Speech Synthesis (Best Native English Voice Auto-Select) =====
-let cachedEnVoice = null;
+// ===== Native MP3 Audio Engine (Works on ALL phones & PCs) =====
+const AUDIO_MAP = {"n|Number 1.": "audio/89a6b56c72.mp3", "n|Number 2.": "audio/29f1e37f8c.mp3", "n|Number 3.": "audio/e6c39f259a.mp3", "n|He plays soccer.": "audio/de076bbd28.mp3", "n|He eats an apple.": "audio/e07da1fccd.mp3", "n|He has a dog.": "audio/3b6a0b0fe2.mp3", "n|The dog is running.": "audio/e06ee47a1c.mp3", "n|The bird is flying.": "audio/acd582c35e.mp3", "n|The cat is sleeping.": "audio/590d70bb9e.mp3", "n|There are three apples.": "audio/3a741365d3.mp3", "n|There are two bananas.": "audio/2ec00ac567.mp3", "n|There is one orange.": "audio/358b5cd3a0.mp3", "n|It is sunny today.": "audio/307ad6188f.mp3", "n|It is rainy today.": "audio/3615bb8779.mp3", "n|It is snowy today.": "audio/c2a49f68f1.mp3", "n|She is writing a letter.": "audio/e90e69d98f.mp3", "n|She is reading a book.": "audio/d4dd325c32.mp3", "n|She is cooking dinner.": "audio/291e0df545.mp3", "n|He goes to school by bus.": "audio/183539472d.mp3", "n|He goes to school by bike.": "audio/4b000302ad.mp3", "n|He walks to school.": "audio/5fcf234f6a.mp3", "n|The cat is under the box.": "audio/2464c6ce42.mp3", "n|The cat is in the box.": "audio/5ddecdbde8.mp3", "n|The cat is on the box.": "audio/fbb5879731.mp3", "n|I eat breakfast at seven.": "audio/13d92c0756.mp3", "n|I eat lunch at twelve.": "audio/ed75c3fadd.mp3", "n|I go to bed at nine.": "audio/abdb10830c.mp3", "f|How are you?": "audio/707740b58e.mp3", "m|I'm fine, thank you.": "audio/6788d7a0ba.mp3", "m|Yes, it is a pen.": "audio/3239cc5560.mp3", "m|Good night.": "audio/6bba3d4ecf.mp3", "f|Thank you very much!": "audio/35d6fb7c1d.mp3", "m|My name is Ken.": "audio/31b2284fe0.mp3", "m|I'm hungry.": "audio/6eaadeba83.mp3", "m|You're welcome.": "audio/4af33c1f4a.mp3", "f|Do you like cake?": "audio/52b99fa99f.mp3", "m|It is seven.": "audio/fdf4f76b68.mp3", "m|Yes, I do!": "audio/e821791b8b.mp3", "m|See you!": "audio/9d8986b8b0.mp3", "f|What time is it?": "audio/788e155651.mp3", "m|It's three o'clock.": "audio/2f27e28e44.mp3", "m|It is red.": "audio/ac5a1a8cf2.mp3", "m|I like dogs.": "audio/65674cc980.mp3", "f|How old are you?": "audio/95f0e45ecb.mp3", "m|I am nine years old.": "audio/d5f2e7af3f.mp3", "m|I am from Japan.": "audio/7ee3e398f0.mp3", "m|I play tennis.": "audio/790207582e.mp3", "f|Where is my bag?": "audio/63ce6843de.mp3", "m|It is Monday.": "audio/7b815d512d.mp3", "m|It is on the desk.": "audio/f2c201a39d.mp3", "m|Yes, I can.": "audio/cc744de701.mp3", "f|Can you swim?": "audio/d2178b4642.mp3", "m|Yes, I am.": "audio/7893577570.mp3", "m|Yes, I do.": "audio/7eb11fe4c2.mp3", "f|Who is that man?": "audio/913ca9ad57.mp3", "m|He is Mr. Sato.": "audio/d48cd09728.mp3", "m|In the park.": "audio/a2404dce2d.mp3", "m|At ten.": "audio/3bed5a8b6b.mp3", "n|I  blank  baseball every day.": "audio/c34f729b0f.mp3", "n|play": "audio/f156543db7.mp3", "n|eat": "audio/cf735e8474.mp3", "n|drink": "audio/af4caca4aa.mp3", "n|sleep": "audio/caeffbbd98.mp3", "n|I play baseball every day.": "audio/544b492ddb.mp3", "n|Open your  blank , please.": "audio/9e75bd0a6b.mp3", "n|milk": "audio/3ce9ba31d1.mp3", "n|dog": "audio/edcccc6404.mp3", "n|book": "audio/d56ac95cd1.mp3", "n|chair": "audio/290939bd4c.mp3", "n|Open your book, please.": "audio/23d7228e99.mp3", "n|My favorite  blank  is summer.": "audio/5a1e2a8b29.mp3", "n|animal": "audio/30fd792152.mp3", "n|season": "audio/9191df81cc.mp3", "n|food": "audio/f1a4e60f66.mp3", "n|color": "audio/6c741ebd28.mp3", "n|My favorite season is summer.": "audio/09a371434c.mp3", "n|I go to school  blank  bus.": "audio/248fe3e46f.mp3", "n|by": "audio/91528329f0.mp3", "n|under": "audio/26de48e6b8.mp3", "n|big": "audio/b5dc88d6fc.mp3", "n|happy": "audio/57066ee223.mp3", "n|I go to school by bus.": "audio/060734ace3.mp3", "n|Ken  blank  ten years old.": "audio/396ef525bf.mp3", "n|am": "audio/5ebad6a097.mp3", "n|are": "audio/65c86fc8ba.mp3", "n|is": "audio/9b26366f8b.mp3", "n|do": "audio/9d1a90322e.mp3", "n|Ken is ten years old.": "audio/fe1528eeba.mp3", "n|I have two  blank .": "audio/b669016d69.mp3", "n|sister": "audio/441aa96dc1.mp3", "n|sisters": "audio/7b0126997a.mp3", "n|a sister": "audio/8d75bac47c.mp3", "n|sistering": "audio/40112fd7b7.mp3", "n|I have two sisters.": "audio/e3ae43e54a.mp3", "n|Today is  blank . Tomorrow is Tuesday.": "audio/4d8f9f07c5.mp3", "n|Monday": "audio/45c9fc21bd.mp3", "n|Wednesday": "audio/fa91d47334.mp3", "n|Friday": "audio/6a1655677d.mp3", "n|Sunday": "audio/631ac780c4.mp3", "n|Today is Monday. Tomorrow is Tuesday.": "audio/16170eaee8.mp3", "n|How  blank  pens do you have?": "audio/03ef077437.mp3", "n|old": "audio/65c6b5a5b9.mp3", "n|many": "audio/40f8cc6514.mp3", "n|long": "audio/33bd3a86e1.mp3", "n|tall": "audio/153a8bfe39.mp3", "n|How many pens do you have?": "audio/02b7c379bd.mp3", "n|I get up  blank  six thirty every morning.": "audio/1aeef0cce7.mp3", "n|in": "audio/e7a2cf3b2d.mp3", "n|on": "audio/c16332cda8.mp3", "n|at": "audio/d971d76505.mp3", "n|to": "audio/b87de13425.mp3", "n|I get up at six thirty every morning.": "audio/8043e3d57f.mp3", "n|This is Yuki.  blank  bag is red.": "audio/f6d5ffc040.mp3", "n|She": "audio/c97b703baf.mp3", "n|Her": "audio/988ef1e464.mp3", "n|He": "audio/5a8a7f1444.mp3", "n|His": "audio/f90e7e4677.mp3", "n|This is Yuki. Her bag is red.": "audio/f951282694.mp3", "n|Tom  blank  music very much.": "audio/198d4968ca.mp3", "n|like": "audio/51ed57f546.mp3", "n|likes": "audio/8cda0252e3.mp3", "n|liking": "audio/0112f44452.mp3", "n|to like": "audio/8a4a9d5310.mp3", "n|Tom likes music very much.": "audio/c14bd67547.mp3", "n|Please  blank  quiet in the library.": "audio/9601d87b9f.mp3", "n|be": "audio/076b18b5a1.mp3", "n|Please be quiet in the library.": "audio/65e8845ea0.mp3", "n|pen": "audio/126cbba7bc.mp3", "n|This": "audio/400d3dc691.mp3", "n|my": "audio/ac9d8f01fd.mp3", "n|This is my pen.": "audio/8fef47f4ab.mp3", "n|dogs": "audio/76421337f0.mp3", "n|I": "audio/80af7943a4.mp3", "n|I like dogs.": "audio/093699a2a7.mp3", "n|you": "audio/0878a1f91b.mp3", "n|Can": "audio/b1489ad0ba.mp3", "n|the piano": "audio/fdd03ed6dd.mp3", "n|Can you play the piano?": "audio/8634a9da92.mp3", "n|very cold": "audio/5aadd87656.mp3", "n|today": "audio/075ea5082a.mp3", "n|It": "audio/87097db0b0.mp3", "n|It is very cold today.": "audio/702fd79753.mp3", "n|English": "audio/6acc17d973.mp3", "n|can": "audio/b88af26f3c.mp3", "n|speak": "audio/012bf51366.mp3", "n|She can speak English.": "audio/63a4572c5c.mp3", "n|soccer": "audio/6d0fb54e8a.mp3", "n|Do": "audio/44ed5d5892.mp3", "n|on Sunday": "audio/3931179a65.mp3", "n|you play": "audio/a8419b84b0.mp3", "n|Do you play soccer on Sunday?": "audio/b60ed63c4e.mp3", "n|do you": "audio/ed61551fac.mp3", "n|What time": "audio/f3a16bb6de.mp3", "n|get up": "audio/a3cacd0359.mp3", "n|What time do you get up?": "audio/5e7ee23ea9.mp3", "n|reading": "audio/db3beebff9.mp3", "n|I am": "audio/7e40271fe3.mp3", "n|now": "audio/8c2679248c.mp3", "n|a book": "audio/d31efd4957.mp3", "n|I am reading a book now.": "audio/d04d366f96.mp3", "n|Good morning, Ken. Good morning, Mom.": "audio/e732f8e853.mp3", "n|I like music. I play the guitar every day.": "audio/3782662517.mp3", "n|My father lives in Tokyo.": "audio/23516a4d3c.mp3", "n|When is your birthday? It is in May.": "audio/feea3672f7.mp3", "n|Look at those birds in the tree.": "audio/ea2ab4de21.mp3", "n|Excuse me. Where is the station? It is over there. Thank you.": "audio/21ff4e06fb.mp3", "n|Let's play tennis after school! Good idea! I have my racket.": "audio/e2a4b0a84a.mp3", "n|I go to the park on Sunday.": "audio/5cb698d274.mp3", "n|Can you speak English?": "audio/f332044134.mp3", "n|This is a very big dog.": "audio/f91ad4fc21.mp3", "f|Do you have a red pen?": "audio/091ba13680.mp3", "m|One. Yes, I do.": "audio/3399b82771.mp3", "m|Two. It is two o clock.": "audio/3d52c28ffa.mp3", "m|Three. Nice to meet you.": "audio/f108f946e1.mp3", "f|How much is this ice cream?": "audio/3ae5ba16f1.mp3", "m|One. I like chocolate.": "audio/b7f441aa37.mp3", "m|Two. It is two hundred yen.": "audio/77ce6e0a71.mp3", "m|Three. In the kitchen.": "audio/194a162e57.mp3", "f|What sport do you like, Ken?": "audio/b90a88651b.mp3", "m|I like soccer. How about you, Mika?": "audio/f3cec4920d.mp3", "f|I like basketball.": "audio/91488981ef.mp3", "n|Question. What sport does Mika like?": "audio/3219fcf699.mp3", "n|Number 4.": "audio/8076253e49.mp3", "m|Let us go to the library after school.": "audio/1b055513ce.mp3", "f|OK. What time?": "audio/a2e30c79fc.mp3", "m|How about four o clock?": "audio/eaa83d2986.mp3", "f|Sounds good!": "audio/2fd2921c82.mp3", "n|Question. Where will they go after school?": "audio/dba836583a.mp3", "n|Number 5.": "audio/d659ff2abe.mp3", "n|One. The girl is playing the piano.": "audio/db7911bf82.mp3", "n|Two. The girl is watching TV.": "audio/ef1718bc5a.mp3", "n|Three. The girl is eating lunch.": "audio/d2d6053986.mp3", "n|Number 6.": "audio/d29ad6c54f.mp3", "n|One. The boy has two cats.": "audio/bfffc1490c.mp3", "n|Two. The boy is sleeping on the bed.": "audio/4079651906.mp3", "n|Three. The boy is running with his dog.": "audio/9ba8710eee.mp3", "n|elephant": "audio/fd1d498d0a.mp3", "n|rabbit": "audio/f81ce81159.mp3", "n|monkey": "audio/eaaeb989d1.mp3", "n|grape": "audio/bdf320512b.mp3", "n|strawberry": "audio/49350deb63.mp3", "n|peach": "audio/ebaade9261.mp3", "n|station": "audio/ade4454e6b.mp3", "n|library": "audio/f69dc5d6b5.mp3", "n|hospital": "audio/824bafdc37.mp3", "n|spring": "audio/a1d628616d.mp3", "n|winter": "audio/0709be4797.mp3", "n|autumn": "audio/25a29019c2.mp3", "n|kitchen": "audio/65e5c60bab.mp3", "n|bathroom": "audio/ed251eacd1.mp3", "n|garden": "audio/69e25b4eaf.mp3", "n|January": "audio/8c49a82a1e.mp3", "n|October": "audio/2dca3ac218.mp3", "n|December": "audio/bd23efb51d.mp3", "n|blank  is your name? — My name is Taro.": "audio/df1fbaddf5.mp3", "n|What": "audio/fb5d3a837d.mp3", "n|Who": "audio/3f8958ad0b.mp3", "n|Where": "audio/f4b0d07bcd.mp3", "n|When": "audio/58c33d173a.mp3", "n|What is your name? My name is Taro.": "audio/d09e84d0be.mp3", "n|blank  is the station? — It is near the park.": "audio/40afc77935.mp3", "n|Where is the station? It is near the park.": "audio/c6d3e3bd8b.mp3", "n|blank  is that girl? — She is my sister.": "audio/b371f99bb5.mp3", "n|Who is that girl? She is my sister.": "audio/de73233ed6.mp3", "n|blank  do you play soccer? — On Saturday.": "audio/696ec10cce.mp3", "n|When do you play soccer? On Saturday.": "audio/a2488f7d73.mp3", "n|blank  do you go to school? — By bike.": "audio/c5922ce80e.mp3", "n|How": "audio/b8fb179a44.mp3", "n|How do you go to school? By bike.": "audio/8e6d9e9b35.mp3", "n|blank  notebook is this? — It is Ken's.": "audio/005e50c539.mp3", "n|Whose": "audio/571c205ec5.mp3", "n|Whose notebook is this? It is Ken's.": "audio/82629eb14a.mp3", "n|I am hungry. Let's eat lunch.": "audio/68d80f617e.mp3", "n|She goes to the library every Sunday.": "audio/79fff5f87b.mp3", "n|My brother can swim very fast.": "audio/a45f1f35ac.mp3", "n|Don't run in the classroom.": "audio/55ffcb4ecf.mp3", "n|What day is it today? It is Friday.": "audio/a24e118e46.mp3", "n|Here you are. Thank you.": "audio/ae4fa09622.mp3", "n|Do you watch TV every day?": "audio/05a001df17.mp3", "n|He is doing his homework now.": "audio/ffd40b9a75.mp3", "f|How is the weather today?": "audio/b366bab46a.mp3", "m|One. It is sunny.": "audio/247bbf2b39.mp3", "m|Two. I like apples.": "audio/23774628f4.mp3", "m|Three. My name is Tom.": "audio/c4ee33fc44.mp3", "m|Happy birthday, Yumi!": "audio/39a671f0e6.mp3", "f|One. See you.": "audio/3c111e7999.mp3", "f|Two. Thank you!": "audio/bd7be076f1.mp3", "f|Three. Good morning.": "audio/cf0367541a.mp3", "f|Do you have any pets, Tom?": "audio/0793022cb0.mp3", "m|Yes. I have two dogs and one cat.": "audio/acdd7d095b.mp3", "n|Question. How many dogs does Tom have?": "audio/49d5fd9503.mp3", "m|What do you want for dinner, Lisa?": "audio/9f59e8be84.mp3", "f|I want pizza, Dad.": "audio/471b88e5f7.mp3", "m|OK. Let us eat pizza tonight.": "audio/812931e388.mp3", "n|Question. What will they eat for dinner?": "audio/bb217286fe.mp3", "n|One. The man is cooking.": "audio/9804ed663b.mp3", "n|Two. The man is swimming.": "audio/0c97f8bd69.mp3", "n|Three. The man is driving a car.": "audio/170007706a.mp3", "n|One. She is studying math.": "audio/9415779672.mp3", "n|Two. She is drinking water.": "audio/3d49311444.mp3", "n|Three. She is singing a song.": "audio/ad69224909.mp3"};
+const audioPlayer = new Audio();
+audioPlayer.preload = 'auto';
+let playToken = 0;
 
-function pickBestEnglishVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  if (!voices.length) return null;
+function stopAudio() {
+  playToken++;
+  try { audioPlayer.pause(); audioPlayer.currentTime = 0; } catch (e) {}
+  audioPlayer.onended = null;
+  audioPlayer.onerror = null;
+}
 
-  const enVoices = voices.filter(v => /^en(-|_)/i.test(v.lang));
-  if (!enVoices.length) return null;
+function getAudioSrc(text, voiceTag) {
+  const t = (text || '').trim();
+  const vt = voiceTag || 'n';
+  return AUDIO_MAP[vt + '|' + t] || AUDIO_MAP['n|' + t] || AUDIO_MAP['f|' + t] || AUDIO_MAP['m|' + t] || null;
+}
 
-  // Prefer natural/high-quality voices across Chrome, Edge, Safari/iOS, Android
-  const preferredPatterns = [
-    /Google US English/i,
-    /Microsoft (Aria|Jenny|Guy|Ana).*Natural/i,
-    /Samantha/i,
-    /Ava|Allison|Nicky|Siri/i,
-    /Google UK English Female/i,
-    /Microsoft (Zira|David)/i,
-    /en[-_]US/i
-  ];
-  for (const pat of preferredPatterns) {
-    const found = enVoices.find(v => pat.test(v.name) || pat.test(v.lang));
-    if (found) return found;
+function playSingleClip(src, token, onDone) {
+  if (token !== playToken) return;
+  if (!src) { onDone(); return; }
+  audioPlayer.onended = () => { if (token === playToken) onDone(); };
+  audioPlayer.onerror = () => { if (token === playToken) onDone(); };
+  audioPlayer.src = src;
+  audioPlayer.playbackRate = slowMode ? 0.85 : 1.0;
+  const p = audioPlayer.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(() => { if (token === playToken) onDone(); });
   }
-  return enVoices[0];
 }
 
-function initVoices() {
-  cachedEnVoice = pickBestEnglishVoice();
-}
-if ('speechSynthesis' in window) {
-  initVoices();
-  window.speechSynthesis.onvoiceschanged = initVoices;
-}
-
-function makeUtterance(text, pitch = 1.0) {
-  const u = new SpeechSynthesisUtterance(text);
-  if (!cachedEnVoice) cachedEnVoice = pickBestEnglishVoice();
-  if (cachedEnVoice) {
-    u.voice = cachedEnVoice;
-    u.lang = cachedEnVoice.lang;
-  } else {
-    u.lang = 'en-US';
-  }
-  u.rate = slowMode ? 0.86 : 0.98;
-  u.pitch = pitch;
-  return u;
-}
-
-function speakEn(text, times = 1) {
-  if (!('speechSynthesis' in window)) {
-    alert('この端末は音声読み上げに対応していません。カタカナや解説を使ってね！');
-    return;
-  }
-  window.speechSynthesis.cancel();
+function speakEn(text, times = 1, voiceTag = 'n') {
+  stopAudio();
+  const token = playToken;
+  const src = getAudioSrc(text, voiceTag);
+  if (!src) return;
   let count = 0;
-  function sayOnce() {
-    const u = makeUtterance(text, 1.0);
-    u.onend = () => { count++; if (count < times) setTimeout(sayOnce, 750); };
-    window.speechSynthesis.speak(u);
+  function run() {
+    if (token !== playToken) return;
+    playSingleClip(src, token, () => {
+      count++;
+      if (count < times && token === playToken) {
+        setTimeout(run, 650);
+      }
+    });
   }
-  sayOnce();
+  run();
 }
 
 function speakSequence(lines, times = 1) {
-  if (!('speechSynthesis' in window)) {
-    alert('この端末は音声読み上げに対応していません。');
-    return;
-  }
-  window.speechSynthesis.cancel();
+  stopAudio();
+  const token = playToken;
   let round = 0;
   function playRound() {
     let i = 0;
     function nextLine() {
+      if (token !== playToken) return;
       if (i >= lines.length) {
         round++;
-        if (round < times) setTimeout(playRound, 900);
+        if (round < times && token === playToken) setTimeout(playRound, 850);
         return;
       }
       const item = lines[i++];
-      const u = makeUtterance(item.text, item.pitch || 1.0);
-      u.onend = () => setTimeout(nextLine, item.pause || 400);
-      window.speechSynthesis.speak(u);
+      const p = item.pitch || 1.0;
+      const vtag = item.voiceTag || (p > 1.05 ? 'f' : (p < 0.95 ? 'm' : 'n'));
+      const src = getAudioSrc(item.text, vtag);
+      playSingleClip(src, token, () => {
+        if (token === playToken) setTimeout(nextLine, item.pause || 380);
+      });
     }
     nextLine();
   }
@@ -1054,7 +1040,7 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopAudio();
 }
 
 function goHome() {
@@ -1309,8 +1295,8 @@ function renderQuestion() {
       </div>`;
     const spoken = q.speaker.replace(/^A:\s*/, '');
     audioRow.innerHTML = `
-      <button class="speak-btn" onclick="speakEn('${escapeQuote(spoken)}', 1)">🔊 音をきく</button>
-      <button class="speak-btn sub-btn" onclick="speakEn('${escapeQuote(spoken)}', 2)">🔁 2回きく</button>
+      <button class="speak-btn" onclick="speakEn('${escapeQuote(spoken)}', 1, 'f')">🔊 音をきく</button>
+      <button class="speak-btn sub-btn" onclick="speakEn('${escapeQuote(spoken)}', 2, 'f')">🔁 2回きく</button>
       <button class="speak-btn hint-btn" onclick="toggleHint()">💡 ヒント</button>`;
     let html = '<div class="choices">';
     q.choices.forEach((c, idx) => {
@@ -1406,7 +1392,12 @@ function escapeQuote(s) { return s.replace(/'/g, "\\'"); }
 function toggleHint() { playTone('tap'); document.getElementById('hintBox').classList.toggle('show'); }
 function speakAllListenChoices() {
   const q = currentQuestions[qIndex];
-  speakEn(q.choices.map((c, i) => `Number ${i + 1}. ${c.en}`).join(' ... '), 1);
+  const lines = [];
+  q.choices.forEach((c, i) => {
+    lines.push({ text: `Number ${i + 1}.`, voiceTag: 'n', pause: 250 });
+    lines.push({ text: c.en, voiceTag: 'n', pause: 550 });
+  });
+  speakSequence(lines, 1);
 }
 function playMockListening(times) { speakSequence(currentQuestions[qIndex].audioLines, times); }
 
