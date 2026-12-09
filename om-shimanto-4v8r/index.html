@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 制作中のたたき台のため検索避け。本公開時に削除 -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>大村和志（おおむらかずし）｜老いも若きも どちらも大切</title>
+<meta name="description" content="四万十町・大村和志（おおむらかずし）の公式サイト。有機農業と広告と防災を専門に十和村へ移住して27年。子育て応援も、高齢者支援も、どちらも大切。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大村和志（おおむらかずし）｜老いも若きも どちらも大切">
+<meta property="og:description" content="町政をチェックして、できることを促す！四万十町・大村和志の公式サイト。">
+<meta property="og:url" content="https://omura-shimanto.github.io/">
+<meta property="og:image" content="https://omura-shimanto.github.io/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --river-deep:#0f3a4a;
+    --river:#1b5f7a;
+    --river-tint:#eaf2f6;
+    --accent:#bf432c;
+    --accent-tint:#fbf0ed;
+    --green:#2d6a3e;
+    --green-tint:#eef5f0;
+    --gold:#9a6912;
+    --gold-tint:#faf4e8;
+    --ink:#1e2427;
+    --sub:#556168;
+    --paper:#f7f5f0;
+    --surface:#ffffff;
+    --line:#e3ddd1;
+    --shadow-sm:0 4px 16px rgba(15,58,74,.06);
+    --shadow-md:0 14px 36px rgba(15,58,74,.09);
+    --shadow-lg:0 24px 56px rgba(15,58,74,.14);
+    --radius-md:16px;
+    --radius-lg:24px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    margin:0;
+    font-family:"Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.9;
+    font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--river);transition:color .2s ease,opacity .2s ease}
+  a:focus-visible,button:focus-visible{
+    outline:2px solid var(--river);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  .mincho{font-family:"Shippori Mincho",serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* スクロール連動フェード */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.is-visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* ナビゲーション */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(247,245,240,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(227,221,209,.75);
+    transition:box-shadow .25s ease,background .25s ease;
+  }
+  header.nav.is-scrolled{
+    background:rgba(255,255,255,.94);
+    box-shadow:0 4px 20px rgba(15,58,74,.07);
+  }
+  header.nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+    gap:12px;
+  }
+  header.nav .logo{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:20px;
+    color:var(--river-deep);
+    text-decoration:none;
+    letter-spacing:.12em;
+    white-space:nowrap;
+  }
+  header.nav nav{
+    display:flex;
+    align-items:center;
+    gap:26px;
+  }
+  header.nav nav a{
+    position:relative;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink);
+    text-decoration:none;
+    padding:6px 0;
+    white-space:nowrap;
+  }
+  header.nav nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:2px;
+    background:var(--river);
+    transform:scaleX(0);
+    transform-origin:center;
+    transition:transform .25s ease;
+  }
+  header.nav nav a:hover,
+  header.nav nav a.is-active{color:var(--river-deep)}
+  header.nav nav a:hover::after,
+  header.nav nav a.is-active::after{transform:scaleX(1)}
+
+  @media (max-width:640px){
+    header.nav .wrap{height:58px;padding:0 16px}
+    header.nav .logo{font-size:17px;letter-spacing:.08em}
+    header.nav nav{gap:14px}
+    header.nav nav a{font-size:13px}
+  }
+
+  /* ヒーロー */
+  .hero{
+    position:relative;
+    background:linear-gradient(155deg,#d8e9f3 0%,#edf4f8 48%,#f7f5f0 100%);
+    overflow:hidden;
+    padding:44px 0 64px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.55),transparent 52%);
+    pointer-events:none;
+  }
+  .hero .inner{
+    position:relative;
+    z-index:1;
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    gap:48px;
+    align-items:center;
+    min-height:min(78vh,680px);
+  }
+  .hero .copy{padding:16px 0}
+  .hero h1{
+    margin:0;
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    color:var(--river-deep);
+    font-size:clamp(38px,5.4vw,68px);
+    line-height:1.34;
+    letter-spacing:.06em;
+    font-feature-settings:"palt" 1;
+  }
+  .hero h1 ruby rt{
+    font-size:.26em;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:var(--river);
+  }
+  .hero .name{
+    margin-top:34px;
+    padding-top:26px;
+    position:relative;
+  }
+  .hero .name::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:52px;
+    height:2px;
+    background:var(--river);
+  }
+  .hero .name .kana{
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:.52em;
+    color:var(--river);
+    margin-bottom:4px;
+  }
+  .hero .name .kanji{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(42px,5.8vw,74px);
+    line-height:1.12;
+    letter-spacing:.14em;
+    color:var(--ink);
+  }
+  .hero .lead{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin:26px 0 0;
+    padding:10px 18px;
+    background:rgba(255,255,255,.78);
+    border:1px solid rgba(27,95,122,.16);
+    border-left:3px solid var(--river);
+    border-radius:0 10px 10px 0;
+    font-size:clamp(15.5px,1.7vw,18.5px);
+    font-weight:700;
+    color:var(--river-deep);
+    letter-spacing:.06em;
+    box-shadow:var(--shadow-sm);
+  }
+  .hero .photo{
+    position:relative;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:var(--shadow-lg);
+    aspect-ratio:4/5;
+    max-height:640px;
+    width:100%;
+    background:#cfe3ee;
+  }
+  .hero .photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
+    pointer-events:none;
+  }
+  .hero .photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 18%;
+  }
+
+  @media (max-width:860px){
+    .hero{padding:0 0 48px}
+    .hero .inner{
+      grid-template-columns:1fr;
+      gap:0;
+      padding:0;
+      min-height:auto;
+    }
+    .hero .photo{
+      order:-1;
+      border-radius:0;
+      box-shadow:none;
+      aspect-ratio:auto;
+      height:58vh;
+      min-height:360px;
+      max-height:520px;
+    }
+    .hero .photo::after{
+      box-shadow:none;
+      background:linear-gradient(to top,var(--paper) 0%,rgba(247,245,240,.45) 16%,transparent 36%);
+    }
+    .hero .copy{
+      padding:20px 20px 0;
+      margin-top:-18px;
+    }
+    .hero .name{margin-top:24px;padding-top:20px}
+    .hero .lead{margin-top:20px}
+  }
+
+  /* 共通セクション */
+  section{padding:92px 0}
+  @media (max-width:720px){section{padding:64px 0}}
+  .sec-title{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    color:var(--river-deep);
+    font-size:clamp(26px,3.4vw,38px);
+    line-height:1.45;
+    letter-spacing:.04em;
+    font-feature-settings:"palt" 1;
+    margin:0 0 36px;
+  }
+  .sec-title::after{
+    content:"";
+    display:block;
+    width:44px;
+    height:2px;
+    background:var(--river);
+    margin-top:16px;
+    opacity:.75;
+  }
+
+  /* メッセージ（想い） */
+  .message{background:var(--paper)}
+  .message .grid{
+    display:grid;
+    grid-template-columns:1.12fr .88fr;
+    gap:56px;
+    align-items:center;
+  }
+  .message .poem{
+    position:relative;
+    padding-left:28px;
+    border-left:2px solid rgba(27,95,122,.28);
+    font-family:"Shippori Mincho",serif;
+    font-weight:600;
+    font-size:clamp(16.5px,1.85vw,19.5px);
+    line-height:2.25;
+    letter-spacing:.04em;
+    color:var(--ink);
+  }
+  .message .poem strong{
+    display:block;
+    font-size:clamp(21px,2.5vw,27px);
+    font-weight:800;
+    line-height:1.75;
+    color:var(--river-deep);
+    margin-bottom:20px;
+    font-feature-settings:"palt" 1;
+  }
+  .message figure{
+    margin:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:24px;
+    box-shadow:var(--shadow-md);
+  }
+  .message figure img{border-radius:12px}
+  @media (max-width:860px){
+    .message .grid{grid-template-columns:1fr;gap:32px}
+    .message .poem{padding-left:18px}
+    .message figure{padding:16px}
+  }
+
+  /* 議員の仕事 */
+  .mission{
+    position:relative;
+    background:linear-gradient(155deg,#0d3544 0%,#154c62 60%,#1a5972 100%);
+    color:#fff;
+    overflow:hidden;
+  }
+  .mission::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.09),transparent 48%);
+    pointer-events:none;
+  }
+  .mission .wrap{position:relative;z-index:1}
+  .mission .sec-title{color:#fff;margin-bottom:36px}
+  .mission .sec-title::after{background:rgba(255,255,255,.5)}
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .steps li{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    min-height:76px;
+    padding:18px 20px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.24);
+    border-radius:var(--radius-md);
+    color:#fff;
+    font-weight:700;
+    font-size:16.5px;
+    letter-spacing:.04em;
+    backdrop-filter:blur(4px);
+  }
+  .steps li:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    right:-16px;
+    top:50%;
+    width:9px;
+    height:9px;
+    border-top:2px solid rgba(255,255,255,.65);
+    border-right:2px solid rgba(255,255,255,.65);
+    transform:translateY(-50%) rotate(45deg);
+  }
+  .steps li.em{
+    background:var(--accent);
+    border-color:rgba(255,255,255,.22);
+    box-shadow:0 12px 28px rgba(191,67,44,.32);
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:18px;
+  }
+  @media (max-width:860px){
+    .steps{grid-template-columns:1fr;gap:18px;max-width:440px}
+    .steps li{min-height:60px;padding:15px 20px}
+    .steps li:not(:last-child)::after{
+      right:auto;
+      left:50%;
+      top:auto;
+      bottom:-14px;
+      transform:translateX(-50%) rotate(135deg);
+    }
+  }
+
+  /* 取り組み（政策） */
+  #policy{background:var(--paper)}
+  .policies{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:26px;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:34px 30px 32px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    flex-direction:column;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:4px;
+    background:var(--river);
+  }
+  .card:nth-child(1)::before{background:var(--gold)}
+  .card:nth-child(2)::before{background:var(--accent)}
+  .card:nth-child(3)::before{background:var(--river)}
+  .card:nth-child(4)::before{background:var(--green)}
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+  }
+
+  .card .tag{
+    align-self:flex-start;
+    display:inline-block;
+    background:var(--river-tint);
+    color:var(--river-deep);
+    font-size:12.5px;
+    font-weight:700;
+    padding:4px 14px;
+    border-radius:999px;
+    letter-spacing:.14em;
+  }
+  .card:nth-child(1) .tag{background:var(--gold-tint);color:var(--gold)}
+  .card:nth-child(2) .tag{background:var(--accent-tint);color:var(--accent)}
+  .card:nth-child(3) .tag{background:var(--river-tint);color:var(--river-deep)}
+  .card:nth-child(4) .tag{background:var(--green-tint);color:var(--green)}
+
+  .card h3{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(20px,2.1vw,23px);
+    line-height:1.48;
+    color:var(--ink);
+    margin:14px 0 6px;
+    font-feature-settings:"palt" 1;
+  }
+  .card .sub{
+    color:var(--sub);
+    font-size:14.5px;
+    margin:0 0 18px;
+    min-height:1.6em;
+  }
+  .card .key{
+    font-weight:700;
+    font-size:16.5px;
+    line-height:1.65;
+    background:#f8f6f1;
+    border-left:3px solid var(--river);
+    border-radius:0 10px 10px 0;
+    padding:12px 16px;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  .card:nth-child(1) .key{border-left-color:var(--gold)}
+  .card:nth-child(2) .key{border-left-color:var(--accent)}
+  .card:nth-child(3) .key{border-left-color:var(--river)}
+  .card:nth-child(4) .key{border-left-color:var(--green)}
+
+  .card p:last-child{
+    margin:0;
+    font-size:15.5px;
+    line-height:1.95;
+    color:#2e363a;
+  }
+  .card b{
+    color:var(--river-deep);
+    font-weight:700;
+  }
+  .c-gold{color:var(--gold)}
+  .c-green{color:var(--green)}
+  .c-red{color:var(--accent)}
+  .c-blue{color:var(--river)}
+
+  @media (max-width:860px){
+    .policies{grid-template-columns:1fr;gap:20px}
+    .card{padding:28px 22px 26px}
+    .card .sub:empty{display:none}
+  }
+
+  /* 政策まとめコールアウト */
+  .bubble{
+    margin:48px auto 0;
+    max-width:680px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:30px 28px;
+    text-align:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .bubble .q{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    color:var(--ink);
+    font-size:clamp(19px,2.3vw,23px);
+    line-height:1.65;
+    letter-spacing:.05em;
+  }
+  .bubble .b{
+    display:inline-block;
+    margin-top:16px;
+    background:var(--accent);
+    color:#fff;
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(19px,2.4vw,24px);
+    letter-spacing:.08em;
+    padding:14px 36px;
+    border-radius:999px;
+    box-shadow:0 10px 24px rgba(191,67,44,.22);
+  }
+  @media (max-width:640px){
+    .bubble{padding:24px 18px}
+    .bubble .b{padding:12px 24px}
+  }
+
+  /* プロフィール */
+  .profile{
+    background:var(--surface);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .profile .intro-box{
+    display:grid;
+    grid-template-columns:1.35fr .65fr;
+    gap:32px;
+    align-items:start;
+    margin-bottom:48px;
+  }
+  .profile .intro{
+    margin:0;
+    font-size:clamp(16.5px,1.9vw,19.5px);
+    font-weight:700;
+    line-height:2.05;
+    color:var(--ink);
+  }
+  .profile .intro .hl{
+    color:var(--accent);
+    background:linear-gradient(transparent 72%,rgba(191,67,44,.14) 72%);
+    padding:0 2px;
+  }
+  .profile .intro .hl2{
+    color:var(--gold);
+    background:linear-gradient(transparent 72%,rgba(154,105,18,.16) 72%);
+    padding:0 2px;
+  }
+  .profile .note{
+    margin:0;
+    padding:20px 22px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:0 var(--radius-md) var(--radius-md) 0;
+    font-family:"Shippori Mincho",serif;
+    font-weight:700;
+    color:var(--accent);
+    font-size:15.5px;
+    line-height:1.85;
+  }
+  @media (max-width:860px){
+    .profile .intro-box{grid-template-columns:1fr;gap:20px;margin-bottom:36px}
+  }
+
+  .timeline{
+    margin:0;
+    padding:4px 0 4px 0;
+    list-style:none;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px;
+    top:16px;
+    bottom:16px;
+    width:2px;
+    background:linear-gradient(to bottom,var(--river),rgba(27,95,122,.22));
+  }
+  .timeline li{
+    display:grid;
+    grid-template-columns:86px 1fr;
+    gap:16px;
+    padding:14px 16px 14px 32px;
+    position:relative;
+    font-size:15.5px;
+    line-height:1.8;
+    border-bottom:1px solid rgba(227,221,209,.6);
+    border-radius:10px;
+    transition:background .2s ease;
+  }
+  .timeline li:last-child{border-bottom:none}
+  .timeline li:hover{background:rgba(247,245,240,.7)}
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:4px;
+    top:22px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--surface);
+    border:2.5px solid var(--river);
+    box-shadow:0 0 0 3px var(--surface);
+  }
+  .timeline .y{
+    font-weight:700;
+    color:var(--river-deep);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.03em;
+  }
+  .timeline .hot{
+    color:var(--accent);
+    font-weight:700;
+  }
+  .timeline .now{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:700;
+    background:var(--river-deep);
+    color:#fff;
+    border-radius:999px;
+    padding:1px 9px;
+    margin-left:6px;
+    vertical-align:1px;
+    letter-spacing:.06em;
+  }
+  @media (max-width:560px){
+    .timeline li{
+      grid-template-columns:1fr;
+      gap:4px;
+      padding:14px 8px 14px 28px;
+    }
+    .timeline li::before{top:20px}
+  }
+
+  /* 連絡先 */
+  .contact{
+    position:relative;
+    background:linear-gradient(160deg,#0f3a4a 0%,#164d63 100%);
+    color:#fff;
+    text-align:center;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 20% 80%,rgba(255,255,255,.07),transparent 50%);
+    pointer-events:none;
+  }
+  .contact .wrap{position:relative;z-index:1}
+  .contact .sec-title{color:#fff;margin-bottom:20px}
+  .contact .sec-title::after{margin:16px auto 0;background:rgba(255,255,255,.5)}
+  .contact .catch{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(20px,2.8vw,28px);
+    line-height:1.6;
+    letter-spacing:.04em;
+    margin:0 0 36px;
+    color:rgba(255,255,255,.96);
+  }
+  .contact .box{
+    margin:0 auto;
+    max-width:580px;
+    width:100%;
+    text-align:left;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.24);
+    border-radius:var(--radius-lg);
+    padding:28px 34px;
+    backdrop-filter:blur(8px);
+    display:grid;
+    grid-template-columns:72px 1fr;
+    row-gap:14px;
+    column-gap:16px;
+    align-items:baseline;
+  }
+  .contact .box dt{
+    font-size:13px;
+    font-weight:500;
+    color:rgba(255,255,255,.72);
+    letter-spacing:.1em;
+    margin:0;
+  }
+  .contact .box dd{
+    margin:0;
+    font-size:17.5px;
+    font-weight:700;
+    line-height:1.6;
+    word-break:break-word;
+  }
+  .contact a{color:#fff;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
+  .contact a:hover{text-decoration-color:#fff}
+
+  @media (max-width:560px){
+    .contact .box{
+      grid-template-columns:1fr;
+      row-gap:4px;
+      padding:22px 20px;
+    }
+    .contact .box dd{margin-bottom:12px;font-size:16.5px}
+    .contact .box dd:last-child{margin-bottom:0}
+  }
+
+  .btns{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:32px;
+  }
+  .btns a,.btns button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background:#fff;
+    color:var(--river-deep);
+    text-decoration:none;
+    font:inherit;
+    font-size:15.5px;
+    font-weight:700;
+    padding:13px 26px;
+    border-radius:999px;
+    border:2px solid #fff;
+    cursor:pointer;
+    transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+    box-shadow:0 6px 18px rgba(0,0,0,.14);
+  }
+  .btns a:hover,.btns button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(0,0,0,.2);
+  }
+  .btns button{
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    border-color:rgba(255,255,255,.75);
+    box-shadow:none;
+  }
+  .btns button:hover{
+    background:rgba(255,255,255,.18);
+    border-color:#fff;
+  }
+  .btns svg{width:17px;height:17px;flex-shrink:0}
+  .copy-note{
+    min-height:1.7em;
+    margin:16px 0 0;
+    font-size:14px;
+    color:rgba(255,255,255,.92);
+  }
+
+  footer{
+    text-align:center;
+    font-size:13px;
+    color:var(--sub);
+    padding:32px 20px;
+    background:var(--paper);
+    letter-spacing:.08em;
+  }
+
+  /* トップへ戻る（アイコンのみ） */
+  .to-top{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:40;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:rgba(255,255,255,.94);
+    border:1px solid var(--line);
+    color:var(--river-deep);
+    display:grid;
+    place-items:center;
+    box-shadow:var(--shadow-md);
+    text-decoration:none;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(10px);
+    transition:opacity .25s ease,transform .25s ease,background .2s ease;
+  }
+  .to-top.is-show{
+    opacity:1;
+    pointer-events:auto;
+    transform:none;
+  }
+  .to-top:hover{background:#fff}
+  .to-top svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<header class="nav" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top">大村和志</a>
+    <nav aria-label="ページ内ナビゲーション">
+      <a href="#message">想い</a>
+      <a href="#policy">取り組み</a>
+      <a href="#profile">プロフィール</a>
+      <a href="#contact">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="inner">
+      <div class="copy">
+        <h1><ruby>老<rt>お</rt></ruby>いも<ruby>若<rt>わか</rt></ruby>きも<br>どちらも大切</h1>
+        <div class="name">
+          <div class="kana">おおむらかずし</div>
+          <div class="kanji">大村和志</div>
+        </div>
+        <p class="lead">皆さまの力を貸してください</p>
+      </div>
+      <div class="photo">
+        <img src="images/omura.jpg" alt="四万十川を背に立つ大村和志" width="1200" height="1695">
+      </div>
+    </div>
+  </div>
+
+  <!-- メッセージ -->
+  <section class="message" id="message">
+    <div class="wrap grid reveal">
+      <div class="poem">
+        <strong>子育て応援も、もちろんたいせつ。<br>高齢者支援も、もちろんたいせつ。</strong>
+        だって、おばあちゃんも、おじいちゃんも、<br>
+        おかあさんも、おとうさんも、おねえさんも、<br>
+        おにいさんも、いもうとも、おとうとも、<br>
+        あのひとも、このひとも、そして、わたしも、<br>
+        みんなみんな、この町で暮らしているのだから。
+      </div>
+      <figure>
+        <img src="images/family.jpg" alt="おじいちゃん、おばあちゃん、お父さん、お母さん、子どもたちと犬と猫のイラスト" width="900" height="636">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 議員の仕事 -->
+  <section class="mission">
+    <div class="wrap reveal">
+      <h2 class="sec-title">町政をチェックして、<br>できることを促す！</h2>
+      <ul class="steps">
+        <li>改善点を見つけ</li>
+        <li>改善策を提示し</li>
+        <li>改善実行を促す</li>
+        <li class="em">これが議員の仕事</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 取り組み -->
+  <section id="policy">
+    <div class="wrap">
+      <h2 class="sec-title reveal">取り組みたいこと</h2>
+      <div class="policies">
+
+        <article class="card reveal">
+          <span class="tag">教育</span>
+          <h3>子どもも大人も可能性が広がる教育環境づくり</h3>
+          <p class="sub">〜ここで暮らしたい！産み育てたい！と思えるために〜</p>
+          <p class="key"><span class="c-gold">幼児教育</span>にも<span class="c-green">学校教育</span>にも<span class="c-green">社会教育</span>にも<span class="c-red">「学び合い」</span>を！！</p>
+          <p>当町の学校教育と社会教育の、改善策を提案し、実施を<b>促す</b>。<br>
+          子どもたちの可能性が広がる教育環境作りを<b>促す</b>。<br>
+          大人も同じ。大人も学び合い、レベルアップできる環境作りを<b>促す</b>。</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">暮らし</span>
+          <h3>ここで生きていける環境づくり</h3>
+          <p class="sub">&nbsp;</p>
+          <p class="key"><span class="c-red">高齢者・障がい者等</span>生活支援！</p>
+          <p>行きたい時に、行きたいところに行くことができない。<br>
+          当事者でないとわからないことがありますね。<br>
+          当事者の声に耳を澄まし、もっと<b>考える</b>。<br>
+          「できることはやってみる！」を<b>促す</b>。</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">産業</span>
+          <h3>この町の生き残り戦略①</h3>
+          <p class="sub">〜知識と経験に基づいたアイデアを〜</p>
+          <p class="key">まずは<span class="c-red">産業支援</span>による<span class="c-blue">収入確保</span>！</p>
+          <p>変わっていく社会情勢を見据え、<br>
+          この町の<b>本当の強みを再認識</b>すること。<br>
+          民間のチャレンジに、行政が積極的に関わるように<b>促す</b>。<br>
+          大消費地との経済的絆を構築するように<b>促す</b>。</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">四万十川</span>
+          <h3>この町の生き残り戦略②</h3>
+          <p class="sub">〜四万十川なくして四万十町なし〜</p>
+          <p class="key">産業も観光も<span class="c-green">四万十川の再生</span>次第！</p>
+          <p><b>なぜ</b>四万十町のモノを買ってくれるのか？<b>なぜ</b>観光に来てくれるのか？<br>
+          四万十町は、四万十川は、その期待に応えられているか？<br>
+          まだまだある「もっとやれること」の行動を<b>促す</b>。</p>
+        </article>
+
+      </div>
+
+      <div class="bubble reveal">
+        <div class="q">まだまだある！<br>課題は山積み！</div>
+        <div class="b">どれもこれも待ったなし！</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <section class="profile" id="profile">
+    <div class="wrap">
+      <h2 class="sec-title reveal">大村和志って、こんな人</h2>
+      <div class="intro-box reveal">
+        <p class="intro">
+          <span class="hl">有機農業</span>と<span class="hl">広告</span>と<span class="hl">防災</span>を専門に十和村に移住して27年。<br>
+          この地で仕事して、子どもを産み育て、合併を経験し、<br>
+          町を学び、この町の人に学び、人を学び、<span class="hl2">教育行政を学び</span>、<br>
+          この町で生かしてもらってきた、町の外も中も知る人。
+        </p>
+        <p class="note">四万十町通信裏表紙の地域紹介や休廃校を書き続けている人<br>と言ったほうがわかりやすいかな？</p>
+      </div>
+
+      <ol class="timeline reveal">
+        <li><span class="y">1964年</span><span>大阪市生まれ</span></li>
+        <li><span class="y">1983年</span><span>兵庫県立舞子高校普通科卒業</span></li>
+        <li><span class="y">1985年</span><span>京都嵯峨美術短期大学卒業　広告代理店へ<br>（株）ワールドクリエイティブセンター〜（株）アネックス移籍</span></li>
+        <li><span class="y">1991年</span><span><span class="hot">有機農業運動へ</span>〜藤本敏夫（加藤登紀子氏の夫で2002年死去）に師事</span></li>
+        <li><span class="y">1992年</span><span>有機農産物の生産宅配業<br>灰谷健次郎氏設立の「太陽の子保育園」と「食と幼児教育」の研究推進</span></li>
+        <li><span class="y">1995年</span><span><span class="hot">阪神淡路大震災。神戸市垂水区の自宅で被災。1月19日〜約半年間、長田区で救援活動</span><br>長田区役所の救援ボランティアを経て、救援グループを組織→行政の手の届かない被災者の救援<br>7月救援活動を終了→<span class="hot">復興政策提言組織「復興塾」→全国各地で「震災の語り部」として講演活動</span></span></li>
+        <li><span class="y">1997年</span><span>関西全域有機農業者「自給をすすめる百姓たち」共同代表</span></li>
+        <li><span class="y">2000年</span><span><span class="hot">十和村に移住。</span>有機農業生産グループ「四万十兄弟舎」の結成に参加<br><span class="hot">東海地方のオーガニックストアのコンサルティングと販売プランニング</span><span class="now">現職</span></span></li>
+        <li><span class="y">2002年</span><span><span class="hot">有機農業推進法（有機JAS法）促進全国集会「農を変えたい！」政策提言者</span><br>四万十有機農業者ネットワークを旗揚げ→全国の有機農産物流通組織へ<br>オオムラデザイン企画室：十和村役場及び関連団体等のSP媒体企画制作<br>四万十町役場及び関連団体等のプランニング及びSP媒体企画制作</span></li>
+        <li><span class="y">2007年</span><span>昭和小学校放課後こども教室「こどもの家」創設、代表、コーディネーター</span></li>
+        <li><span class="y">2014年</span><span>四万十町教育委員<br><span class="hot">国立政策研究大学院大学・教育政策プロフェッショナル講座全課程修了</span></span></li>
+        <li><span class="y">2017年</span><span>高知県内を中心に防災講演</span></li>
+        <li><span class="y">2018年</span><span><span class="hot">高知市立潮江中学校コミュニティースクール学校運営協議会委員</span><span class="now">現職</span></span></li>
+        <li><span class="y">2021年</span><span><span class="hot">地域プロモーションアワードパンフレット大賞〈シマントチョウ シアワセブック〉</span></span></li>
+        <li><span class="y">2025年</span><span>くぼかわまち歩き／沈下橋ちょい旅〜ガイド</span></li>
+        <li><span class="y">2026年</span><span><span class="hot">NPO法人全国有機農業推進協議会 理事</span><span class="now">現職</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 連絡先 -->
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <h2 class="sec-title">連絡先</h2>
+      <p class="catch">〜単純ではなくシンプル！基本は豊富な知識と経験！</p>
+      <dl class="box">
+        <dt>名前</dt><dd>大村和志（おおむらかずし）</dd>
+        <dt>住所</dt><dd>〒786-0532 高知県高岡郡四万十町大井川 1235</dd>
+        <dt>電話</dt><dd><a href="tel:090-7785-4681">090-7785-4681</a></dd>
+        <dt>メール</dt><dd><a href="mailto:omr@shimanto.tv">omr@shimanto.tv</a></dd>
+      </dl>
+      <div class="btns">
+        <a href="tel:090-7785-4681">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          電話する
+        </a>
+        <a href="mailto:omr@shimanto.tv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          メールを送る
+        </a>
+        <button type="button" id="copy-mail" data-mail="omr@shimanto.tv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>メールアドレスをコピー</span>
+        </button>
+      </div>
+      <p class="copy-note" id="copy-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 大村和志</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="ページ上部へ戻る">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+</a>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copy-mail');
+    var btnLabel = btn.querySelector('span');
+    var note = document.getElementById('copy-note');
+    var label = btnLabel.textContent;
+    function done(ok){
+      note.textContent = ok
+        ? 'コピーしました。Gmailなどの宛先に貼り付けてください。'
+        : 'コピーできませんでした。上のアドレスを長押し（または選択）してコピーしてください。';
+      if (ok) {
+        btnLabel.textContent = 'コピーしました ✓';
+        setTimeout(function(){ btnLabel.textContent = label; }, 2500);
+      }
+    }
+    function fallback(text){
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(t); return ok;
+    }
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-mail');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallback(text)); });
+      } else {
+        done(fallback(text));
+      }
+    });
+
+    /* ヘッダー影 & トップへ戻るボタン */
+    var header = document.getElementById('site-header');
+    var toTop = document.getElementById('to-top');
+    function onScroll(){
+      var y = window.scrollY || window.pageYOffset;
+      header.classList.toggle('is-scrolled', y > 24);
+      toTop.classList.toggle('is-show', y > 480);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* スクロール連動フェード */
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el){ io.observe(el); });
+    } else {
+      reveals.forEach(function(el){ el.classList.add('is-visible'); });
+    }
+
+    /* 現在地ナビハイライト */
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('header.nav nav a'));
+    var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+      var navIo = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            var id = '#' + entry.target.id;
+            navLinks.forEach(function(a){
+              a.classList.toggle('is-active', a.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach(function(sec){ navIo.observe(sec); });
+    }
+  })();
+</script>
+
+</body>
+</html>
