@@ -9,7 +9,7 @@
 <meta name="description" content="四万十町・大村和志（おおむらかずし）の公式サイト。有機農業と広告と防災を専門に十和村へ移住して27年。子育て応援も、高齢者支援も、どちらも大切。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="大村和志（おおむらかずし）｜老いも若きも どちらも大切">
-<meta property="og:description" content="町政をチェックして、できることを促す！四万十町・大村和志の公式サイト。">
+<meta property="og:description" content="政策をチェックして、できることを促す！四万十町・大村和志の公式サイト。">
 <meta property="og:url" content="https://omura-shimanto.github.io/">
 <meta property="og:image" content="https://omura-shimanto.github.io/images/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@
     --line:#e3ddd1;
     --shadow-sm:0 4px 16px rgba(15,58,74,.06);
     --shadow-md:0 14px 36px rgba(15,58,74,.09);
-    --shadow-lg:0 24px 56px rgba(15,58,74,.14);
+    --shadow-lg:0 24px 56px rgba(15,58,74,.18);
     --radius-md:16px;
     --radius-lg:24px;
   }
@@ -78,21 +78,21 @@
     position:sticky;
     top:0;
     z-index:50;
-    background:rgba(247,245,240,.86);
+    background:rgba(247,245,240,.88);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(227,221,209,.75);
     transition:box-shadow .25s ease,background .25s ease;
   }
   header.nav.is-scrolled{
-    background:rgba(255,255,255,.94);
-    box-shadow:0 4px 20px rgba(15,58,74,.07);
+    background:rgba(255,255,255,.95);
+    box-shadow:0 4px 20px rgba(15,58,74,.08);
   }
   header.nav .wrap{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    height:64px;
+    height:62px;
     gap:12px;
   }
   header.nav .logo{
@@ -136,152 +136,148 @@
   header.nav nav a.is-active::after{transform:scaleX(1)}
 
   @media (max-width:640px){
-    header.nav .wrap{height:58px;padding:0 16px}
+    header.nav .wrap{height:56px;padding:0 16px}
     header.nav .logo{font-size:17px;letter-spacing:.08em}
     header.nav nav{gap:14px}
     header.nav nav a{font-size:13px}
   }
 
-  /* ヒーロー */
+  /* ヒーロー（PDF表紙風：全面写真＋白文字重ね） */
   .hero{
     position:relative;
-    background:linear-gradient(155deg,#d8e9f3 0%,#edf4f8 48%,#f7f5f0 100%);
     overflow:hidden;
-    padding:44px 0 64px;
+    background:#78add8;
+    min-height:min(88vh,820px);
+    display:flex;
+    align-items:stretch;
+    justify-content:center;
   }
-  .hero::before{
+  /* PC横長画面で左右の余白を自然になじませるぼかし背景 */
+  .hero-ambient{
+    position:absolute;
+    inset:-30px;
+    background:url("images/omura.jpg") center 24%/cover no-repeat;
+    filter:blur(26px) saturate(1.06) brightness(.96);
+    transform:scale(1.08);
+    z-index:0;
+  }
+  .hero-ambient::after{
     content:"";
     position:absolute;
     inset:0;
-    background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.55),transparent 52%);
-    pointer-events:none;
+    background:linear-gradient(180deg,rgba(25,74,108,.18) 0%,rgba(15,44,58,.36) 100%);
   }
-  .hero .inner{
+
+  /* 中央の全面ポスター面（スマホでは画面幅100%、PCでは縦構図を活かす幅広ポスター） */
+  .hero-poster{
     position:relative;
     z-index:1;
-    max-width:1160px;
-    margin:0 auto;
-    padding:0 24px;
-    display:grid;
-    grid-template-columns:1.08fr .92fr;
-    gap:48px;
-    align-items:center;
-    min-height:min(78vh,680px);
-  }
-  .hero .copy{padding:16px 0}
-  .hero h1{
-    margin:0;
-    font-family:"Shippori Mincho",serif;
-    font-weight:800;
-    color:var(--river-deep);
-    font-size:clamp(38px,5.4vw,68px);
-    line-height:1.34;
-    letter-spacing:.06em;
-    font-feature-settings:"palt" 1;
-  }
-  .hero h1 ruby rt{
-    font-size:.26em;
-    font-weight:600;
-    letter-spacing:.04em;
-    color:var(--river);
-  }
-  .hero .name{
-    margin-top:34px;
-    padding-top:26px;
-    position:relative;
-  }
-  .hero .name::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:0;
-    width:52px;
-    height:2px;
-    background:var(--river);
-  }
-  .hero .name .kana{
-    font-size:14px;
-    font-weight:500;
-    letter-spacing:.52em;
-    color:var(--river);
-    margin-bottom:4px;
-  }
-  .hero .name .kanji{
-    font-family:"Shippori Mincho",serif;
-    font-weight:800;
-    font-size:clamp(42px,5.8vw,74px);
-    line-height:1.12;
-    letter-spacing:.14em;
-    color:var(--ink);
-  }
-  .hero .lead{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    margin:26px 0 0;
-    padding:10px 18px;
-    background:rgba(255,255,255,.78);
-    border:1px solid rgba(27,95,122,.16);
-    border-left:3px solid var(--river);
-    border-radius:0 10px 10px 0;
-    font-size:clamp(15.5px,1.7vw,18.5px);
-    font-weight:700;
-    color:var(--river-deep);
-    letter-spacing:.06em;
-    box-shadow:var(--shadow-sm);
-  }
-  .hero .photo{
-    position:relative;
-    border-radius:var(--radius-lg);
+    width:min(100%, 720px);
+    min-height:min(88vh,820px);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
     overflow:hidden;
-    box-shadow:var(--shadow-lg);
-    aspect-ratio:4/5;
-    max-height:640px;
-    width:100%;
-    background:#cfe3ee;
+    box-shadow:0 0 80px rgba(10,36,52,.35);
   }
-  .hero .photo::after{
-    content:"";
+  .hero-poster .hero-img{
     position:absolute;
     inset:0;
-    border-radius:inherit;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
-    pointer-events:none;
-  }
-  .hero .photo img{
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:50% 18%;
+    object-position:50% 22%;
+    z-index:0;
+  }
+  /* 上部（空の白文字読みやすさ）と下部（名前の視認性）の繊細なグラデーション */
+  .hero-poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:
+      linear-gradient(to bottom,rgba(20,66,102,.34) 0%,rgba(20,66,102,.10) 24%,transparent 42%),
+      linear-gradient(to top,rgba(12,32,42,.74) 0%,rgba(12,32,42,.42) 24%,rgba(12,32,42,.08) 44%,transparent 58%);
+    pointer-events:none;
   }
 
-  @media (max-width:860px){
-    .hero{padding:0 0 48px}
-    .hero .inner{
-      grid-template-columns:1fr;
-      gap:0;
-      padding:0;
-      min-height:auto;
-    }
-    .hero .photo{
-      order:-1;
-      border-radius:0;
+  .hero-top,
+  .hero-bottom{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    color:#fff;
+    padding-left:20px;
+    padding-right:20px;
+  }
+  .hero-top{
+    padding-top:clamp(28px,5vh,52px);
+  }
+  .hero-top h1{
+    margin:0;
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    color:#fff;
+    font-size:clamp(42px,6.8vw,78px);
+    line-height:1.28;
+    letter-spacing:.12em;
+    font-feature-settings:"palt" 1;
+    text-shadow:0 3px 22px rgba(15,54,82,.42),0 1px 4px rgba(15,54,82,.35);
+  }
+  .hero-top h1 ruby{ruby-position:over}
+  .hero-top h1 ruby.under{ruby-position:under}
+  .hero-top h1 ruby rt{
+    font-size:.24em;
+    font-weight:600;
+    letter-spacing:.25em;
+    color:rgba(255,255,255,.95);
+    text-shadow:0 1px 8px rgba(15,54,82,.5);
+  }
+
+  .hero-bottom{
+    padding-bottom:clamp(28px,4.8vh,48px);
+    margin-top:auto;
+  }
+  .hero-bottom .kana{
+    font-family:"Shippori Mincho",serif;
+    font-size:clamp(14px,1.8vw,19px);
+    font-weight:600;
+    letter-spacing:.82em;
+    padding-left:.82em;
+    color:rgba(255,255,255,.95);
+    text-shadow:0 2px 12px rgba(0,0,0,.55);
+    margin-bottom:2px;
+  }
+  .hero-bottom .kanji{
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(54px,8.6vw,96px);
+    line-height:1.08;
+    letter-spacing:.14em;
+    padding-left:.14em;
+    color:#fff;
+    text-shadow:0 4px 26px rgba(0,0,0,.48),0 1px 4px rgba(0,0,0,.4);
+  }
+  .hero-bottom .lead{
+    margin:14px 0 0;
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(18px,2.5vw,27px);
+    letter-spacing:.1em;
+    color:#fff;
+    text-shadow:0 2px 16px rgba(0,0,0,.6);
+  }
+
+  @media (max-width:740px){
+    .hero{min-height:min(86svh,700px)}
+    .hero-poster{
+      width:100%;
+      min-height:min(86svh,700px);
       box-shadow:none;
-      aspect-ratio:auto;
-      height:58vh;
-      min-height:360px;
-      max-height:520px;
     }
-    .hero .photo::after{
-      box-shadow:none;
-      background:linear-gradient(to top,var(--paper) 0%,rgba(247,245,240,.45) 16%,transparent 36%);
-    }
-    .hero .copy{
-      padding:20px 20px 0;
-      margin-top:-18px;
-    }
-    .hero .name{margin-top:24px;padding-top:20px}
-    .hero .lead{margin-top:20px}
+    .hero-top{padding-top:26px}
+    .hero-bottom{padding-bottom:26px}
+    .hero-bottom .kana{letter-spacing:.58em;padding-left:.58em}
   }
 
   /* 共通セクション */
@@ -350,7 +346,7 @@
     .message figure{padding:16px}
   }
 
-  /* 議員の仕事 */
+  /* 議会の仕事 */
   .mission{
     position:relative;
     background:linear-gradient(155deg,#0d3544 0%,#154c62 60%,#1a5972 100%);
@@ -525,7 +521,6 @@
   @media (max-width:860px){
     .policies{grid-template-columns:1fr;gap:20px}
     .card{padding:28px 22px 26px}
-    .card .sub:empty{display:none}
   }
 
   /* 政策まとめコールアウト */
@@ -571,12 +566,31 @@
     border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
   }
+  .profile-head{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:32px;
+  }
+  .profile-head .avatar{
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:50% 20%;
+    border:3px solid var(--paper);
+    box-shadow:var(--shadow-sm);
+    flex-shrink:0;
+  }
+  .profile-head .sec-title{margin:0}
+  .profile-head .sec-title::after{margin-top:10px}
+
   .profile .intro-box{
     display:grid;
-    grid-template-columns:1.35fr .65fr;
+    grid-template-columns:1.2fr .8fr;
     gap:32px;
     align-items:start;
-    margin-bottom:48px;
+    margin-bottom:32px;
   }
   .profile .intro{
     margin:0;
@@ -595,26 +609,57 @@
     background:linear-gradient(transparent 72%,rgba(154,105,18,.16) 72%);
     padding:0 2px;
   }
-  .profile .note{
-    margin:0;
-    padding:20px 22px;
+  .profile .note-card{
     background:var(--paper);
     border:1px solid var(--line);
     border-left:3px solid var(--accent);
     border-radius:0 var(--radius-md) var(--radius-md) 0;
+    padding:18px 20px;
+  }
+  .profile .note{
+    margin:0 0 14px;
     font-family:"Shippori Mincho",serif;
     font-weight:700;
     color:var(--accent);
     font-size:15.5px;
-    line-height:1.85;
+    line-height:1.8;
   }
-  @media (max-width:860px){
-    .profile .intro-box{grid-template-columns:1fr;gap:20px;margin-bottom:36px}
+  /* 四万十町通信 4紙面ギャラリー */
+  .tsushin-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+  }
+  .thumb-btn{
+    appearance:none;
+    border:1px solid var(--line);
+    background:#fff;
+    padding:3px;
+    border-radius:8px;
+    cursor:zoom-in;
+    box-shadow:0 3px 10px rgba(15,58,74,.08);
+    transition:transform .2s ease,box-shadow .2s ease;
+    overflow:hidden;
+  }
+  .thumb-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(15,58,74,.16);
+  }
+  .thumb-btn img{
+    width:100%;
+    height:auto;
+    border-radius:5px;
   }
 
+  @media (max-width:860px){
+    .profile .intro-box{grid-template-columns:1fr;gap:20px;margin-bottom:32px}
+    .profile-head .avatar{width:60px;height:60px}
+  }
+
+  /* 年表 */
   .timeline{
     margin:0;
-    padding:4px 0 4px 0;
+    padding:4px 0;
     list-style:none;
     position:relative;
   }
@@ -675,6 +720,15 @@
     vertical-align:1px;
     letter-spacing:.06em;
   }
+  .timeline-media{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:12px;
+  }
+  .timeline-media .thumb-btn{
+    width:124px;
+  }
   @media (max-width:560px){
     .timeline li{
       grid-template-columns:1fr;
@@ -682,6 +736,23 @@
       padding:14px 8px 14px 28px;
     }
     .timeline li::before{top:20px}
+    .timeline-media .thumb-btn{width:104px}
+  }
+
+  /* 2027年 挑戦宣言 */
+  .challenge{
+    margin:40px 0 0;
+    padding:26px 24px;
+    background:linear-gradient(135deg,var(--river-tint) 0%,#f7f5f0 100%);
+    border:1px solid rgba(27,95,122,.22);
+    border-radius:var(--radius-lg);
+    text-align:center;
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(20px,2.8vw,30px);
+    color:var(--river-deep);
+    letter-spacing:.06em;
+    line-height:1.5;
   }
 
   /* 連絡先 */
@@ -838,6 +909,57 @@
   }
   .to-top:hover{background:#fff}
   .to-top svg{width:18px;height:18px}
+
+  /* 画像拡大モーダル（ライトボックス） */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(12,26,34,.84);
+    backdrop-filter:blur(4px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .lightbox.is-open{display:flex}
+  .lightbox-inner{
+    position:relative;
+    max-width:min(92vw,720px);
+    max-height:88vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .lightbox-inner img{
+    max-width:100%;
+    max-height:80vh;
+    border-radius:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+    background:#fff;
+  }
+  .lightbox-cap{
+    color:#fff;
+    font-size:14px;
+    text-align:center;
+  }
+  .lightbox-close{
+    position:absolute;
+    top:-14px;
+    right:-14px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.8);
+    background:rgba(15,58,74,.92);
+    color:#fff;
+    font-size:20px;
+    line-height:1;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+  }
 </style>
 </head>
 <body>
@@ -856,19 +978,18 @@
 
 <main id="top">
 
-  <!-- ヒーロー -->
+  <!-- ヒーロー（チラシ表紙風：全面写真＋白文字重ね） -->
   <div class="hero">
-    <div class="inner">
-      <div class="copy">
-        <h1><ruby>老<rt>お</rt></ruby>いも<ruby>若<rt>わか</rt></ruby>きも<br>どちらも大切</h1>
-        <div class="name">
-          <div class="kana">おおむらかずし</div>
-          <div class="kanji">大村和志</div>
-        </div>
-        <p class="lead">皆さまの力を貸してください</p>
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="hero-poster">
+      <img class="hero-img" src="images/omura.jpg" alt="四万十川を背に立つ大村和志" width="1600" height="2263">
+      <div class="hero-top">
+        <h1><ruby>老<rt>お</rt></ruby>いも<ruby>若<rt>わか</rt></ruby>きも<br>どちらも<ruby class="under">大切<rt>たいせつ</rt></ruby></h1>
       </div>
-      <div class="photo">
-        <img src="images/omura.jpg" alt="四万十川を背に立つ大村和志" width="1200" height="1695">
+      <div class="hero-bottom">
+        <div class="kana">おおむらかずし</div>
+        <div class="kanji">大村和志</div>
+        <p class="lead">これまでの経験と知識を生かして</p>
       </div>
     </div>
   </div>
@@ -890,15 +1011,15 @@
     </div>
   </section>
 
-  <!-- 議員の仕事 -->
+  <!-- 議会の仕事 -->
   <section class="mission">
     <div class="wrap reveal">
-      <h2 class="sec-title">町政をチェックして、<br>できることを促す！</h2>
+      <h2 class="sec-title">政策をチェックして、<br>できることを促す！</h2>
       <ul class="steps">
         <li>改善点を見つけ</li>
         <li>改善策を提示し</li>
         <li>改善実行を促す</li>
-        <li class="em">これが議員の仕事</li>
+        <li class="em">これが議会の仕事</li>
       </ul>
     </div>
   </section>
@@ -963,7 +1084,10 @@
   <!-- プロフィール -->
   <section class="profile" id="profile">
     <div class="wrap">
-      <h2 class="sec-title reveal">大村和志って、こんな人</h2>
+      <div class="profile-head reveal">
+        <img class="avatar" src="images/omura-face.jpg" alt="大村和志の顔写真" width="360" height="396">
+        <h2 class="sec-title">大村和志って、こんな人</h2>
+      </div>
       <div class="intro-box reveal">
         <p class="intro">
           <span class="hl">有機農業</span>と<span class="hl">広告</span>と<span class="hl">防災</span>を専門に十和村に移住して27年。<br>
@@ -971,7 +1095,15 @@
           町を学び、この町の人に学び、人を学び、<span class="hl2">教育行政を学び</span>、<br>
           この町で生かしてもらってきた、町の外も中も知る人。
         </p>
-        <p class="note">四万十町通信裏表紙の地域紹介や休廃校を書き続けている人<br>と言ったほうがわかりやすいかな？</p>
+        <div class="note-card">
+          <p class="note">四万十町通信裏表紙の地域紹介や休廃校を書き続けている人<br>と言ったほうがわかりやすいかな？</p>
+          <div class="tsushin-grid">
+            <button type="button" class="thumb-btn" data-zoom="images/tsushin-1.jpg" data-cap="四万十町通信 裏表紙（木屋ヶ内②）"><img src="images/tsushin-1.jpg" alt="四万十町通信 裏表紙 木屋ヶ内" loading="lazy"></button>
+            <button type="button" class="thumb-btn" data-zoom="images/tsushin-2.jpg" data-cap="四万十町通信 裏表紙（そこに学校があった）"><img src="images/tsushin-2.jpg" alt="四万十町通信 裏表紙 そこに学校があった" loading="lazy"></button>
+            <button type="button" class="thumb-btn" data-zoom="images/tsushin-3.jpg" data-cap="四万十町通信 裏表紙（全ての地区を書き終えて）"><img src="images/tsushin-3.jpg" alt="四万十町通信 裏表紙 全ての地区を書き終えて" loading="lazy"></button>
+            <button type="button" class="thumb-btn" data-zoom="images/tsushin-4.jpg" data-cap="四万十町通信 表紙（SHIMANTO 11）"><img src="images/tsushin-4.jpg" alt="四万十町通信 表紙" loading="lazy"></button>
+          </div>
+        </div>
       </div>
 
       <ol class="timeline reveal">
@@ -985,13 +1117,32 @@
         <li><span class="y">2000年</span><span><span class="hot">十和村に移住。</span>有機農業生産グループ「四万十兄弟舎」の結成に参加<br><span class="hot">東海地方のオーガニックストアのコンサルティングと販売プランニング</span><span class="now">現職</span></span></li>
         <li><span class="y">2002年</span><span><span class="hot">有機農業推進法（有機JAS法）促進全国集会「農を変えたい！」政策提言者</span><br>四万十有機農業者ネットワークを旗揚げ→全国の有機農産物流通組織へ<br>オオムラデザイン企画室：十和村役場及び関連団体等のSP媒体企画制作<br>四万十町役場及び関連団体等のプランニング及びSP媒体企画制作</span></li>
         <li><span class="y">2007年</span><span>昭和小学校放課後こども教室「こどもの家」創設、代表、コーディネーター</span></li>
-        <li><span class="y">2014年</span><span>四万十町教育委員<br><span class="hot">国立政策研究大学院大学・教育政策プロフェッショナル講座全課程修了</span></span></li>
+        <li>
+          <span class="y">2014年</span>
+          <span>
+            四万十町教育委員<br><span class="hot">国立政策研究大学院大学・教育政策プロフェッショナル講座全課程修了</span>
+            <div class="timeline-media">
+              <button type="button" class="thumb-btn" data-zoom="images/cert-1.jpg" data-cap="政策研究大学院大学 修了証書"><img src="images/cert-1.jpg" alt="政策研究大学院大学 修了証書" loading="lazy"></button>
+              <button type="button" class="thumb-btn" data-zoom="images/cert-2.jpg" data-cap="政策研究大学院大学 教育政策プログラム 上級プロフェッショナル養成研修"><img src="images/cert-2.jpg" alt="政策研究大学院大学 教育政策プログラム案内" loading="lazy"></button>
+            </div>
+          </span>
+        </li>
         <li><span class="y">2017年</span><span>高知県内を中心に防災講演</span></li>
         <li><span class="y">2018年</span><span><span class="hot">高知市立潮江中学校コミュニティースクール学校運営協議会委員</span><span class="now">現職</span></span></li>
-        <li><span class="y">2021年</span><span><span class="hot">地域プロモーションアワードパンフレット大賞〈シマントチョウ シアワセブック〉</span></span></li>
+        <li>
+          <span class="y">2021年</span>
+          <span>
+            <span class="hot">地域プロモーションアワードパンフレット大賞〈シマントチョウ シアワセブック〉</span>
+            <div class="timeline-media">
+              <button type="button" class="thumb-btn" data-zoom="images/shiawasebook.jpg" data-cap="地域プロモーションアワードパンフレット大賞〈シマントチョウ シアワセブック〉"><img src="images/shiawasebook.jpg" alt="シマントチョウ シアワセブック 表紙" loading="lazy"></button>
+            </div>
+          </span>
+        </li>
         <li><span class="y">2025年</span><span>くぼかわまち歩き／沈下橋ちょい旅〜ガイド</span></li>
         <li><span class="y">2026年</span><span><span class="hot">NPO法人全国有機農業推進協議会 理事</span><span class="now">現職</span></span></li>
       </ol>
+
+      <p class="challenge reveal">2027年 知識と経験の全てを生かす挑戦へ！</p>
     </div>
   </section>
 
@@ -1032,6 +1183,15 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
 </a>
 
+<!-- 画像拡大モーダル -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="閉じる">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+</div>
+
 <script>
   (function(){
     var btn = document.getElementById('copy-mail');
@@ -1066,10 +1226,14 @@
     /* ヘッダー影 & トップへ戻るボタン */
     var header = document.getElementById('site-header');
     var toTop = document.getElementById('to-top');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('header.nav nav a'));
     function onScroll(){
       var y = window.scrollY || window.pageYOffset;
       header.classList.toggle('is-scrolled', y > 24);
       toTop.classList.toggle('is-show', y > 480);
+      if (y < 260) {
+        navLinks.forEach(function(a){ a.classList.remove('is-active'); });
+      }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -1084,14 +1248,13 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
       reveals.forEach(function(el){ io.observe(el); });
     } else {
       reveals.forEach(function(el){ el.classList.add('is-visible'); });
     }
 
     /* 現在地ナビハイライト */
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll('header.nav nav a'));
     var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
     if ('IntersectionObserver' in window && sections.length) {
       var navIo = new IntersectionObserver(function(entries){
@@ -1106,6 +1269,24 @@
       }, { rootMargin: '-35% 0px -55% 0px' });
       sections.forEach(function(sec){ navIo.observe(sec); });
     }
+
+    /* 画像拡大モーダル */
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightbox-img');
+    var lbCap = document.getElementById('lightbox-cap');
+    var lbClose = document.getElementById('lightbox-close');
+    function closeLb(){ lb.classList.remove('is-open'); }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-zoom]'), function(el){
+      el.addEventListener('click', function(){
+        lbImg.src = el.getAttribute('data-zoom');
+        lbImg.alt = el.getAttribute('data-cap') || '';
+        lbCap.textContent = el.getAttribute('data-cap') || '';
+        lb.classList.add('is-open');
+      });
+    });
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
   })();
 </script>
 
