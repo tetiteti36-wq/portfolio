@@ -152,6 +152,63 @@
       line-height: 1.55;
     }
 
+    /* 電話帳登録後の案内 */
+    .save-guide {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .save-guide.is-open {
+      display: block;
+    }
+
+    .save-guide strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-dark);
+    }
+
+    .save-guide__os + .save-guide__os {
+      margin-top: 6px;
+    }
+
+    .save-guide.is-ios .save-guide__os[data-os="android"],
+    .save-guide.is-android .save-guide__os[data-os="ios"] {
+      display: none;
+    }
+
+    /* 自分に送るボタン */
+    .share-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .share-btn:hover,
+    .share-btn:active {
+      background: var(--accent-soft);
+    }
+
     /* LINEアプリ内ブラウザ用の案内ボックス */
     .inapp-alert {
       display: none;
@@ -408,9 +465,21 @@
       <div class="body">
         <a href="sakai-fuku.vcf" class="save-btn" id="saveVcfBtn">
           <i class="fas fa-address-book"></i>
-          <span>連絡先をダウンロード</span>
+          <span>電話帳に登録する</span>
         </a>
-        <p class="save-note">押すと連絡先ファイルを開きます（電話帳に登録できます）<br>※LINE内で開いている場合はSafari・Chromeで開くと保存できます</p>
+        <p class="save-note">名前・電話・メール・この名刺のURLが電話帳に入ります<br>※LINE内で開いている場合はSafari・Chromeで開くと保存できます</p>
+
+        <div class="save-guide" id="saveGuide" role="status">
+          <strong>登録のしかた</strong>
+          <p class="save-guide__os" data-os="ios">iPhone：開いた画面で<b>「新規連絡先を作成」</b>を押すと登録されます。</p>
+          <p class="save-guide__os" data-os="android">Android：画面の下に出る<b>「開く」</b>を押し、連絡帳アプリを選ぶと登録されます。<br>見逃したときは、<b>「Files」や「ファイル」アプリ → 「ダウンロード」</b>の中の <b>sakai-fuku.vcf</b> を押してください（表示は機種によって少し違います）。</p>
+        </div>
+
+        <button type="button" class="share-btn" id="shareBtn">
+          <i class="fas fa-paper-plane"></i>
+          <span>あとで見返せるように、自分に送っておく</span>
+        </button>
+        <p class="save-note">自分のLINE・メモ・メールなどにこの名刺のURLを送れます</p>
 
         <div class="inapp-alert" id="inappAlert" role="alert">
           <strong>LINEの画面内では電話帳ファイルを保存できません</strong>
@@ -502,12 +571,44 @@
     const inappAlert = document.getElementById('inappAlert');
     const copyContactBtn = document.getElementById('copyContactBtn');
 
-    if (isLineInApp) {
-      saveVcfBtn.addEventListener('click', (e) => {
+    const saveGuide = document.getElementById('saveGuide');
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    if (isIOS) saveGuide.classList.add('is-ios');
+    if (isAndroid) saveGuide.classList.add('is-android');
+
+    saveVcfBtn.addEventListener('click', (e) => {
+      if (isLineInApp) {
         e.preventDefault();
         inappAlert.classList.add('is-open');
-      });
-    }
+        return;
+      }
+      saveGuide.classList.add('is-open');
+    });
+
+    // 自分に送る（スマホは共有シート、使えない環境はURLコピー）
+    const CARD_URL = 'https://tetiteti36-wq.github.io/portfolio/card/';
+    const shareBtn = document.getElementById('shareBtn');
+    const shareLabel = shareBtn.innerHTML;
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: '酒井紀子（屋号 酒井梟）｜デジタル名刺',
+            text: '酒井紀子（酒井梟）のデジタル名刺',
+            url: CARD_URL
+          });
+        } catch (e) { /* 閉じた場合は何もしない */ }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(CARD_URL);
+        shareBtn.innerHTML = '<i class="fas fa-check"></i><span>URLをコピーしました。メモやLINEに貼ってください</span>';
+        setTimeout(() => { shareBtn.innerHTML = shareLabel; }, 3000);
+      } catch (e) {
+        prompt('こちらのURLをコピーしてください', CARD_URL);
+      }
+    });
 
     copyContactBtn.addEventListener('click', async () => {
       const text = [

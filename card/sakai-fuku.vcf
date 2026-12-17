@@ -8,7 +8,10 @@ ORG;CHARSET=UTF-8:酒井梟事務所
 TITLE;CHARSET=UTF-8:業務の引き継ぎ・仕組み化／AI実務活用支援／Web・広報制作
 TEL;TYPE=CELL,VOICE:080-9584-5086
 EMAIL;TYPE=INTERNET:tetiteti36@gmail.com
-URL:https://tetiteti36-wq.github.io/portfolio/
+item1.URL;TYPE=pref:https://tetiteti36-wq.github.io/portfolio/card/
+item1.X-ABLabel;CHARSET=UTF-8:デジタル名刺
+item2.URL:https://tetiteti36-wq.github.io/portfolio/
+item2.X-ABLabel;CHARSET=UTF-8:制作実績
 ADR;CHARSET=UTF-8;TYPE=WORK:;;;四万十町;高知県;;日本
-NOTE;CHARSET=UTF-8:屋号：酒井梟（Sakai Fuku）\n業務の引き継ぎ・仕組み化／AI実務活用・業務ツール試作／Web・広報制作\nLINE: https://line.me/ti/p/7126jfC-SK
+NOTE;CHARSET=UTF-8:屋号：酒井梟（Sakai Fuku）\n業務の引き継ぎ・仕組み化／AI実務活用・業務ツール試作／Web・広報制作\nデジタル名刺: https://tetiteti36-wq.github.io/portfolio/card/\nLINE: https://line.me/ti/p/7126jfC-SK
 END:VCARD
