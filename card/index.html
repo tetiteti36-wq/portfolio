@@ -447,6 +447,178 @@
       font-size: 11.5px;
       color: var(--ink-muted);
     }
+
+    /* ===== 動き（2026-12-25 追加）===== */
+    html { scroll-behavior: smooth; }
+
+    /* 名刺が開くとき：カード全体がふわっと上がる */
+    .card { animation: cardIn .7s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* 名前を一文字ずつ（スプリットテキスト） */
+    .split-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(.5em);
+      animation: charIn .55s cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    @keyframes charIn { to { opacity: 1; transform: none; } }
+
+    /* ヘッダーの淡い光 */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 80% at 100% 0%, rgba(255,236,214,.16), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* スクロールで下からフェードアップ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--d, 0s);
+    }
+    .reveal.is-in { opacity: 1; transform: none; }
+
+    /* ホバー：少し浮く */
+    .service-item,
+    .action-btn,
+    .portfolio-btn {
+      transition: transform .2s ease, box-shadow .2s ease, background .18s, border-color .18s;
+    }
+    .service-item:hover,
+    .action-btn:hover,
+    .portfolio-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(61, 44, 32, .09);
+    }
+
+    /* 最近の仕事から：横送りギャラリー */
+    .gallery {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 2px;
+      margin: 0 -18px;
+      padding: 4px 18px 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+
+    .pick {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .pick:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(61, 44, 32, .12);
+    }
+
+    .pick__img {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .pick__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .pick:hover .pick__img img { transform: scale(1.06); }
+
+    .pick__badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 253, 251, .94);
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+    .pick__badge--draft { background: #fff3e0; color: #8a4b12; }
+
+    .pick__body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .pick__kind { font-size: 11px; color: var(--ink-muted); letter-spacing: .04em; }
+    .pick__title { font-size: 14px; font-weight: 700; line-height: 1.45; }
+    .pick__desc { font-size: 12px; color: var(--ink-sub); line-height: 1.6; flex: 1; }
+    .pick__more {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pick__more i { transition: transform .2s; }
+    .pick:hover .pick__more i { transform: translateX(3px); }
+
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .gallery-dots { display: flex; gap: 6px; }
+    .gallery-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: var(--line);
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+    .gallery-dot.is-active { width: 20px; background: var(--accent); }
+    .gallery-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .gallery-arrow:hover { background: var(--accent-soft); }
+
+    .gallery-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal, .split-char { opacity: 1 !important; transform: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
@@ -477,7 +649,7 @@
 
         <button type="button" class="share-btn" id="shareBtn">
           <i class="fas fa-paper-plane"></i>
-          <span>あとで見返せるように、自分に送っておく</span>
+          <span>あとで見返せるよう、自分に送る</span>
         </button>
         <p class="save-note">自分のLINE・メモ・メールなどにこの名刺のURLを送れます</p>
 
@@ -520,7 +692,7 @@
           </div>
         </div>
 
-        <section class="section">
+        <section class="section reveal">
           <h2 class="section__title"><i class="fas fa-comments"></i> こんなご相談を受けています</h2>
           <ul class="services">
             <li class="service-item">
@@ -539,7 +711,72 @@
           <p style="font-size: 11.5px; color: var(--ink-muted); margin-top: 10px; line-height: 1.6;">※ お預かりする書類やデータ、AI活用時の情報管理には細心の注意を払って対応しています。</p>
         </section>
 
-        <section class="section">
+        <section class="section reveal" id="picks">
+          <h2 class="section__title"><i class="fas fa-seedling"></i> 最近の仕事から</h2>
+          <div class="gallery" id="gallery">
+
+            <a class="pick" href="https://tetiteti36-wq.github.io/portfolio/#work-o02">
+              <div class="pick__img">
+                <img src="../img/work-o02-juhachu.jpg" alt="受発注・出荷管理の仕組み化のイメージ" loading="lazy">
+                <span class="pick__badge">継続支援中</span>
+              </div>
+              <div class="pick__body">
+                <span class="pick__kind">事務・業務設計｜食品加工業（社名非公開）</span>
+                <span class="pick__title">受発注・出荷管理の仕組み化と運用支援</span>
+                <span class="pick__desc">複数の窓口から届く注文の整理、出荷状況一覧、小さな発注アシストツールの試作と改善。</span>
+                <span class="pick__more">くわしく <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+            <a class="pick" href="https://towa-guide.github.io/" target="_blank" rel="noopener">
+              <div class="pick__img">
+                <img src="https://towa-guide.github.io/towa-kawa.webp" alt="十和の川のイメージ" loading="lazy">
+                <span class="pick__badge pick__badge--draft">正式公開前の試作</span>
+              </div>
+              <div class="pick__body">
+                <span class="pick__kind">地域ガイド｜四万十町十和</span>
+                <span class="pick__title">とおわに、おいでや。</span>
+                <span class="pick__desc">十和の食事処・宿など29軒を、訪れる人が探しやすい形に。掲載店への確認を進めている確認用の版です。</span>
+                <span class="pick__more">試作を見る <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+            <a class="pick" href="https://ridersin40010.github.io/" target="_blank" rel="noopener">
+              <div class="pick__img">
+                <img src="https://ridersin40010.github.io/images/ogp.jpg" alt="ライダーズイン四万十" loading="lazy">
+                <span class="pick__badge">公開中</span>
+              </div>
+              <div class="pick__body">
+                <span class="pick__kind">Webサイト｜宿泊施設</span>
+                <span class="pick__title">ライダーズイン四万十</span>
+                <span class="pick__desc">止まっていた旧サイトの管理を復旧し、新しく制作。宿の名義で引き継げる体制まで。</span>
+                <span class="pick__more">サイトを見る <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+            <a class="pick" href="https://waka-toksen.com/" target="_blank" rel="noopener">
+              <div class="pick__img">
+                <img src="https://waka-toksen.com/img/ogp-20261023.jpg" alt="響きを届けるトークセン 和香" loading="lazy">
+                <span class="pick__badge">公開中</span>
+              </div>
+              <div class="pick__body">
+                <span class="pick__kind">Webサイト｜個人事業</span>
+                <span class="pick__title">響きを届けるトークセン 和香</span>
+                <span class="pick__desc">施術の内容と料金をスマホで探しやすく整理。独自ドメインの接続や解析の設定まで。</span>
+                <span class="pick__more">サイトを見る <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+
+          </div>
+          <div class="gallery-nav">
+            <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="前へ"><i class="fas fa-chevron-left"></i></button>
+            <div class="gallery-dots" id="galleryDots"></div>
+            <button type="button" class="gallery-arrow" id="galleryNext" aria-label="次へ"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <p class="gallery-note">※ 事務支援の事例は、支援先の社名を伏せて紹介しています。</p>
+        </section>
+
+        <section class="section reveal">
           <a href="https://tetiteti36-wq.github.io/portfolio/" class="portfolio-btn">
             <span class="portfolio-btn__left">
               <i class="fas fa-folder-open"></i>
@@ -642,6 +879,72 @@
         prompt('こちらのURLをコピーしてください', url);
       }
     });
+
+    // ===== 動き（2026-12-25 追加）=====
+    // 名前を一文字ずつ出す
+    (() => {
+      const nameEl = document.querySelector('.hero__name');
+      const node = nameEl.firstChild;
+      const chars = node.textContent.trim().split('');
+      const frag = document.createDocumentFragment();
+      chars.forEach((c, i) => {
+        const s = document.createElement('span');
+        s.className = 'split-char';
+        s.textContent = c === ' ' ? ' ' : c;
+        s.style.animationDelay = (0.25 + i * 0.07) + 's';
+        frag.appendChild(s);
+      });
+      nameEl.setAttribute('aria-label', node.textContent.trim());
+      nameEl.replaceChild(frag, node);
+    })();
+
+    // スクロールで下からフェードアップ（サービス項目は順番に）
+    document.querySelectorAll('.service-item').forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', (i * 0.08) + 's');
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // 最近の仕事から：横送り・点・矢印
+    (() => {
+      const g = document.getElementById('gallery');
+      const items = [...g.querySelectorAll('.pick')];
+      const dots = document.getElementById('galleryDots');
+      items.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gallery-dot';
+        b.setAttribute('aria-label', (i + 1) + '件目へ');
+        b.addEventListener('click', () => go(i));
+        dots.appendChild(b);
+      });
+      const dotEls = [...dots.children];
+      let cur = 0;
+      function go(i) {
+        cur = Math.max(0, Math.min(items.length - 1, i));
+        g.scrollTo({ left: items[cur].offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+      }
+      function update() {
+        const x = g.scrollLeft;
+        let best = 0, min = Infinity;
+        items.forEach((it, i) => {
+          const d = Math.abs(it.offsetLeft - items[0].offsetLeft - x);
+          if (d < min) { min = d; best = i; }
+        });
+        if (x + g.clientWidth >= g.scrollWidth - 4) best = items.length - 1;
+        cur = best;
+        dotEls.forEach((d, i) => d.classList.toggle('is-active', i === cur));
+      }
+      g.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+      document.getElementById('galleryPrev').addEventListener('click', () => go(cur - 1));
+      document.getElementById('galleryNext').addEventListener('click', () => go(cur + 1));
+      update();
+    })();
   </script>
 </body>
 </html>

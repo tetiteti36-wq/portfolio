@@ -41,6 +41,15 @@
       display: block;
     }
 
+    /* 正式公開前バッジ（2026-12-25） */
+    .work-card__preview { position: relative; }
+    .work-card__badge-draft { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fff3e0; color: #8a4b12; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    /* スクロールでフェードアップ（2026-12-25） */
+    .work-card.reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), border-color .2s, box-shadow .2s; transition-delay: var(--d,0s); }
+    .work-card.reveal.is-in { opacity: 1; transform: none; }
+    .work-card.reveal.is-in:hover { transform: translateY(-2px); transition-delay: 0s; }
+    #work-o02:target { outline: 2px solid #8a4b12; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .work-card.reveal { opacity: 1; transform: none; transition: none; } }
     /* ===== 用途別カテゴリフォルダ（アコーディオン） ===== */
     .works-groups {
       display: flex;
@@ -275,7 +284,7 @@
               </div>
 
               <!-- O02 受発注・出荷管理の仕組み化と運用支援（食品加工業・社名非公開） -->
-              <div class="work-card" data-category="office">
+              <div class="work-card" id="work-o02" data-category="office">
                 <div class="work-card__preview">
                   <img src="img/work-o02-juhachu.jpg" alt="受発注・出荷管理の仕組み化と運用支援のイメージ" loading="lazy">
                 </div>
@@ -360,26 +369,6 @@
             <p class="works-group__note">お店・宿・個人事業・地域団体の公式サイトです。スマホでの見やすさと、運用・引き継ぎのしやすさを重視しています。</p>
             <div class="works__grid">
 
-              <!-- 20 響きを届けるトークセン 和香 -->
-              <a href="https://waka-toksen.com/" target="_blank" rel="noopener" class="work-card" data-category="web">
-                <div class="work-card__preview">
-                  <iframe src="https://waka-toksen.com/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-                  <div class="preview-overlay"></div>
-                </div>
-                <div class="work-card__body">
-                  <div class="work-card__header">
-                    <span class="work-card__cat cat-web">🌐 Web</span>
-                    <span class="work-card__number">20</span>
-                  </div>
-                  <h3 class="work-card__title">響きを届けるトークセン 和香</h3>
-                  <p class="work-card__desc">高知県四万十町を拠点に活動するトークセン施術者のサイト。施術の内容と料金、セルフトークセン「kuksa」の案内を、スマートフォンでも探しやすい形に整理しました。公開時の独自ドメイン接続や、SNSで共有したときの表示、アクセス解析の設定まで担当しています。</p>
-                  <div class="work-card__tags">
-                    <span>個人事業のサイト</span><span>情報設計</span><span>独自ドメイン接続</span><span>AI活用</span>
-                  </div>
-                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-                </div>
-              </a>
-
               <!-- 19 ライダーズイン四万十 -->
               <a href="https://ridersin40010.github.io/" target="_blank" rel="noopener" class="work-card" data-category="web">
                 <div class="work-card__preview">
@@ -395,6 +384,26 @@
                   <p class="work-card__desc">更新が止まっていた旧サイトの管理アカウントを調べて復旧し、四万十川のほとりの宿のサイトを新しく制作しました。デザイナーのパンフレットとカンプをWebに展開し、スマートフォンの改行や電話予約への導線を調整。Googleビジネスプロフィールの整備と、宿の名義で引き継げる体制づくりも担当しています。</p>
                   <div class="work-card__tags">
                     <span>宿泊施設のサイト</span><span>スマホ対応</span><span>引き継ぎ設計</span><span>AI活用</span>
+                  </div>
+                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+
+              <!-- 20 響きを届けるトークセン 和香 -->
+              <a href="https://waka-toksen.com/" target="_blank" rel="noopener" class="work-card" data-category="web">
+                <div class="work-card__preview">
+                  <iframe src="https://waka-toksen.com/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+                  <div class="preview-overlay"></div>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">20</span>
+                  </div>
+                  <h3 class="work-card__title">響きを届けるトークセン 和香</h3>
+                  <p class="work-card__desc">高知県四万十町を拠点に活動するトークセン施術者のサイト。施術の内容と料金、セルフトークセン「kuksa」の案内を、スマートフォンでも探しやすい形に整理しました。公開時の独自ドメイン接続や、SNSで共有したときの表示、アクセス解析の設定まで担当しています。</p>
+                  <div class="work-card__tags">
+                    <span>個人事業のサイト</span><span>情報設計</span><span>独自ドメイン接続</span><span>AI活用</span>
                   </div>
                   <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
                 </div>
@@ -588,6 +597,26 @@
             <p class="works-group__note">議会情報の自動通知や地域ガイド、広報紙アーカイブ、限定共有のWebアルバムなど、課題に合わせて仕組みから作ったサイトです。</p>
             <div class="works__grid">
 
+              <!-- 04 とおわに、おいでや（十和ガイド新版・正式公開前） -->
+              <a href="https://towa-guide.github.io/" target="_blank" rel="noopener" class="work-card" id="work-04" data-category="web community">
+                <div class="work-card__preview">
+                  <img src="https://towa-guide.github.io/towa-kawa.webp" alt="とおわに、おいでや。十和の川のイメージ" loading="lazy">
+                  <span class="work-card__badge-draft">正式公開前の試作</span>
+                </div>
+                <div class="work-card__body">
+                  <div class="work-card__header">
+                    <span class="work-card__cat cat-web">🌐 Web</span>
+                    <span class="work-card__number">04</span>
+                  </div>
+                  <h3 class="work-card__title">とおわに、おいでや。（四万十町十和の地域ガイド）</h3>
+                  <p class="work-card__desc">十和の食事処・宿など29軒を、訪れる人・紹介したい人が探しやすい形に整理している地域ガイド。映像のトップ、目的別の入口、行き方の案内、各店の地図への導線を組み、掲載店への確認を進めています。※正式公開前の確認用の版です。</p>
+                  <div class="work-card__tags">
+                    <span>地域情報設計</span><span>静的サイト</span><span>AI活用</span><span>GitHub Pages</span>
+                  </div>
+                  <span class="work-card__link">試作を見る <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+
               <!-- 02 議会ナビ -->
               <a href="https://tetiteti36-wq.github.io/shimantochou-gikai/" target="_blank" rel="noopener" class="work-card" data-category="web">
                 <div class="work-card__preview">
@@ -603,26 +632,6 @@
                   <p class="work-card__desc">公式HPの更新を自動検知し、情報の同期・LINE通知まで行うフルオートのシビックテックサイト。「住民の使いやすさ」から逆算したシステム。</p>
                   <div class="work-card__tags">
                     <span>シビックテック</span><span>自動化</span><span>GAS / LINE通知</span><span>GitHub Pages</span>
-                  </div>
-                  <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
-                </div>
-              </a>
-
-              <!-- 04 十和ガイド -->
-              <a href="https://tetiteti36-wq.github.io/towa-guide-site/" target="_blank" rel="noopener" class="work-card" data-category="web">
-                <div class="work-card__preview">
-                  <iframe src="https://tetiteti36-wq.github.io/towa-guide-site/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
-                  <div class="preview-overlay"></div>
-                </div>
-                <div class="work-card__body">
-                  <div class="work-card__header">
-                    <span class="work-card__cat cat-web">🌐 Web</span>
-                    <span class="work-card__number">04</span>
-                  </div>
-                  <h3 class="work-card__title">四万十町十和 食事処・宿泊ガイド</h3>
-                  <p class="work-card__desc">十和の飲食・宿泊情報を「訪れる人、紹介したい人に使ってもらえる形」で整理した地域ガイドサイト。情報が散在しがちなエリアの情報設計。準備中。</p>
-                  <div class="work-card__tags">
-                    <span>地域情報設計</span><span>静的サイト</span><span>AI活用</span><span>Netlify</span>
                   </div>
                   <span class="work-card__link">サイトを見る <i class="fas fa-arrow-right"></i></span>
                 </div>
@@ -857,6 +866,13 @@
         });
       });
     });
+    // スクロールでフェードアップ（2026-12-25）
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      document.querySelectorAll('.works__grid').forEach((grid) => grid.querySelectorAll('.work-card').forEach((c, i) => { c.classList.add('reveal'); c.style.setProperty('--d', (i % 3) * 0.08 + 's'); io.observe(c); }));
+      // 閉じたフォルダを開いたときは、中のカードをすぐ見せる
+      document.querySelectorAll('.works-group').forEach((g) => g.addEventListener('toggle', () => { if (g.open) g.querySelectorAll('.work-card.reveal').forEach((c) => c.classList.add('is-in')); }));
+    }
     updateCounts();
   </script>
 
